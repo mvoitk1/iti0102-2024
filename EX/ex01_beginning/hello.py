@@ -11,9 +11,9 @@ Great! Now enter a second random number: 4
 
 """
 print("What is your name?")
-name = input()
-print("Hello," " " + name + "!" + " " "Enter a random number")
-num1 = int(input())
+nimi = input()
+print("Hello," " " + nimi + "!" + " " "Enter a random number")
+arv1 = int(input())
 print("Great! Now enter a second random number")
-num2 = int(input())
-print(num1, "+", num2 , "is", int(num1 + num2))
+arv2 = int(input())
+print(arv1, "+", arv2, "is", int(arv1 + arv2))
