@@ -10,7 +10,7 @@ Great! Now enter a second random number: 4
 5 + 4 is 9
 
 """
-nimi = input("What is your name? ")
-arv_1 = int(input(f"Hello, {nimi}! Enter a random number!: "))
-arv_2 = int(input("Great! Now enter a second random number: "))
-print(arv_1, "+", arv_2, "is", int(arv_1 + arv_2))
+name = input("What is your name? ")
+num1 = int(input(f"Hello, {name}! Enter a random number!: "))
+num2 = int(input("Great! Now enter a second random number: "))
+print(num1, "+", num2, "is", int(num1 + num2))
