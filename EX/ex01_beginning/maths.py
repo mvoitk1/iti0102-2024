@@ -1,4 +1,5 @@
 """EX01 Maths."""
+import fractions
 
 """
 Find the average of a, b, c and d, but first the numbers must be multiplied. a multiplied by 1, b multiplied by 2,
@@ -36,6 +37,7 @@ a = int(input("Enter the value of a: "))
 b = int(input("Enter the value of b: "))
 c = int(input("Enter the value of c: "))
 d = int(input("Enter the value of d: "))
+print("Output")
 print((a * 1 + b * 2 + c * 3 + d * 4)/ 4)
 
 """
@@ -71,8 +73,7 @@ x = int(input("Enter the value of x: "))
 y = int(input("Enter the value of y: "))
 u = int(input("Enter the value of u: "))
 t = int(input("Enter the value of t: "))
-print("Output")
-print(f"{(x * t + y * u)/(y * t)}")
+print(fractions.Fraction(x * t + y * u) / (y * t))
 
 """
 Calculate and print how many hours are needed per week with given ECTS and amount of weeks, if each ECTS is 26 hours.
