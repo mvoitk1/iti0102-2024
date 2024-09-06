@@ -14,10 +14,7 @@ violets are blue,
 I love to code
 And so will you!
 """
-print("Name one color")
-color = input()
-print("name one object")
-objects = input()
-print("name one activity")
-activity = input()
+color = input("Name one color: ")
+objects = input("name one object: ")
+activity = input("name one activity: ")
 print(f"Roses are {color},\n{objects} are blue,\nI love to {activity}\nAnd so will you!")
