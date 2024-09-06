@@ -38,7 +38,7 @@ print(f"{m} ** {n} = {m ** n}")
 """If o is greater or equal than p then print True. If not then print False."""
 o = int(input("Enter the value for o:"))
 p = int(input("Enter the value for p:"))
-if o >= p :
+if o >= p:
     print("true")
 else:
     print("false")
@@ -46,7 +46,7 @@ else:
 """If r is less or equal than q then print True. If not then print False. """
 q = int(input("Enter the value for q:"))
 r = int(input("Enter the value for r:"))
-if r <= q :
+if r <= q  :
     print("true")
 else:
     print("false")
