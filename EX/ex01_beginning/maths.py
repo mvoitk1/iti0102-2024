@@ -37,7 +37,7 @@ b = int(input("Enter the value of b: "))
 c = int(input("Enter the value of c: "))
 d = int(input("Enter the value of d: "))
 print("Output")
-print(f"{(a * 1 + b * 2 + c * 3 + d * 4)/ 4}")
+print((a * 1 + b * 2 + c * 3 + d * 4)/ 4)
 
 """
 Calculate the sum of two fractions.
@@ -105,7 +105,5 @@ ects = int(input("Enter the amount of ECTS: "))
 weeks = int(input("Enter the number of weeks: "))
 if weeks == 0:
     print(-1)
-elif ects * 26 / weeks <= 168:
-    print (ects * 26 / weeks)
 else:
     print(-1)
