@@ -8,40 +8,40 @@ print(a + b)
 """ Subtract d from c. Print out the result."""
 c = int(input("Enter the value for c:"))
 d = int(input("Enter the value for d:"))
-print(f"{c} - {d} = {c - d}")
+print(c - d)
 
 """ Multiply e by f. Print the result."""
 e = int(input("Enter the value for e:"))
 f = int(input("Enter the value for f:"))
-print(f"{e} * {f} = {e * f}")
+print(e * f)
 
 """Divide g by h. Print the result."""
 g = int(input("Enter the value for g:"))
 h = int(input("Enter the value for h:"))
-print(f"{g} / {h} = {g / h}")
+print(g / h)
 
 """Divide i by j. Print the remainder. Use an arithmetic operator."""
 i = int(input("Enter the value for i:"))
 j = int(input("Enter the value for j:"))
-print(f"{i} % {j} = {i % j}")
+print(i % j)
 
 """Divide k by l. Print out the floor value. Use an arithmetic operator."""
 k = int(input("Enter the value for k:"))
 l: int = int(input("Enter the value for l:"))
-print(f"{k} // {l} = {k // l}")
+print(k // l)
 
 """Calculate m raised to the power of n. Print out the result."""
 m = int(input("Enter the value for m:"))
 n = int(input("Enter the value for n:"))
-print(f"{m} ** {n} = {m ** n}")
+print(m ** n)
 
 """If o is greater or equal than p then print True. If not then print False."""
 o = int(input("Enter the value for o:"))
 p = int(input("Enter the value for p:"))
 if o >= p:
-    print("true")
+    print(f"{o} >= {p}: true")
 else:
-    print("false")
+    print(f"{o} < {p}: false")
 
 """If r is less or equal than q then print True. If not then print False. """
 q = int(input("Enter the value for q:"))
