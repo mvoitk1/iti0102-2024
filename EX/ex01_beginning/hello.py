@@ -13,5 +13,5 @@ Great! Now enter a second random number: 4
 name = input("What is your name? ")
 num1 = int(input(f"Hello, {name}! Enter a random number!: "))
 num2 = int(input("Great! Now enter a second random number: "))
-print(num1, "+", num2, "is", int(num1 + num2))
+print(f"{num1} + {num2} is {num1 + num2}")
 
