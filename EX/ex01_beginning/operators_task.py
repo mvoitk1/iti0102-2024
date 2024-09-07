@@ -48,7 +48,7 @@ else:
 q = int(input("Enter the value for q:"))
 r = int(input("Enter the value for r:"))
 if r <= q  :
-    print(r <= q)
+    print("true")
 else:
     print("false")
 
@@ -66,7 +66,7 @@ u = int(input("Enter the value for u:"))
 if t != u:
     print(t != u)
 else:
-    print("false")
+    print(f"{t == u} false")
 
 """Print out the volume of the cuboid."""
 length = int(input("Enter the value for length:"))
