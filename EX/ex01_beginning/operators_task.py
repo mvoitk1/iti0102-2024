@@ -39,9 +39,10 @@ print(m ** n)
 o = int(input("Enter the value for o:"))
 p = int(input("Enter the value for p:"))
 if o >= p:
-    print(o >= p)
-else:
     print(o < p)
+else:
+    print(o >= p)
+
 
 """If r is less or equal than q then print True. If not then print False. """
 q = int(input("Enter the value for q:"))
@@ -97,5 +98,4 @@ days = int(input("Enter the value for days:"))
 hours = int(input("Enter the value for hours:"))
 minutes = int(input("Enter the value for minutes:"))
 seconds = int(input("Enter the value for seconds:"))
-print("output")
-print(int(days * 1440 + hours * 60 + minutes + seconds / 60))
+print(float(days * 1440 + hours * 60 + minutes + seconds / 60))
