@@ -47,7 +47,7 @@ else:
 """If r is less or equal than q then print True. If not then print False. """
 q = int(input("Enter the value for q:"))
 r = int(input("Enter the value for r:"))
-if r <= q  :
+if r <= q:
     print(r <= q)
 else:
     print(r <= q)
