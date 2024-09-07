@@ -39,39 +39,39 @@ print(m ** n)
 o = int(input("Enter the value for o:"))
 p = int(input("Enter the value for p:"))
 if o >= p:
-    print(f"{o >= p}: false")
+    print(o >= p, "true")
 else:
-    print(f"{o < p}: true")
+    print(o < p, "false")
 
 """If r is less or equal than q then print True. If not then print False. """
 q = int(input("Enter the value for q:"))
 r = int(input("Enter the value for r:"))
 if r <= q  :
-    print(f"{r <= q}: true")
+    print(r <= q, "true")
 else:
-    print(f"{r >= q}: false")
+    print(r > q, "false")
 
 """If s and z are the same values, then print True. If not then print False."""
 s = int(input("Enter the value for s:"))
 z = int(input("Enter the value for z:"))
 if s == z:
-    print(f"{s == z}: true")
+    print(s == z, "true")
 else:
-    print(f"{s != z}: false")
+    print(s != z, "false")
 
 """If t value is not the same as u value then print True. If not then print False."""
 t = int(input("Enter the value for t:"))
 u = int(input("Enter the value for u:"))
 if t != u:
-    print(f"{t != u}: true")
+    print(t != u, "false")
 else:
-    print(f"{t == u}false")
+    print(t == u, "true")
 
 """Print out the volume of the cuboid."""
 length = int(input("Enter the value for length:"))
 width = int(input("Enter the value for width:"))
 height = int(input("Enter the value for height:"))
-print(length * width * height)
+print(int(length * width * height))
 
 """Convert days, minutes, hours and seconds into minutes.
 
