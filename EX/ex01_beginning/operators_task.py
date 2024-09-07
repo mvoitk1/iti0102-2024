@@ -39,9 +39,9 @@ print(m ** n)
 o = int(input("Enter the value for o:"))
 p = int(input("Enter the value for p:"))
 if o >= p:
-    print(o >= p, "true")
+    print(o >= p, "false")
 else:
-    print(o < p, "false")
+    print(o < p, "true")
 
 """If r is less or equal than q then print True. If not then print False. """
 q = int(input("Enter the value for q:"))
