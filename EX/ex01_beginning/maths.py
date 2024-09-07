@@ -105,4 +105,4 @@ weeks = int(input("Enter the number of weeks: "))
 if weeks == 0:
     print(-1)
 else:
-    print(-1)
+    print(ects * 26 / weeks)
