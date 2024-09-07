@@ -25,6 +25,6 @@ viis1 = kumme1 % 5
 uks = viis1 // 1
 uks1 = viis1 % 1
 banknotes = sada + viiskumend + kakskumend + kumme + viis + uks
-print(f"Amount of banknotes needed: " , sada * '100€, ', viiskumend * '50€, ', kakskumend * '20€, ', kumme * '10€, ', viis * '5€, ', uks * '1€, ')
-print(f"We use {banknotes} banknotes to cover it.")
+print(f"We use {banknotes} banknotes to cover it. Amount of banknotes needed: ", sada * '100€, ', viiskumend * '50€, ', kakskumend * '20€, ', kumme * '10€, ', viis * '5€, ', uks * '1€, ')
+
 
