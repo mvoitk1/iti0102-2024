@@ -39,33 +39,33 @@ print(m ** n)
 o = int(input("Enter the value for o:"))
 p = int(input("Enter the value for p:"))
 if o >= p:
-    print(o >= p, "false")
+    print(o >= p)
 else:
-    print(o < p, "true")
+    print(o < p)
 
 """If r is less or equal than q then print True. If not then print False. """
 q = int(input("Enter the value for q:"))
 r = int(input("Enter the value for r:"))
 if r <= q  :
-    print(r <= q, "true")
+    print(r <= q)
 else:
-    print(r > q, "false")
+    print(r > q)
 
 """If s and z are the same values, then print True. If not then print False."""
 s = int(input("Enter the value for s:"))
 z = int(input("Enter the value for z:"))
 if s == z:
-    print(s == z, "true")
+    print(s == z)
 else:
-    print(s != z, "false")
+    print(s != z)
 
 """If t value is not the same as u value then print True. If not then print False."""
 t = int(input("Enter the value for t:"))
 u = int(input("Enter the value for u:"))
 if t != u:
-    print(t != u, "false")
+    print(t != u)
 else:
-    print(t == u, "true")
+    print(t == u)
 
 """Print out the volume of the cuboid."""
 length = int(input("Enter the value for length:"))
