@@ -109,6 +109,7 @@ if weeks == 0:
     print(-1)
 else:
     hours = ects * 26 / weeks
-    print(hours)
     if hours > 168:
         print(-1)
+    else:
+        print(hours)
