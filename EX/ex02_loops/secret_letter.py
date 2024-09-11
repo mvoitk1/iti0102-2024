@@ -26,6 +26,7 @@ def secret_letter(letter: str) -> bool:
     else:
         return digits_count >= lowercase_count
 
+
 if __name__ == '__main__':
     print(secret_letter("sOMEteSTLETTer8"))  # True
     print(secret_letter("thisisNOTvaliD4"))  # False
