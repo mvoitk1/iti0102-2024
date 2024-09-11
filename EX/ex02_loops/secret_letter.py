@@ -13,7 +13,6 @@ def secret_letter(letter: str) -> bool:
     :param letter: secret letter
     :return: validation
     """
-
     uppercase_count = sum(1 for num in letter if num.isupper())
     lowercase_count = sum(1 for num in letter if num.islower())
     digits_count = sum(int(num) for num in letter if num.isdigit())
