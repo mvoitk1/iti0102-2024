@@ -17,7 +17,6 @@ def secret_letter(letter: str) -> bool:
     uppercase_count = sum(1 for num in letter if num.isupper())
     lowercase_count = sum(1 for num in letter if num.islower())
     digits_count = sum(int(num) for num in letter if num.isdigit())
-    print(uppercase_count, lowercase_count, digits_count)
     if uppercase_count < lowercase_count:
         return "False"
     elif digits_count > uppercase_count:
@@ -26,7 +25,6 @@ def secret_letter(letter: str) -> bool:
         return "False"
     else:
         return "True"
-
 
 if __name__ == '__main__':
     print(secret_letter("sOMEteSTLETTer8"))  # True
