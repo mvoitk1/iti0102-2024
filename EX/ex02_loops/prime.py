@@ -21,10 +21,8 @@ def is_prime_number(number: int) -> bool:
         if number % num == 0:
             return False
         else:
-            return True
-
-
-
+            if num + 1 == number:
+                return True
 if __name__ == '__main__':
     print(is_prime_number(2))  # -> True
     print(is_prime_number(9))  # -> True
