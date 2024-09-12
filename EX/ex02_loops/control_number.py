@@ -22,14 +22,10 @@ def control_number(encrypted_string: str) -> bool:
     lowercase = sum(1 for lower in encrypted_string if lower.islower())
     uppercase = sum(2 for upper in encrypted_string if upper.isupper())
     symbols = sum(5 for symbol in encrypted_string if symbol in '?!@#')
-    numbers = encrypted_string[-2:]
     total = lowercase + uppercase + symbols
-    if numbers[-2].isdigit() and numbers[-1].isdigit():
-        num = int(numbers)
-        return num == total
-    elif numbers[-1].isdigit():
-        num = int(numbers[-1])
-        return num == total
+    length = len(str(total))
+    c = encrypted_string[-length:]
+    return str(total) == c
 
 if __name__ == '__main__':
     print(control_number("mE0W5"))  # True
