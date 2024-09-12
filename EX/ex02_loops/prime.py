@@ -17,16 +17,16 @@ def is_prime_number(number: int) -> bool:
     for num in range(2, number + 1):
         if number == 2:
             return True
-        if number % num == 1:
-            return True
-        else:
+        if number % num != 1:
             return False
+        else:
+            return True
 
 
 
 if __name__ == '__main__':
     print(is_prime_number(2))  # -> True
-    print(is_prime_number(89))  # -> True
+    print(is_prime_number(9))  # -> True
     print(is_prime_number(23))  # -> True
     print(is_prime_number(4))  # -> False
     print(is_prime_number(7))  # -> True
