@@ -14,13 +14,17 @@ def is_prime_number(number: int) -> bool:
     :param number: the number to check.
     :return: boolean True if number is a prime number or False if number is not a prime number.
     """
+    divide_count = 1
     for num in range(2, number + 1):
-        if number == 2:
+        if num == 2:
             return True
-        if number % num != 1:
-            return False
-        else:
-            return True
+        if number % num == 0:
+            divide_count += 1
+
+    if divide_count > 2:
+        return False
+    else:
+        return True
 
 
 
