@@ -89,7 +89,7 @@ def is_different_from_old_password(old_pass: str, new_pass: str) -> bool:
         return False
     if lennew % 2 != 0:
         halfnewpass += 1
-    for i in range(lenol - halfnewpass):
+    for i in range(lenol - halfnewpass + 1):
         char = old_pass[i:i + halfnewpass]
         if char in new_pass or char in new_pass[::-1]:
             return False
@@ -222,6 +222,7 @@ if __name__ == '__main__':
     print(is_different_from_old_password("seinav2rv", "seinakapp"))  # -> False
     print(is_different_from_old_password("merineitsi99", "mereneitsi11"))  # -> False
     print(is_different_from_old_password("eva1970", "0791ave"))  # -> False
+    print(is_different_from_old_password("saunauks", "esiuks"))  # -> False
 
     print("\nPassword has your name:")
     print(is_name_in_password("ddccwemelani", "Melani Mets"))  # -> True
