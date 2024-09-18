@@ -80,8 +80,8 @@ def is_different_from_old_password(old_pass: str, new_pass: str) -> bool:
     :param new_pass: The new password
     :return: True if the new password is different enough, False otherwise
     """
-    new_pass.lower()
-    old_pass.lower()
+    new_pass = new_pass.lower()
+    old_pass = old_pass.lower()
     lennew = len(new_pass)
     lenol = len(old_pass)
     halfnewpass = lennew // 2
