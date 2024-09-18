@@ -24,12 +24,10 @@ def find_domain(email: str):
 
 
 def is_valid_domain(email: str):
-    """kotrollib, kas funktsiooni argumendina saadud emaili aadressis sisalduv domeeninimi (selle saab leida eelmist funktsiooni kasutades) on korrektne."""
-
-    m = find_domain(email).rfind(".")
+    """kontrollib, kas funktsiooni argumendina saadud emaili aadressis sisalduv domeeninimi (selle saab leida eelmist funktsiooni kasutades) on korrektne."""
     if find_domain(email).count(".") > 1:
         return False
-    if not find_domain(email).replace(".", "").isalnum():
+    if not find_domain(email).replace(".", "").isalpha():
         return False
     if find_domain(email).rfind(".") > 10:
         return False
