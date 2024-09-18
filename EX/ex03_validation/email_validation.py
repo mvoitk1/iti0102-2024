@@ -1,9 +1,8 @@
 """Email validation."""
 
-#
 
 def has_at_symbol(email: str):
-    """kontrollib, kas funktsiooni argumendina antud emaili aadress sisaldab @-sümbolit."""
+    """Kontrollib, kas funktsiooni argumendina antud emaili aadress sisaldab @-sümbolit."""
     if email.count('@'):
         return True
     else:
@@ -11,20 +10,20 @@ def has_at_symbol(email: str):
 
 
 def is_valid_username(email: str):
-    """kontrollib, kas funktsiooni argumendina antud emaili aadressi kasutajanime osa (osa enne @-sümbolit) sisaldab erisümboleid."""
+    """Kontrollib, kas funktsiooni argumendina antud emaili aadressi kasutajanime osa (osa enne @-sümbolit) sisaldab erisümboleid."""
     m = email.replace(".", "x")
     atloc = email.rfind("@")
     return m[:atloc].isalnum()
 
 
 def find_domain(email: str):
-    """leiab funktsiooni argumendina saadud emaili aadressist üles domeeni nime (osa pärast @-sümbolit) ja tagastab selle sõnena."""
+    """Leiab funktsiooni argumendina saadud emaili aadressist üles domeeni nime (osa pärast @-sümbolit) ja tagastab selle sõnena."""
     atloc = email.rfind("@")
     return email[atloc + 1:]
 
 
 def is_valid_domain(email: str):
-    """kontrollib, kas funktsiooni argumendina saadud emaili aadressis sisalduv domeeninimi (selle saab leida eelmist funktsiooni kasutades) on korrektne."""
+    """Kontrollib, kas funktsiooni argumendina saadud emaili aadressis sisalduv domeeninimi (selle saab leida eelmist funktsiooni kasutades) on korrektne."""
     if find_domain(email).count(".") > 1:
         return False
     if not find_domain(email).replace(".", "").isalpha():
@@ -42,21 +41,21 @@ def is_valid_domain(email: str):
 
 
 def is_valid_email_address(email: str):
-    """kontrollib terve funktsiooni argumendina saadud emaili aadressi korrektsust kasutades varem kirjutatud funktsioone."""
-    if has_at_symbol(email) == False:
+    """Kontrollib terve funktsiooni argumendina saadud emaili aadressi korrektsust kasutades varem kirjutatud funktsioone."""
+    if not has_at_symbol(email):
         return False
-    if is_valid_username(email) == False:
+    if not is_valid_username(email):
         return False
-    if is_valid_domain(email) == False:
+    if not is_valid_domain(email):
         return False
     else:
         return True
 
 
 def create_email_address(domain: str, username: str):
-    """koostab funktsiooni argumendina saadud domeeninimest ja kasutajanimest korrektse emailiaadressi kui see on võimalik."""
+    """Koostab funktsiooni argumendina saadud domeeninimest ja kasutajanimest korrektse emailiaadressi kui see on võimalik."""
     new_email = f"{username}@{domain}"
-    if is_valid_email_address(new_email) == False:
+    if not is_valid_email_address(new_email):
         return "Cannot create a valid email address using the given parameters!"
     else:
         return new_email
@@ -95,4 +94,3 @@ if __name__ == '__main__':
     print(create_email_address("jaani.org", "lennakuurma"))  # -> lennakuurma@jaani.org
     print(create_email_address("koobas.com",
                                "karu&pojad"))  # -> Cannot create a valid email address using the given parameters!
-
