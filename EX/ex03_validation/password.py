@@ -47,10 +47,14 @@ def includes_special(password: str) -> bool:
     :param password: Password to be checked
     :return: True if the password contains at least one special character, False otherwise
     """
-    if password.isalnum():
+    if password == "":
         return False
-    else:
+    if password.count(" "):
         return True
+    if not password.isalnum():
+        return True
+    else:
+        return False
 
 
 def includes_number(password: str) -> bool:
@@ -79,6 +83,8 @@ def is_different_from_old_password(old_pass: str, new_pass: str) -> bool:
     lennew = len(new_pass)
     lenol = len(old_pass)
     halfnewpass = lennew // 2
+    new_pass.lower()
+    old_pass.lower()
     if lennew % 2 != 0:
         halfnewpass += 1
     for i in range(lenol - halfnewpass):
@@ -86,7 +92,6 @@ def is_different_from_old_password(old_pass: str, new_pass: str) -> bool:
         if char in new_pass or char in new_pass[::-1]:
             return False
     return True
-
 
 
 def is_name_in_password(password: str, name: str) -> bool:
@@ -165,7 +170,6 @@ def is_password_valid(new_password: str, old_password: str, name: str, birthdate
     :param birthdate: The user's birthdate
     :return: True if the password is valid, False otherwise.
     """
-
     if not is_correct_length(new_password):
         return False
     if not includes_lowercase(new_password):
@@ -184,7 +188,6 @@ def is_password_valid(new_password: str, old_password: str, name: str, birthdate
         return False
     else:
         return True
-
 
 
 if __name__ == '__main__':
