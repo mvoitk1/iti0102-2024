@@ -9,8 +9,8 @@ def list_of_phones(all_phones: str) -> list[str]:
     The input string contains of phone brands and models, separated by comma.
     Both the brand and the model do not contain spaces (both are one word).
     """
-    list1 = all_phones.split(",")
-    return list1
+    return all_phones.split(",")
+
 
 
 def phone_brands(all_phones: str) -> list:
