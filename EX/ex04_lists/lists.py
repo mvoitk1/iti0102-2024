@@ -55,20 +55,15 @@ def search_by_brand(all_phones: str, brand: str) -> list:
 
     The search is case-insensitive.
     """
+    result = []
     if not all_phones:
         return []
-    if not all_phones.isalnum:
-        return []
-    all_phones.upper()
     m = brand.upper()
-    brands = []
-    unique_case = []
-    for char in all_phones.split(","):
-        char1 = char.upper()
-        if char1.count(m) >= 1:
-            brands.append(char)
-            unique_case.append(char)
-    return unique_case
+    for model in all_phones.split(","):
+        n = model.upper().split(" ")
+        if m == n[0]:
+            result.append(model)
+    return result
 
 
 def search_by_model(all_phones: str, model: str) -> list:
@@ -77,12 +72,11 @@ def search_by_model(all_phones: str, model: str) -> list:
 
     The search is case-insensitive.
     """
+    result = []
+    if not all_phones:
+        return []
     m = model.upper()
-    for char in all_phones.split(" "):
-        print(char)
-        char1 = char.upper()
-        if char1 == m:
-            return all_phones.split(",")
+
 
 
 if __name__ == '__main__':
