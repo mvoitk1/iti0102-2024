@@ -35,16 +35,13 @@ def phone_models(all_phones: str) -> list:
     """
     models = set()
     unique_order = []
-    for model in all_phones.split(","):
-        if len(model) >= 3:
-            brand = model.split(" ")[-2] and model.split(" ")[-1]
-        if len(model) == 2:
-            brand = model.split(" ")[-1]
-        if brand not in models:
-            models.add(brand)
-            unique_order.append(brand)
+    for word in all_phones.split(","):
+        brands = word.split(" ")[0]
+        model = " ".join(word.split(" ")[1:])
+        if model not in brands:
+            models.add(model)
+            unique_order.append(model)
     return list(unique_order)
-
 
 
 
@@ -54,7 +51,17 @@ def search_by_brand(all_phones: str, brand: str) -> list:
 
     The search is case-insensitive.
     """
-    return []
+    all_phones.upper()
+    brand.upper()
+    phone = []
+    for word in all_phones.split(","):
+        brands = word.split(" ")[0:]
+        brands1 = " ".join(word.split(" ")[0:])
+
+        if brand in brands:
+            phone.add(brands1)
+    return phone
+
 
 
 def search_by_model(all_phones: str, model: str) -> list:
