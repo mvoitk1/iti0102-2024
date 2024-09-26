@@ -1,7 +1,8 @@
 """Phone inventory."""
+from typing import List
 
 
-def list_of_phones(all_phones: str) -> str:
+def list_of_phones(all_phones: str) -> list[str]:
     """
     Return list of phones.
 
@@ -27,6 +28,7 @@ def phone_brands(all_phones: str) -> list:
             unique_order.append(brand)
     return list(unique_order)
 
+
 def phone_models(all_phones: str) -> list:
     """
     Return list of unique phone models.
@@ -36,13 +38,11 @@ def phone_models(all_phones: str) -> list:
     models = set()
     unique_order = []
     for word in all_phones.split(","):
-        brands = word.split(" ")[0]
         model = " ".join(word.split(" ")[1:])
-        if model not in brands:
+        if model not in models:
             models.add(model)
             unique_order.append(model)
     return list(unique_order)
-
 
 
 def search_by_brand(all_phones: str, brand: str) -> list:
@@ -52,16 +52,15 @@ def search_by_brand(all_phones: str, brand: str) -> list:
     The search is case-insensitive.
     """
     all_phones.upper()
-    brand.upper()
-    phone = []
-    for word in all_phones.split(","):
-        brands = word.split(" ")[0:]
-        brands1 = " ".join(word.split(" ")[0:])
-
-        if brand in brands:
-            phone.add(brands1)
-    return phone
-
+    m = brand.upper()
+    brands = []
+    unique_case = []
+    for char in all_phones.split(","):
+        char1 = char.upper()
+        if char1.count(m) >= 1:
+            brands.append(char)
+            unique_case.append(char)
+    return unique_case
 
 
 def search_by_model(all_phones: str, model: str) -> list:
@@ -70,7 +69,11 @@ def search_by_model(all_phones: str, model: str) -> list:
 
     The search is case-insensitive.
     """
-    return []
+    m = model.upper()
+    for char in all_phones.split(" "):
+        char1 = char.upper()
+        if char1 == m:
+            return all_phones.split(",")
 
 
 if __name__ == '__main__':
