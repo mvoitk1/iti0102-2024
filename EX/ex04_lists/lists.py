@@ -19,6 +19,8 @@ def phone_brands(all_phones: str) -> list:
 
     The order of the elements should be the same as in the input string (first appearance).
     """
+    if not all_phones:
+        return []
     brands = set()
     unique_order = []
     for model in all_phones.split(","):
@@ -35,6 +37,8 @@ def phone_models(all_phones: str) -> list:
 
     The order of the elements should be the same as in the input string (first appearance).
     """
+    if not all_phones:
+        return []
     models = set()
     unique_order = []
     for word in all_phones.split(","):
@@ -51,6 +55,8 @@ def search_by_brand(all_phones: str, brand: str) -> list:
 
     The search is case-insensitive.
     """
+    if not all_phones:
+        return []
     all_phones.upper()
     m = brand.upper()
     brands = []
