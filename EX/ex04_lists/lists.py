@@ -2,16 +2,16 @@
 from typing import List
 
 
-def list_of_phones(all_phones: str) -> list[str]:
+def list_of_phones(all_phones: str) -> list:
     """
     Return list of phones.
 
     The input string contains of phone brands and models, separated by comma.
     Both the brand and the model do not contain spaces (both are one word).
     """
-    return all_phones.split(",")
-
-
+    m = []
+    m += all_phones.split(",")
+    return m
 
 def phone_brands(all_phones: str) -> list:
     """
