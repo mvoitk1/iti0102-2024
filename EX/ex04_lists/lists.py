@@ -71,6 +71,7 @@ def search_by_model(all_phones: str, model: str) -> list:
     """
     m = model.upper()
     for char in all_phones.split(" "):
+        print(char)
         char1 = char.upper()
         if char1 == m:
             return all_phones.split(",")
