@@ -57,6 +57,8 @@ def search_by_brand(all_phones: str, brand: str) -> list:
     """
     if not all_phones:
         return []
+    if not all_phones.isalnum:
+        return []
     all_phones.upper()
     m = brand.upper()
     brands = []
