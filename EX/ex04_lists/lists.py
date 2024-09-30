@@ -75,12 +75,13 @@ def search_by_model(all_phones: str, model: str) -> list:
     result = []
     if not all_phones:
         return []
-    m = model.upper()
-    for models in all_phones.split(","):
-        n = models.upper().split(" ")
-        if n[0] == m:
-            result.append(models)
+    model = model.upper()
+    for phone in all_phones.split(","):
+        words = phone.split(" ")
+        if any(word.upper() == model.upper() for word in words[1:]):
+            result.append(phone)
     return result
+
 
 if __name__ == '__main__':
     print(list_of_phones("Google Pixel,Honor Magic5,Google Pixel"))
