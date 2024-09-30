@@ -13,6 +13,7 @@ def list_of_phones(all_phones: str) -> list:
 
     return all_phones.split(",")
 
+
 def phone_brands(all_phones: str) -> list:
     """
     Return list of unique phone brands.
@@ -108,4 +109,3 @@ if __name__ == '__main__':
     # []
     print(search_by_model("IPhone proX,IPhone 12 Pro,IPhone 14 pro Max", "12 Pro"))
     # []
-
