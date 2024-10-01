@@ -17,10 +17,13 @@ def is_valid(number: str) -> bool:
         return False
     if not number.split(" ")[1].isdigit():
         return False
+    if not number.split(" ")[0][1:].isdigit():
+        return False
     if len(number.split(" ")[1]) <= 6:
         return False
     else:
         return True
+
 
 
 
@@ -31,4 +34,4 @@ if __name__ == "__main__":
     print(is_valid("+1 1234567")) # => True
     print(is_valid("+3721234567")) # => False
     print(is_valid("+372 123456")) # => False
-    print(is_valid("+3a2 A12345*7")) # => False
+    print(is_valid("+372A12345*7")) # => False
