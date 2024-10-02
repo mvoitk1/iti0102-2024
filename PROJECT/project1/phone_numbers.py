@@ -31,7 +31,7 @@ def remove_unnecessary_chars(number: str) -> str:
     for i in number:
         if i.isdigit():
             result += i
-    if result[3:] is "":
+    if result[3:] == "":
         return result[:3]
     if result[:3] == "372":
         return "+372 " + result[3:]
