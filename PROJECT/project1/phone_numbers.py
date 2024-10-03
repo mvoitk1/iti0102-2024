@@ -3,10 +3,13 @@
 
 def add_country_code(number: str) -> str:
     """Check if number contains country code"""
-    if number[0:4] != "+372":
-        return "+372 " + number
-    else:
-        return number
+    try:
+        phone_number = number.split(" ", 1)[1]
+    except IndexError:
+        return f"+372 {number}"
+    country_code = number.split(" ", 1)[0]
+    if len(country_code) >= 1:
+        return country_code + " " + phone_number
 
 
 def is_valid(number: str) -> bool:
@@ -26,17 +29,33 @@ def is_valid(number: str) -> bool:
 
 
 def remove_unnecessary_chars(number: str) -> str:
-    """Remove unnecessary characters"""
-    result = ""
-    for i in number:
+    """Remove unnecessary characters from number"""
+    country_code = number.split(" ", 1)[0]
+    try:
+        phone_number = number.split(" ", 1)[1]
+    except IndexError:
+        return "".join([nr for nr in country_code if nr.isdigit()])
+    country_code_nr = ""
+    phone_number_nr = ""
+    """Country code and phone number without chars"""
+    for i in country_code:
         if i.isdigit():
-            result += i
-    if result[3:] == "":
-        return result[:3]
-    if result[:3] == "372":
-        return "+372 " + result[3:]
+            country_code_nr += i
+    for i in phone_number:
+        if i.isdigit():
+            phone_number_nr += i
+    """Find index of plus char"""
+    plus_index = 0
+    for i in range(len(country_code)):
+        if country_code[i] == "+":
+            plus_index = i
+        elif country_code[i] != "+":
+            break
+    """Check if number needs country code and phone number"""
+    if "+" in country_code[:plus_index + 1] and len(phone_number_nr) > 0 and len(country_code_nr) > 0:
+        return "+" + country_code_nr + " " + phone_number_nr
     else:
-        return result
+        return f"{country_code_nr + phone_number_nr}"
 
 
 def get_last_numbers(numbers: list[str], n: int) -> list[str]:
@@ -48,9 +67,23 @@ def get_last_numbers(numbers: list[str], n: int) -> list[str]:
         return numbers
     return numbers[m-n:]
 
-"""
+
 def correct_numbers(numbers: list[str]) -> list[str]:
-"""
+    wrong_numbers = []
+    result = []
+    missing_nr = "1234567"
+    for number in numbers:
+        number = remove_unnecessary_chars(number)
+        if is_valid(number):
+            result.append(number)
+        if number.count(" ") == 0 and 7 <= len(number) <= 9:
+            result.append(add_country_code(number))
+    return result
+
+
+
+
+
 
 if __name__ == "__main__":
     print(add_country_code("1234567"))  # => "+372 1234567"
@@ -69,11 +102,8 @@ if __name__ == "__main__":
     print(remove_unnecessary_chars("+abc 55fd"))  # => "55"
     print(remove_unnecessary_chars("+abc   ++ "))  # => ""
     print(remove_unnecessary_chars("+372 adbbcc%$"))  # => "372"
-
-    """
     print(correct_numbers(["+372 12345", "1234567", "+111 23456789", "456"])) # => ["+372 1234567", "+111 23456789"]
     print(correct_numbers(["1234567", "+1 234567890", "5551234", "+372 51234567", "+372 59876543"])) # => ["+372 1234567", "+1 234567890", "+372 5551234", "+372 51234567", "+372 59876543"]
     print(correct_numbers(["+372 123456", "+44 1234567AAA", "555-1234"])) # => ["+44 1234567", "+372 5551234"]
     print(correct_numbers(["555-1234", "123", "AAAAA"])) # => ["+372 5551234"]
     print(correct_numbers(["5234", "123", "A8AA", "+1 12345"])) # => []
-    """
