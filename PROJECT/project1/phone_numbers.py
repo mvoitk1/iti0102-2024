@@ -74,15 +74,13 @@ def get_last_numbers(numbers: list[str], n: int) -> list[str]:
 def get_first_correct_number(names: list[str], numbers: list[str], name: str) -> str | None:
     m = names.index(name)
     result = ""
-    if name not in names:
-        return None
     if not is_valid(numbers[m]):
         m += 1
     if is_valid(numbers[m]):
         result += numbers[m]
     if result == "":
         result = None
-        if numbers[m] not in names:
+        if name not in names:
             result = None
     return result
 
