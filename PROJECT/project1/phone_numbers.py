@@ -33,32 +33,27 @@ def is_valid(number: str) -> bool:
 
 def remove_unnecessary_chars(number: str) -> str:
     """Remove unnecessary characters from number"""
-    country_code = number.split(" ", 1)[0]
-    try:
-        phone_number = number.split(" ", 1)[1]
-    except IndexError:
-        phone_number = ""
-    country_code_nr = ""
-    phone_number_nr = ""
-    """Country code and phone number without chars"""
-    for i in country_code:
-        if i.isdigit():
-            country_code_nr += i
-    for i in phone_number:
-        if i.isdigit():
-            phone_number_nr += i
-    """Find index of plus char"""
-    plus_index = 0
-    for i in range(len(country_code)):
-        if country_code[i] == "+":
-            plus_index = i
-        elif country_code[i] != "+":
-            break
-    """Check if number needs country code and phone number"""
-    if "+" in country_code[:plus_index + 1] and len(phone_number_nr) > 0 and len(country_code_nr) > 0:
-        return "+" + country_code_nr + " " + phone_number_nr
+
+    # Split once at the first space if it exists
+    parts = number.strip().split(" ", 1)
+
+    # Handle country code and phone number separately
+    if len(parts) == 2:
+        country_code = parts[0]
+        phone_number = parts[1]
     else:
-        return f"{country_code_nr + phone_number_nr}"
+        phone_number = parts[0]
+        country_code = ""
+
+    # Remove non-numeric characters
+    country_code_nr = "".join([i for i in country_code if i.isdigit()])
+    phone_number_nr = "".join([i for i in phone_number if i.isdigit()])
+
+    # Check if number needs country code formatting
+    if country_code.startswith("+") and len(country_code_nr) > 0 and len(phone_number_nr) > 0:
+        return f"+{country_code_nr} {phone_number_nr}"
+    else:
+        return country_code_nr + phone_number_nr
 
 
 def get_last_numbers(numbers: list[str], n: int) -> list[str]:
