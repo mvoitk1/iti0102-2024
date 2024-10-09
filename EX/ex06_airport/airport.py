@@ -19,10 +19,10 @@ def destinations_and_times(flights: list) -> dict:
     :param flights: given list from database.
     :return: dictionary where keys are destinations and values are lists of departure times.
     """
-    a = str(flights)
-    b = a.split(',')
-
-    return b[0], b[1]
+    nr = 0
+    a = flights[nr]
+    a = a.split(',')
+    return {a[0], a[1]}
 
 
 def sort_dict_values(dictionary: dict) -> dict:
