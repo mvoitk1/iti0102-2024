@@ -22,7 +22,7 @@ def destinations_and_times(flights: list) -> dict:
     adict = {}
     a = flights[0]
     a = a.split(',')
-    adict[a[0]] = a[1]
+    adict[a[0]] = [a[1]]
     return adict
 
 
