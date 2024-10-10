@@ -38,7 +38,9 @@ def sort_dict_values(dictionary: dict) -> dict:
     Return a dictionary where all the values are in ascending order.
     The order of the keys is not important.
     """
-    pass
+    for i in dictionary:
+        dictionary[i] = sorted(dictionary[i])
+    return dictionary
 
 
 def flights_to_destination(flights: list, destination: str) -> list:
@@ -55,7 +57,9 @@ def flights_to_destination(flights: list, destination: str) -> list:
     :param destination: chosen destination for which we want to know the departure times.
     :return: list of departures (sorted in ascending order) for that destination.
     """
-    pass
+    dest = destinations_and_times(flights)
+    if destination in dest:
+        return sorted(dest[destination])
 
 
 def flights_schedule(flights: list) -> dict:
@@ -72,7 +76,14 @@ def flights_schedule(flights: list) -> dict:
     :return: dictionary where the keys are departure times and values are tuples containing the destination and
     flight number.
     """
-    pass
+    result = {}
+    for flight in flights:
+        a = flight.split(',')
+        if a[1] in result:
+            result[a[1]].append(a[0])
+        else:
+            result[a[1]] = [a[0], a[3]]
+    return result
 
 
 def destinations_list(schedule: dict) -> list:
@@ -82,7 +93,12 @@ def destinations_list(schedule: dict) -> list:
     :param schedule: Dictionary containing the flight schedule (the result of flights_schedule function).
     :return: Alphabetically sorted list of unique destinations.
     """
-    pass
+    r = []
+    for i, a in schedule.values():
+        if i not in r:
+            r.append(i)
+    r = sorted(r)
+    return r
 
 
 def airlines_operating_today(schedule: dict, airline_names: dict) -> set:
@@ -100,7 +116,11 @@ def airlines_operating_today(schedule: dict, airline_names: dict) -> set:
     :param airline_names: Dictionary containing airline codes and corresponding names.
     :return: Set of unique airline names operating today.
     """
-    pass
+    result = set()
+    for i in airline_names.values():
+        if i not in result:
+            result.add(i)
+    return result
 
 
 def destinations_by_airline(schedule: dict, airline_names: dict) -> dict:
@@ -117,7 +137,12 @@ def destinations_by_airline(schedule: dict, airline_names: dict) -> dict:
     :param airline_names: Dictionary containing mapping of airline codes to airline names.
     :return: Dictionary of airline names to sets of destinations.
     """
-    pass
+    result = {}
+    for i in airline_names.values():
+        for a, b in schedule.values():
+            result[i] = [a]
+    return result
+
 
 
 if __name__ == '__main__':
