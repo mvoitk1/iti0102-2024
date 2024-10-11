@@ -39,9 +39,7 @@ def flights_to_destination(flights: list, destination: str) -> list:
     :return: list of departures (sorted in ascending order) for that destination.
     """
     dest = destinations_and_times(flights)
-    if not flights:
-        return []
-    if not destination:
+    if not flights or not destination:
         return []
     if destination in dest:
         return sorted(dest[destination])
@@ -110,7 +108,6 @@ def airlines_operating_today(schedule: dict, airline_names: dict) -> set:
     return result
 
 
-
 def destinations_by_airline(schedule: dict, airline_names: dict) -> dict:
     """
     Return a dictionary of destinations by airline names.
@@ -136,10 +133,6 @@ def destinations_by_airline(schedule: dict, airline_names: dict) -> dict:
                 result[airline] = set()
             result[airline].add(dest)
     return result
-
-
-
-
 
 
 if __name__ == '__main__':
