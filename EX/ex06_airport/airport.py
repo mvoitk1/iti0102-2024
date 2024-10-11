@@ -21,19 +21,7 @@ def sort_dict_values(dictionary: dict) -> dict:
 
 
 def flights_to_destination(flights: list, destination: str) -> list:
-    """
-    Return flight times for the given destination.
-
-    People want to know when flights for their chosen destination take off today.
-    Using the functions written before, find and return the list of departure times
-    (in ascending order) for that destination today.
-
-    If there are no flights to the chosen destination, return empty list.
-
-    :param flights: given list from database (the same as in destinations_and_times).
-    :param destination: chosen destination for which we want to know the departure times.
-    :return: list of departures (sorted in ascending order) for that destination.
-    """
+    """Return flight times for the given destination."""
     dest = destinations_and_times(flights)
     if not flights:
         return []
@@ -41,20 +29,9 @@ def flights_to_destination(flights: list, destination: str) -> list:
         return sorted(dest[destination])
     return []
 
+
 def flights_schedule(flights: list) -> dict:
-    """
-    Return flight schedule by departure times.
-
-    Create a dictionary containing the flight schedule for the day, where the keys are the departure times
-    and the values are tuples which contain the destination and the flight number
-    {time1: (destination, flight_number), time2: (destination, flight_number), ...}.
-
-    The order of the keys (departure times) is not important.
-
-    :param flights: given list from database (the same as in destinations_and_times).
-    :return: dictionary where the keys are departure times and values are tuples containing the destination and
-    flight number.
-    """
+    """Return flight schedule by departure times."""
     result = {}
     for flight in flights:
         a = flight.split(',')
@@ -66,12 +43,7 @@ def flights_schedule(flights: list) -> dict:
 
 
 def destinations_list(schedule: dict) -> list:
-    """
-    Return a list of unique destinations for the day from the given flight schedule, sorted alphabetically.
-
-    :param schedule: Dictionary containing the flight schedule (the result of flights_schedule function).
-    :return: Alphabetically sorted list of unique destinations.
-    """
+    """Return a list of unique destinations for the day from the given flight schedule, sorted alphabetically."""
     r = []
     for i, a in schedule.values():
         if i not in r:
@@ -81,20 +53,7 @@ def destinations_list(schedule: dict) -> list:
 
 
 def airlines_operating_today(schedule: dict, airline_names: dict) -> set:
-    """
-    Return a set of unique airline names that have flights operating today.
-
-    Schedule is the result of the flights_schedule function.
-    Airline names are presented as a dictionary where the key is the airline code
-    and the value is the corresponding airline name.
-
-    Flight code contains 3 letters and 4 numbers. The 3-letter code indicates the airline code.
-    So, the 3-letter code should be taken from the airline_names dictionary (key).
-
-    :param schedule: Dictionary containing the flight schedule (the result of flights_schedule function).
-    :param airline_names: Dictionary containing airline codes and corresponding names.
-    :return: Set of unique airline names operating today.
-    """
+    """Return a set of unique airline names that have flights operating today."""
     result = set()
     for val in schedule.values():
         code = val[1]
@@ -105,19 +64,7 @@ def airlines_operating_today(schedule: dict, airline_names: dict) -> set:
 
 
 def destinations_by_airline(schedule: dict, airline_names: dict) -> dict:
-    """
-    Return a dictionary of destinations by airline names.
-
-    Returns a dictionary where the keys are airline names and the values are sets of unique destinations
-    that the airline is flying to today.
-
-    Airline names is in the same format as in airlines_operating_today.
-    The 3-letter code from the flight number can be used to find the airline name.
-
-    :param schedule: Dictionary containing the flight schedule (the result of flights_schedule function).
-    :param airline_names: Dictionary containing mapping of airline codes to airline names.
-    :return: Dictionary of airline names to sets of destinations.
-    """
+    """Return a dictionary of destinations by airline names."""
     result = {}
     for i in schedule.values():
         dest = i[0]
