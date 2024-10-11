@@ -67,7 +67,7 @@ def flights_schedule(flights: list) -> dict:
         if a[1] in result:
             result[a[1]].append(a[0])
         else:
-            result[a[1]] = [a[0], a[3]]
+            result[a[1]] = (a[0], a[3])
     return result
 
 
