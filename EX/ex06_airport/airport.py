@@ -39,7 +39,7 @@ def flights_to_destination(flights: list, destination: str) -> list:
     :return: list of departures (sorted in ascending order) for that destination.
     """
     dest = destinations_and_times(flights)
-    if not destination or flights:
+    if not flights:
         return []
     if destination in dest:
         return sorted(dest[destination])
