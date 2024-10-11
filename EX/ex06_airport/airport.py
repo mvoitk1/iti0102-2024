@@ -41,6 +41,8 @@ def flights_to_destination(flights: list, destination: str) -> list:
     dest = destinations_and_times(flights)
     if not flights:
         return []
+    if not destination:
+        return []
     if destination in dest:
         return sorted(dest[destination])
 
