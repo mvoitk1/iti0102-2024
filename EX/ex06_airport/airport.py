@@ -126,10 +126,19 @@ def destinations_by_airline(schedule: dict, airline_names: dict) -> dict:
     :return: Dictionary of airline names to sets of destinations.
     """
     result = {}
-    for i in airline_names.values():
-        for a, b in schedule.values():
-            result[i] = [a]
+    for i in schedule.values():
+        dest = i[0]
+        code = i[1]
+        aircode = code[:3]
+        if aircode in airline_names:
+            airline = airline_names[aircode]
+            if airline not in result:
+                result[airline] = set()
+            result[airline].add(dest)
     return result
+
+
+
 
 
 
