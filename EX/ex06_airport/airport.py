@@ -4,20 +4,6 @@
 def destinations_and_times(flights: list) -> dict:
     """
     Create a dictionary containing destinations with the departure times for this destination today.
-
-    Flights in the list are in the format: "Tallinn,08:00,01h30m,OWL1234"
-    Where different parts are separated by comma:
-    - destination
-    - departure time
-    - flight duration
-    - flight number
-
-    Result format: {destination1: [time1, time2, ...], destination2: [time1, time2, ...]}.
-
-    The order of departure times and destinations are not important.
-
-    :param flights: given list from database.
-    :return: dictionary where keys are destinations and values are lists of departure times.
     """
     result = {}
     for flight in flights:
@@ -32,11 +18,6 @@ def destinations_and_times(flights: list) -> dict:
 def sort_dict_values(dictionary: dict) -> dict:
     """
     Sort dictionary values in ascending order.
-
-    This function should be applied to the previous function's result to get the departure times ordered.
-
-    Return a dictionary where all the values are in ascending order.
-    The order of the keys is not important.
     """
     for i in dictionary:
         dictionary[i] = sorted(dictionary[i])
@@ -58,6 +39,8 @@ def flights_to_destination(flights: list, destination: str) -> list:
     :return: list of departures (sorted in ascending order) for that destination.
     """
     dest = destinations_and_times(flights)
+    if not destination or flights:
+        return []
     if destination in dest:
         return sorted(dest[destination])
 
