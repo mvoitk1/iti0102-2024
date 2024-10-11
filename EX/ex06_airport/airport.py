@@ -2,9 +2,7 @@
 
 
 def destinations_and_times(flights: list) -> dict:
-    """
-    Create a dictionary containing destinations with the departure times for this destination today.
-    """
+    """Create a dictionary containing destinations with the departure times for this destination today."""
     result = {}
     for flight in flights:
         a = flight.split(',')
@@ -16,9 +14,7 @@ def destinations_and_times(flights: list) -> dict:
 
 
 def sort_dict_values(dictionary: dict) -> dict:
-    """
-    Sort dictionary values in ascending order.
-    """
+    """Sort dictionary values in ascending order."""
     for i in dictionary:
         dictionary[i] = sorted(dictionary[i])
     return dictionary
@@ -39,11 +35,11 @@ def flights_to_destination(flights: list, destination: str) -> list:
     :return: list of departures (sorted in ascending order) for that destination.
     """
     dest = destinations_and_times(flights)
-    if not flights or not destination:
+    if not flights:
         return []
     if destination in dest:
         return sorted(dest[destination])
-
+    return []
 
 def flights_schedule(flights: list) -> dict:
     """
