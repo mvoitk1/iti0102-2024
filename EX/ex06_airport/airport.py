@@ -102,10 +102,13 @@ def airlines_operating_today(schedule: dict, airline_names: dict) -> set:
     :return: Set of unique airline names operating today.
     """
     result = set()
-    for i in airline_names.values():
-        if i not in schedule:
-            result.add(i)
+    for val in schedule.values():
+        code = val[1]
+        aircode = code[:3]
+        if aircode in airline_names:
+            result.add(airline_names[aircode])
     return result
+
 
 
 def destinations_by_airline(schedule: dict, airline_names: dict) -> dict:
