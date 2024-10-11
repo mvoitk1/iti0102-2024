@@ -103,7 +103,7 @@ def airlines_operating_today(schedule: dict, airline_names: dict) -> set:
     """
     result = set()
     for i in airline_names.values():
-        if i not in result:
+        if i not in schedule:
             result.add(i)
     return result
 
