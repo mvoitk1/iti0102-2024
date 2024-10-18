@@ -3,17 +3,13 @@ import re
 
 
 def find_words(text: str) -> list:
-    """
-    Given string text, return all the words in that string.
-    """
+    """Given string text, return all the words in that string."""
     match = re.findall(r"[A-Z,ÖÄÜÕ][a-zöäüõ]+", text)
     return match
 
 
 def find_words_with_vowels(text: str) -> list:
-    """
-    Given string text, return all the words in that string that start with a vowel.
-    """
+    """Given string text, return all the words in that string that start with a vowel."""
     result = []
     match = re.findall(r"[A-Z,ÖÄÜÕ][a-zöäüõ]+", text)
     for a in match:
@@ -23,41 +19,31 @@ def find_words_with_vowels(text: str) -> list:
 
 
 def find_sentences(text: str) -> list:
-    """
-    Given string text, return all sentences in that string.
-    """
+    """Given string text, return all sentences in that string."""
     match = re.findall(r"[A-ZÄÖÜÕ][^.?!]*[.?!]+", text)
     return match
 
 
 def find_words_from_sentence(sentence: str) -> list:
-    """
-    Given a sentence, return all words in that sentence.
-    """
+    """Given a sentence, return all words in that sentence."""
     return re.findall(r"\w+|\d+", sentence)
 
 
 def find_words_from_sentences_only(text: str) -> list:
-    """
-    Given string text, return all words in that string that are a part of a sentence in that string.
-    """
+    """Given string text, return all words in that string that are a part of a sentence in that string."""
     sentences = str(find_sentences(text))
     words = find_words_from_sentence(sentences)
     return words
 
 
 def find_years(text: str) -> list:
-    """
-    Given string text, return a list of all 4-digit numbers (years) in that string.
-    """
+    """Given string text, return a list of all 4-digit numbers (years) in that string."""
     match = re.findall(r"(?<!\d)(\d{4})(?!\d)", text)
     return [int(year) for year in match]
 
 
 def find_phone_numbers(text: str) -> dict:
-    """
-    Given string text, return a dictionary of all the phone numbers in that text.
-    """
+    """Given string text, return a dictionary of all the phone numbers in that text."""
     result = {}
     match = re.findall(r"(\+\d{3} ?)?(\d{7,8})", text)
     for area_code, number in match:
@@ -80,7 +66,7 @@ if __name__ == '__main__':
     # ['Apelsin', 'Õun', 'Ahven']
 
     print(find_sentences('See on esimene - lause. See on ä teine lause! see ei ole lause. Aga kas see on? jah, oli.'))
-    #->['See on esimene - lause.', 'See on ä teine lause!', 'Aga kas see on?']
+    # ['See on esimene - lause.', 'See on ä teine lause!', 'Aga kas see on?']
 
     print(find_sentences('ei ole lause. See on!!! See ka...Ja see... See pole'))
     # ['See on!!!', 'See ka...', 'Ja see...']
