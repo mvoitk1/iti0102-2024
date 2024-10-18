@@ -24,7 +24,7 @@ def parse(row: str) -> tuple:
     for groups in match:
         for a in groups:
             if a == '':
-                result += ('None', )
+                result += (None, )
             else:
                 result += (a, )
     return result
