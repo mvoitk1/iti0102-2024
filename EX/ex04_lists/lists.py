@@ -22,12 +22,10 @@ def phone_brands(all_phones: str) -> list:
     """
     if not all_phones:
         return []
-    brands = set()
     unique_order = []
     for model in all_phones.split(","):
         brand = model.split(" ")[0]
-        if brand not in brands:
-            brands.add(brand)
+        if brand not in unique_order:
             unique_order.append(brand)
     return list(unique_order)
 
