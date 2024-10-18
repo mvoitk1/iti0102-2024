@@ -1,6 +1,5 @@
 """Entry."""
 import re
-from xml.dom.minicompat import NodeList
 
 
 def parse(row: str) -> tuple:
@@ -32,7 +31,6 @@ def parse(row: str) -> tuple:
             groups[6] if groups[6] != '' else None,
             groups[7] if groups[7] != '' else None
         )
-
     return result
 
 
@@ -51,4 +49,3 @@ if __name__ == '__main__':
     print()
     print(parse('39712047623'))
     # (None, None, '39712047623', None, None, None)
-    print(parse('HeinoPlekk697120476235688736412-09-2020Tartu mnt 183,Tallinn,16881,Eesti'))
