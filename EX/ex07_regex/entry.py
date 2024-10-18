@@ -29,7 +29,7 @@ def parse(row: str) -> tuple:
             groups[1] if groups[1] != '' else None,
             groups[2] if groups[2] != '' else None,
             groups[3] if groups[3] != '' else None,
-            groups[4] if groups[4] != '' else None,
+            groups[6] if groups[6] != '' else None,
             groups[7] if groups[7] != '' else None
         )
 
