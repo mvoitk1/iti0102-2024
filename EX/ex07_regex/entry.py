@@ -20,7 +20,7 @@ def parse(row: str) -> tuple:
     :return: tuple of values found in given string
     """
     result = ()
-    match = re.findall(r"([A-Z][a-z]+)?([A-Z][a-z]+)?(\d{11})(\+\d{3}\s?\d{8})?(\d{2}-\d{2}-\d{4})?(.+)?", row)
+    match = re.findall(r"([A-Z][a-z]+)?([A-Z][a-z]+)?(\d{11})((\+\d{3}\s)?(\d{8}))?(\d{2}-\d{2}-\d{4})?(.+)?", row)
     for groups in match:
         for a in groups:
             if a == '':
