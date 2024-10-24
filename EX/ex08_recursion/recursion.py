@@ -20,7 +20,8 @@ def recursive_reverse(string: str) -> str:
     :param string: input string
     :return: reversed input string
     """
-    if string == "": return ""
+    if string == "":
+        return ""
     return recursive_reverse(string[1:]) + string[0]
 
 
@@ -46,7 +47,8 @@ def recursive_sum(num: int) -> int:
     :param num: the last number to add to the sum.
     :return: sum of integers from 0 up to given number.
     """
-    if num == 0: return 0
+    if num == 0:
+        return 0
     return recursive_sum(num - 1) + num
 
 
@@ -57,9 +59,11 @@ def loop_factorial(num: int) -> int:
     :param num: integer from which the factorial should be calculated.
     :return: factorial of given number
     """
-    if num == 0: return 1
+    if num == 0:
+        return 1
     answer = 1
-    if num < 0 : return -1
+    if num < 0:
+        return -1
     for a in range(1, num + 1):
         answer *= a
     return answer
@@ -74,8 +78,10 @@ def recursive_factorial(num: int) -> int:
     :param num: integer from which the factorial should be calculated.
     :return: factorial of given number
     """
-    if num == 0: return 1
-    if num < 0: return -1
+    if num == 0:
+        return 1
+    if num < 0:
+        return -1
     return recursive_factorial(num - 1) * num
 
 
@@ -91,7 +97,8 @@ def check_palindrome(string: str) -> bool:
     :param string: string argument
     :return: boolean. True if 'string' is a palindrome, False otherwise
     """
-    if string == "": return True
+    if string == "":
+        return True
     if string[0] == string[-1]:
         return check_palindrome(string[1:-1])
     return False
@@ -107,10 +114,14 @@ def check_for_prime(num: int, i=None) -> bool:
     :param i: used to check if 'num' is a multiple of some integer.
     :return: boolean. True if 'num' is prime, False otherwise
     """
-    if num < 2: return False
-    if i is None: i = 2
-    if i * i > num: return True
-    if num % i == 0: return False
+    if num < 2:
+        return False
+    if i is None:
+        i = 2
+    if i * i > num:
+        return True
+    if num % i == 0:
+        return False
     return check_for_prime(num, i + 1)
 
 
@@ -129,8 +140,10 @@ def replace(input_string: str, char_to_replace: str, new_string: str) -> str:
     :param new_string: string of characters that will replace all occurences of 'char_to_replace'
     :return: input string with all 'char_to_replace' characters replaced with 'new_string'-s
     """
-    if len(char_to_replace) != 1: return f"Length of char_to_replace must be one character!"
-    if input_string == "": return ""
+    if len(char_to_replace) != 1:
+        return "Length of char_to_replace must be one character!"
+    if input_string == "":
+        return ""
     if input_string[0] == char_to_replace:
         return new_string + replace(input_string[1:], char_to_replace, new_string)
     return input_string[0] + replace(input_string[1:], char_to_replace, new_string)
@@ -156,11 +169,16 @@ def fibonacci(num: int, fib_list=None) -> list | None:
     :param fib_list: used to pass the currently computed list on numbers
     :return: list of the first 'num' Fibonacci numbers
     """
-    if num < 0: return None
-    if num == 0: return []
-    if num == 1: return [0]
-    if num == 2: return [0, 1]
-    if fib_list is None: fib_list = [0, 1]
+    if num < 0:
+        return None
+    if num == 0:
+        return []
+    if num == 1:
+        return [0]
+    if num == 2:
+        return [0, 1]
+    if fib_list is None:
+        fib_list = [0, 1]
     if len(fib_list) < num:
         nextt = fib_list[-1] + fib_list[-2]
         fib_list.append(nextt)
@@ -180,7 +198,8 @@ def x_sum_loop(nums: list, x: int) -> int:
     :param x: number indicating every which num to add to sum
     :return: sum of every x'th number in the list
     """
-    if x == 0 or nums == "": return 0
+    if x == 0 or nums == "":
+        return 0
     total = 0
     if x > 0:
         for i in range(x - 1, len(nums), x):
@@ -205,7 +224,8 @@ def x_sum_recursion(nums: list, x: int) -> int:
     :param x: number indicating every which num to add to sum
     :return: sum of every x'th number in the list
     """
-    if x == 0 or not nums: return 0
+    if x == 0 or not nums:
+        return 0
     if x > 0:
         if len(nums) < x:
             return 0
