@@ -63,7 +63,6 @@ def swap_header_and_row_in_csv_file(header: list, row: list):
         csv_writer.writerow(header)
 
 
-
 if __name__ == '__main__':
     mesh_two_list_to_csv_file(['data1', 'data2'], ['data3', 'data4'], 'mesh_two_list_to_csv_file.csv')
 
