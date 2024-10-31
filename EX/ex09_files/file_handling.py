@@ -57,8 +57,6 @@ def swap_header_and_row_in_csv_file(header: list, row: list):
     """
     with open("swapped_file.csv", "w", newline='') as output_file:
         csv_writer = csv.writer(output_file)
-        if not header or not row:
-            csv_writer.whiterow("[]")
         if len(header) < len(row):
             header = header + [''] * (len(row) - len(header))
         csv_writer.writerow(row)
