@@ -1,8 +1,8 @@
-"""Project 1"""
+"""Project 1."""
 
 
 def add_country_code(number: str) -> str:
-    """Check if number contains country code"""
+    """Check if number contains country code."""
     try:
         phone_number = number.split(" ", 1)[1]
     except IndexError:
@@ -13,7 +13,7 @@ def add_country_code(number: str) -> str:
 
 
 def is_valid(number: str) -> bool:
-    """Check if number is valid"""
+    """Check if number is valid."""
     try:
         if number[0] != "+":
             return False
@@ -31,43 +31,44 @@ def is_valid(number: str) -> bool:
         return True
 
 
-
 def remove_unnecessary_chars(number: str) -> str:
-    """Remove unnecessary characters from number"""
-    if " " in number.strip():
-        country_code = number.split(" ", 1)[0]
-        phone_number = number.split(" ", 1)[1]
-    else:
-        phone_number = number
-        country_code = ""
+    """Remove unnecessary characters from the number."""
+    number = number.strip()
+    """Check if number has country code."""
     country_code_nr = ""
     phone_number_nr = ""
-    """Country code and phone number without chars"""
-    for i in country_code:
-        if i.isdigit():
-            country_code_nr += i
-    for i in phone_number:
-        if i.isdigit():
-            phone_number_nr += i
-    """Check if number needs country code and phone number"""
-    if "+" in number[:3] and len(phone_number_nr) > 0 and len(country_code_nr) > 0:
-        return "+" + country_code_nr + " " + phone_number_nr
+    has_country_code = number.startswith('+')
+    """Iterate through characters and categorize them."""
+    found_space = False
+    for i, char in enumerate(number):
+        if char.isdigit():
+            if has_country_code and not found_space:
+                country_code_nr += char
+            else:
+                phone_number_nr += char
+        elif char == ' ' and country_code_nr:
+            found_space = True
+        elif char == '+':
+            if i == 0:
+                has_country_code = True
+    if has_country_code and country_code_nr and phone_number_nr:
+        return f"+{country_code_nr} {phone_number_nr}"
+    elif phone_number_nr:
+        return phone_number_nr
+    elif country_code_nr:
+        return country_code_nr
     else:
-        return country_code_nr + phone_number_nr
+        return ""
 
 
 def get_last_numbers(numbers: list[str], n: int) -> list[str]:
-    """return last n numbers"""
+    """Return last n numbers."""
     m = len(numbers)
-    if n <= 0:
-        return []
-    if n > len(numbers):
-        return numbers
-    return numbers[m-n:]
+    return numbers[m - n:]
 
 
 def get_first_correct_number(names: list[str], numbers: list[str], name: str) -> str | None:
-    """Find first correct number and return it"""
+    """Find first correct number and return it."""
     names = list([name.title() for name in names])
     for i in range(len(numbers)):
         if is_valid(numbers[i]) and name == names[i]:
@@ -77,6 +78,7 @@ def get_first_correct_number(names: list[str], numbers: list[str], name: str) ->
 
 
 def correct_numbers(numbers: list[str]) -> list[str]:
+    """Check if number is correct."""
     result = []
     for number in numbers:
         number = remove_unnecessary_chars(number)
@@ -88,7 +90,8 @@ def correct_numbers(numbers: list[str]) -> list[str]:
 
 
 def get_names_of_contacts_with_correct_numbers(names: list[str], numbers: list[str]) -> list[str]:
-    result =[]
+    """Get names of contacts with correct numbers."""
+    result = []
     names = list([name.title() for name in names])
     for number in numbers:
         if is_valid(number):
@@ -97,35 +100,3 @@ def get_names_of_contacts_with_correct_numbers(names: list[str], numbers: list[s
         else:
             continue
     return result
-
-
-if __name__ == "__main__":
-    print(add_country_code("1234567"))  # => "+372 1234567"
-    print(add_country_code("+372 1234567"))  # => "+372 1234567"
-    print(is_valid("+372 1234567")) #=> True
-    print(is_valid("+1 1234567")) # => True
-    print(is_valid("+3721234567")) # => False
-    print(is_valid("+372 123456")) # => False
-    print(is_valid("+372A12345*7")) # => False
-    print(is_valid("")) # => False
-    print(get_last_numbers(["+372 1234567", "1234567", "+1 234567890"], 2)) # => ["1234567", "+1 234567890"]
-    print(get_last_numbers(["+372 1234567"], 3)) # => ["+372 1234567"]
-    print(get_last_numbers(["+372 1234567", "1234567", "+1 234567890"], 0)) # => []
-    print(remove_unnecessary_chars("+372 *1234567a"))  # => "+372 1234567"
-    print(remove_unnecessary_chars("+++37ooo2 1234+AAA567"))  # => "+372 1234567"
-    print(remove_unnecessary_chars(" 123+h n456!7"))  # => "1234567"
-    print(remove_unnecessary_chars("+abc 55fd"))  # => "55"
-    print(remove_unnecessary_chars("+abc   ++ "))  # => ""
-    print(remove_unnecessary_chars("+372 adbbcc%$"))  # => "372"
-    print(correct_numbers(["+372 12345", "1234567", "+111 23456789", "456"])) # => ["+372 1234567", "+111 23456789"]
-    print(correct_numbers(["1234567", "+1 234567890", "5551234", "+372 51234567", "+372 59876543"])) # => ["+372 1234567", "+1 234567890", "+372 5551234", "+372 51234567", "+372 59876543"]
-    print(correct_numbers(["+372 123456", "+44 1234567AAA", "555-1234"])) # => ["+44 1234567", "+372 5551234"]
-    print(correct_numbers(["555-1234", "123", "AAAAA"])) # => ["+372 5551234"]
-    print(correct_numbers(["5234", "123", "A8AA", "+1 12345"])) # => []
-    print(correct_numbers(["5234", "123123123", "AAAA", "+1 12345"])) # => []
-    print(get_names_of_contacts_with_correct_numbers(["ALICE Smith", "Bob Brown", "Carol White"], ["+372 1234567", "555-1234", "+1 234567890"]))  # -> ["Alice Smith", "Carol White"]
-    print(get_names_of_contacts_with_correct_numbers(["Alice Smith", "Bob Brown", "Carol White"], ["+372 123456", "555-1234", "*1 234567890"]))  # -> []
-    print(get_names_of_contacts_with_correct_numbers(["ALICE Smith", "Bob Brown", "alice smith"], ["+372 1234567", "555-1234", "+1 234567890"]))  # -> ["Alice Smith", "Alice Smith"]
-    print(get_first_correct_number(["Alice Smith", "Bob Brown", "Carol White"], ["+372 1234567", "555-1234", "+1 234567890"], "Alice Smith")) # => "+372 1234567"
-    print(get_first_correct_number(["alice Smith", "Alice Smith", "ALICE Smith", "Alice Smith"], ["555-1234", "+372 123456", "+1 234567890", "+44 1234567"], "Alice Smith")) # => "+1 234567890"
-    print(get_first_correct_number(["Alice Smith", "Alice Smith", "Alice Smith", "Alice Smith"], ["555-1234", "+372 123456", "+1 234-567890", "+44 123AA567"], "Alice Smith")) # => None
