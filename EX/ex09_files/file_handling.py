@@ -11,7 +11,7 @@ def mesh_two_list_to_csv_file(list1: list, list2: list, filename: str):
     """
     with open(filename, 'w', newline='') as csvfile:
         csv_writer = csv.writer(csvfile)
-        for row in list1, list2:
+        for row in zip(list1, list2):
             csv_writer.writerow(row)
 
 
@@ -54,13 +54,13 @@ def swap_header_and_row_in_csv_file(header: list, row: list):
     This function takes a header row and a data row, swaps their positions,
     and writes them to a CSV file. If the data row is longer, it pads the header
     row with empty strings to match the length. The name of the output file should be "swapped_file.csv".
-    """"""
+    """
     with open("swapped_file.csv", "w", newline='') as output_file:
         csv_writer = csv.writer(output_file)
         if len(header) < len(row):
             header = header + [''] * (len(row) - len(header))
         csv_writer.writerow(row)
-        csv_writer.writerow(header)"""
+        csv_writer.writerow(header)
 
 
 if __name__ == '__main__':
