@@ -28,7 +28,8 @@ def highest_quantity_brand(phones: list[tuple]) -> str:
     If there is a tie, return the one that appears first in the input list.
     """
     brand_counts = {}
-
+    if not phones:
+        return ''
     for brand, models, quantities in phones:
         total_quantity = sum(quantities)
         if brand in brand_counts:
