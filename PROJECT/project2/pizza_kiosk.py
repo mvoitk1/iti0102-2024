@@ -67,13 +67,12 @@ def calculate_income(prices: str) -> float:
     :param prices:
     :return:
     """
-    pattern = r"\d{2}\.\d{2}"
-    match = re.search(pattern, prices)
-    if not match:
-        return 0.0
-    current_price = float(match.group(0))
-    end_index = match.end()
-    return current_price + calculate_income(prices[end_index:])
+    if len(prices) < 5:
+        return 0
+    if prices[0].isdigit() and prices[1].isdigit() and prices[2] == "." and prices[3].isdigit() and prices[4].isdigit():
+        price = float(prices[:5])
+        return price + calculate_income(prices[4:])
+    return calculate_income(prices[1:])
 
 
 def switch_keys_and_values(pizza_orders: dict) -> dict:
@@ -120,6 +119,7 @@ def count_ingredients(menu: dict, order: list) -> dict | None:
 
 def match_pizzas_with_prices(pizzas: list, prices: list) -> list:
     """
+    Remove recurring and wronly written pizzas from given list.
 
     :param pizzas:
     :param prices:
@@ -146,17 +146,17 @@ if __name__ == "__main__":
     print(fix_names(["pizza", "bUrg1er1", "", "Fr_ies"]))  # -> ['pizza', 'burger', 'fries']
     print("______\npizza_at_index:")
     print(pizza_at_index(["pepperoni", "kanapitsa", "juustupitsa"], "juustupitsa"))  # -> "kanapitsa"
-    print(pizza_at_index(["pepperoni", "kanapitsa", "juustupitsa"], "kärbsepitsa"))  # -> ""
+    print(pizza_at_index(["pepperoni", "kanapitsa", "juustupitsa"], "kärbsepitsa"))  # -> "pepperoni"
     print("______\nformat_orders:")
     print(format_orders(["5&Kanapitsa", "1&pepperoni", "20&MeXican"]))  # -> {5: "kanapitsa", 1: "pepperoni", 20: "mexican"}
     print("______\ncalculate_income:")
     print(calculate_income("15.03*05.99|)=01.20&.$50.37"))  # -> 72.59
     print(calculate_income("15.03*05.99|00.01)=01.20&.$50.37"))  # -> 72.60
+    print(calculate_income("15.3*0599|0001)=0.20&.$50.7"))  # -> 0
     print("______\nswitch_keys_and_values:")
     print(switch_keys_and_values({"kanapitsa": [1, 5, 3, 4], "juustupitsa": [1, 2], "pepperoni": [1, 5, 3]}))  # -> {1: ["kanapitsa", "juustupitsa", "pepperoni"], 5: ["kanapitsa", "pepperoni"], 3: {"kanapitsa", "pepperoni"], 4: ["kanapitsa"], 2: ["juustupitsa"]}
     print("______\ncount_ingredients:")
     print(count_ingredients({"margarita": ["juust", "tomat", "kaste"], "pepperoni": ["juust", "kaste", "pepperoni"]}, ["margarita", "margarita", "pepperoni"]))  # -> {"juust": 3, "kaste": 3, "tomat": 2, "pepperoni": 1}
     print(count_ingredients({"margarita": ["juust", "tomat", "kaste"], "pepperoni": ["juust", "kaste", "pepperoni"]}, ["margarita", "margarita", "pepperoni", "karbsepitsa"]))  # -> {}
     print("______\nmatch_pizzas_with_prices:")
-    print(match_pizzas_with_prices(["pepperoni", "margarita", "ch7eese", "cheese", "margarita"], [3.99, 4.99,
-                                                                                                  3.99]))  # -> [("pepperoni", 3.99), ("margarita", 4.99), ("cheese", 3.99)]
+    print(match_pizzas_with_prices(["pepperoni", "margarita", "ch7eese", "cheese", "margarita"], [3.99, 4.99, 3.99]))  # -> [("pepperoni", 3.99), ("margarita", 4.99), ("cheese", 3.99)]
