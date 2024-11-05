@@ -20,6 +20,7 @@ def add_phone_quantity(phone_info: tuple, update: tuple) -> tuple:
         return brand, model, tuple(quantity)
     return ()
 
+
 def highest_quantity_brand(phones: list[tuple]) -> str:
     """
     Find brand with most models.
