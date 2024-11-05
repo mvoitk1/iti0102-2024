@@ -70,12 +70,10 @@ def calculate_income(prices: str) -> float:
     pattern = r"\d{2}\.\d{2}"
     match = re.search(pattern, prices)
     if not match:
-        return 0
-    if match:
-        current_price = float(match.group(0))
-        rounded_price = current_price  # Siin peab alati saama 2kohta peale koma nt: 12.00, praegu ei saa tee korda!
-        end_index = match.end()
-        return rounded_price + calculate_income(prices[end_index:])
+        return 0.0
+    current_price = float(match.group(0))
+    end_index = match.end()
+    return current_price + calculate_income(prices[end_index:])
 
 
 def switch_keys_and_values(pizza_orders: dict) -> dict:
@@ -127,6 +125,17 @@ def match_pizzas_with_prices(pizzas: list, prices: list) -> list:
     :param prices:
     :return:
     """
+    correct_pizzas = []
+    for pizza in pizzas:
+        if is_correct_name(pizza):
+            if pizza not in correct_pizzas:
+                correct_pizzas.append(pizza)
+    result = []
+    if len(correct_pizzas) == len(prices):
+        for index, pizza in enumerate(correct_pizzas):
+            tuple = (pizza, prices[index])
+            result.append(tuple)
+    return result
 
 
 if __name__ == "__main__":
@@ -148,3 +157,6 @@ if __name__ == "__main__":
     print("______\ncount_ingredients:")
     print(count_ingredients({"margarita": ["juust", "tomat", "kaste"], "pepperoni": ["juust", "kaste", "pepperoni"]}, ["margarita", "margarita", "pepperoni"]))  # -> {"juust": 3, "kaste": 3, "tomat": 2, "pepperoni": 1}
     print(count_ingredients({"margarita": ["juust", "tomat", "kaste"], "pepperoni": ["juust", "kaste", "pepperoni"]}, ["margarita", "margarita", "pepperoni", "karbsepitsa"]))  # -> {}
+    print("______\nmatch_pizzas_with_prices:")
+    print(match_pizzas_with_prices(["pepperoni", "margarita", "ch7eese", "cheese", "margarita"], [3.99, 4.99,
+                                                                                                  3.99]))  # -> [("pepperoni", 3.99), ("margarita", 4.99), ("cheese", 3.99)]
