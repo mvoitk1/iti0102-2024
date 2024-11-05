@@ -27,7 +27,15 @@ def highest_quantity_brand(phones: list[tuple]) -> str:
     Given a tuple containing phone brand data, return the brand with the highest total quantity of models.
     If there is a tie, return the one that appears first in the input list.
     """
-    return ""
+    brand_counts = {}
+
+    for brand, models, quantities in phones:
+        total_quantity = sum(quantities)
+        if brand in brand_counts:
+            brand_counts[brand] += total_quantity
+        else:
+            brand_counts[brand] = total_quantity
+    return max(brand_counts, key=brand_counts.get)
 
 
 def phone_list_as_string(phone_list: list) -> str:
@@ -37,7 +45,11 @@ def phone_list_as_string(phone_list: list) -> str:
     The input list is in the same format as the result of phone_brand_and_models function.
     The order of the elements in the string is the same as in the list.
     """
-    return ""
+    phones = ""
+    for brand, model in phone_list:
+        for quantity in model:
+            phones += f"{brand} {quantity}, "
+    return phones
 
 
 if __name__ == '__main__':
