@@ -48,7 +48,7 @@ def phone_list_as_string(phone_list: list) -> str:
     phones = ""
     for brand, model in phone_list:
         for quantity in model:
-            phones += f"{brand} {quantity}, "
+            phones += f"{brand} {quantity},"
     return phones
 
 
