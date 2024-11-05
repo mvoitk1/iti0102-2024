@@ -49,7 +49,7 @@ def phone_list_as_string(phone_list: list) -> str:
     for brand, model in phone_list:
         for quantity in model:
             phones += f"{brand} {quantity},"
-    return phones
+    return phones[0:-1]
 
 
 if __name__ == '__main__':
