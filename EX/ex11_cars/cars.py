@@ -74,7 +74,7 @@ def find_cars_by_feature(cars: list[Car], feature: str) -> list[Car]:
     :return: The list of cars that have the specified feature.
     """
     cars_with_feature = [car for car in cars if feature in car.features]
-    return sorted(cars_with_feature, key=lambda car: (car.make, car.model))
+    return sort_cars_by_make(cars_with_feature)
 
 
 def fuel_needed(car: Car, distance: int) -> float:
@@ -85,8 +85,7 @@ def fuel_needed(car: Car, distance: int) -> float:
     :param distance: The distance in kilometers for which the fuel amount is calculated.
     :return: The amount of fuel needed in liters (don't use rounding).
     """
-    fuel = distance / 100 * car.fuel_consumption
-    return round(fuel, 2)
+    return distance / 100 * car.fuel_consumption
 
 
 def calculate_average_fuel_consumption(cars: list[Car]) -> float:
