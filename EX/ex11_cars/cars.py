@@ -141,7 +141,6 @@ def write_cars_to_file(cars: list[Car], file_name: str):
         file.write(json.dumps(dict_list, indent=2))
 
 
-
 def read_cars_from_file(file_name: str) -> list[Car]:
     """
     Read a list of cars from the given file in JSON format.
