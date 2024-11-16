@@ -1,6 +1,5 @@
 """Cars."""
 import json
-from os import makedev
 
 
 class Car:
@@ -59,7 +58,7 @@ def find_cars_by_make_and_model(cars: list[Car], make: str, model: str) -> list[
     :param model: The given model.
     :return: The list of cars with the given make and model.
     """
-    return [car for car in cars if car.make == make and car.model == model]
+    return [car for car in cars if car.make.lower() == make.lower() and car.model.lower() == model.lower()]
 
 
 def find_cars_by_feature(cars: list[Car], feature: str) -> list[Car]:
@@ -155,13 +154,9 @@ def read_cars_from_file(file_name: str) -> list[Car]:
     :param file_name: The name of the file to read the cars from.
     :return: The list of cars read from the file.
     """
-    result = []
     with open(file_name) as f:
         car_dicts = json.load(f)
-        for car_dict in car_dicts:
-            for make in car_dict:
-                result.append(Car(make=make, model=car_dict[make], fuel_consumption=car_dict[make].fuel_consumption, features=car_dict[make].features))
-
+        return [Car(car["make"], car['model'], car['fuel_consumption'], car['features']) for car in car_dicts]
 
 
 if __name__ == '__main__':
