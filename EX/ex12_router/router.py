@@ -156,7 +156,7 @@ class Router:
             self.devices.append(device)
             return True
         except IPv4AddressSpaceExhaustedException:
-            return False
+            raise IPv4AddressSpaceExhaustedException()
 
     def remove_device(self, device: EndDevice) -> bool:
         """
