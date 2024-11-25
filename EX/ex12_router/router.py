@@ -78,8 +78,15 @@ class Router:
         ip_regex = r"^\d{1,3}(\.\d{1,3}){3}$"
         if not re.match(ip_regex, ip_address):
             return False
+
         parts = ip_address.split('.')
         if parts[-1] == "0":
+            return False
+        if ip_address == "255.255.255.255":
+            return False
+        if ip_address.startswith("127."):
+            return False
+        if ip_address == "0.0.0.0":
             return False
         for part in parts:
             if not (0 <= int(part) <= 255) or (len(part) > 1 and part.startswith('0')):
