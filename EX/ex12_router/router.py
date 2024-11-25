@@ -21,7 +21,7 @@ class Packet:
         Format the string of the packet as:
         '[content] from [source_ip] to [destination_ip] ([id]:[sequence_number])'
         """
-        return f"{self.content} from {self.source_ip} to {self.destination_ip} ({self.id}):{self.sequence_number}"
+        return f"{self.content} from {self.source_ip} to {self.destination_ip} ({self.id}:{self.sequence_number})"
 
 
 class EndDevice:
