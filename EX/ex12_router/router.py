@@ -1,5 +1,6 @@
 """Route all the packets."""
 import random
+import re
 
 
 class Packet:
@@ -63,15 +64,11 @@ class EndDevice:
 
     def get_all_packets_by_id(self, given_id: int) -> list[Packet]:
         """Get a list of all packets that have the given ID."""
-        for packet in self.addresses:
-            if packet.id == given_id:
-                return packet
+        return [packet for packet in self.addresses if packet.id == given_id]
 
     def get_all_packets_by_source_ip(self, given_ip: str) -> list[Packet]:
         """Get a list of all packets that have given source IP."""
-        for packet in self.addresses:
-            if packet.source_ip == given_ip:
-                return packet
+        return [packet for packet in self.addresses if packet.source_ip == given_ip]
 
 
 class Router:
@@ -79,21 +76,14 @@ class Router:
 
     def __validate_ipv4(self, ip_address: str) -> bool:
         """Validate IPv4."""
-        self.ip_address = ip_address
-        if self.ip_address is None:
+        ip_regex = r"^\d{1,3}(\.\d{1,3}){3}$"
+        if not re.match(ip_regex, ip_address):
             return False
-        parts = ip_address.split(".")
-        if len(parts) != 4:
-            return False
+        parts = ip_address.split('.')
         for part in parts:
-            if not part.isdigit():
+            if not (0 <= int(part) <= 255) or (len(part) > 1 and part.startswith('0')):
                 return False
-            if not 0 <= int(parts[0]) <= 255:
-                return False
-            if part != 0 and int(part[0]) == 0:
-                return False
-        else:
-            return True
+        return True
 
     def __init__(self, ip_address: str):
         """
@@ -107,17 +97,19 @@ class Router:
         The first 3 sections ("192.168.0" in this example) form a subnet. You will need this later!
         """
         if self.__validate_ipv4(ip_address):
-            self.ip_address = ip_address
+            self.ipaddress = ip_address
         else:
-            self.ip_address = "192.168.0.1"
-        self.subnet = ".".join(self.ip_address.split(".")[:3])
-        self.allocated_ips = set()
+            self.ipaddress = "192.168.0.1"
+        subnet = self.ipaddress.split('.')
+        subnet.pop()
+        self.subnet = ".".join(subnet)
         self.devices = []
+        self.assigned_ips = set()
 
 
     def get_ip_address(self) -> str:
         """Return the current IP address of the router."""
-        return self.ip_address
+        return self.ipaddress
 
     def generate_ip_address(self) -> str:
         """
@@ -132,13 +124,12 @@ class Router:
 
         If there are no possible IP addresses to generate, raise an IPv4AddressSpaceExhaustedException().
         """
-        available_ips = set(range(2, 255)) - self.allocated_ips
+        available_ips = set(range(2, 255)) - self.assigned_ips
         if not available_ips:
-            raise IPv4AddressSpaceExhaustedException("IPv4 aadressiruum on täis.")
-
+            raise IPv4AddressSpaceExhaustedException("IPv4 address space is full.")
         new_ip_last_octet = random.choice(list(available_ips))
         new_ip = f"{self.subnet}.{new_ip_last_octet}"
-        self.allocated_ips.add(new_ip_last_octet)
+        self.assigned_ips.add(new_ip_last_octet)
         return new_ip
 
 
@@ -173,7 +164,7 @@ class Router:
         """
         if device in self.devices:
             self.devices.remove(device)
-            self.allocated_ips.remove(int(device.get_ip_address().split(".")[3]))
+            self.assigned_ips.remove(int(device.get_ip_address().split(".")[3]))
             device.set_ip_address("")
             return True
         return False
