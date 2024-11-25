@@ -169,7 +169,8 @@ class Router:
         """
         if device in self.devices:
             self.devices.remove(device)
-            self.allocated_ips.remove(int(device.get_ip_address().split(".")[3]))
+            last_octet = int(device.get_ip_address().split(".")[3])
+            self.allocated_ips.discard(last_octet)
             device.set_ip_address("")
             return True
         return False
