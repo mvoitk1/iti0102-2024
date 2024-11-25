@@ -136,9 +136,8 @@ class Router:
         if not available_ips:
             raise IPv4AddressSpaceExhaustedException("IPv4 address space is exhausted.")
         new_ip_last_octet = random.choice(list(available_ips))
-        new_ip = f"{self.subnet}.{new_ip_last_octet}"
         self.allocated_ips.add(new_ip_last_octet)
-        return new_ip
+        return f"{self.subnet}.{new_ip_last_octet}"
 
     def add_device(self, device: EndDevice) -> bool:
         """
