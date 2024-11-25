@@ -78,7 +78,6 @@ class Router:
         ip_regex = r"^\d{1,3}(\.\d{1,3}){3}$"
         if not re.match(ip_regex, ip_address):
             return False
-
         parts = ip_address.split('.')
         if parts[-1] == "0":
             return False
