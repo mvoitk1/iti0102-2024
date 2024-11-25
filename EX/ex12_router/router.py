@@ -131,9 +131,10 @@ class Router:
 
         If there are no possible IP addresses to generate, raise an IPv4AddressSpaceExhaustedException().
         """
-        available_ips = set(range(2, 255)) - self.allocated_ips
+        all_possible_ips = set(range(2, 255))
+        available_ips = all_possible_ips - self.allocated_ips
         if not available_ips:
-            raise IPv4AddressSpaceExhaustedException("IPv4 address space is full.")
+            raise IPv4AddressSpaceExhaustedException("IPv4 address space is exhausted.")
         new_ip_last_octet = random.choice(list(available_ips))
         new_ip = f"{self.subnet}.{new_ip_last_octet}"
         self.allocated_ips.add(new_ip_last_octet)
