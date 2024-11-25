@@ -1,5 +1,5 @@
 """Route all the packets."""
-import re
+import random
 
 
 class Packet:
@@ -106,11 +106,13 @@ class Router:
 
         The first 3 sections ("192.168.0" in this example) form a subnet. You will need this later!
         """
-        ip_pattern = r"^((25[0-5]|2[0-4][0-9]|[0-1]?[0-9][0-9]?)\.){3}1$"
-        if re.match(ip_pattern, ip_address):
+        if self.__validate_ipv4(ip_address):
             self.ip_address = ip_address
         else:
             self.ip_address = "192.168.0.1"
+        self.subnet = ".".join(self.ip_address.split(".")[:3])
+        self.allocated_ips = set()
+        self.devices = []
 
 
     def get_ip_address(self) -> str:
@@ -130,7 +132,14 @@ class Router:
 
         If there are no possible IP addresses to generate, raise an IPv4AddressSpaceExhaustedException().
         """
+        available_ips = set(range(2, 255)) - self.allocated_ips
+        if not available_ips:
+            raise IPv4AddressSpaceExhaustedException("IPv4 aadressiruum on täis.")
 
+        new_ip_last_octet = random.choice(list(available_ips))
+        new_ip = f"{self.subnet}.{new_ip_last_octet}"
+        self.allocated_ips.add(new_ip_last_octet)
+        return new_ip
 
 
     def add_device(self, device: EndDevice) -> bool:
@@ -142,8 +151,16 @@ class Router:
 
         The method should return True if device was added, else False.
         """
-        # Write your code here
-        pass
+        if device in self.devices:
+            return False
+        try:
+            new_ip = self.generate_ip_address()
+            device.set_ip_address(new_ip)
+            self.devices.append(device)
+            return True
+        except IPv4AddressSpaceExhaustedException:
+            return False
+
 
     def remove_device(self, device: EndDevice) -> bool:
         """
@@ -154,13 +171,17 @@ class Router:
 
         The method should return True if device was removed, else False.
         """
-        # Write your code here
-        pass
+        if device in self.devices:
+            self.devices.remove(device)
+            self.allocated_ips.remove(int(device.get_ip_address().split(".")[3]))
+            device.set_ip_address("")
+            return True
+        return False
+
 
     def get_devices(self) -> list[EndDevice]:
         """Get all devices that are connected to the router in the order they were connected."""
-        # Write your code here
-        pass
+        return self.devices
 
     def get_device_by_ip(self, ip: str) -> EndDevice | None:
         """
@@ -169,8 +190,10 @@ class Router:
         If there is no device with given IP, then return None.
         Otherwise return the found device.
         """
-        # Write your code here
-        pass
+        for device in self.devices:
+            if device.get_ip_address() == ip:
+                return device
+        return None
 
     def receive_packet(self, packet: Packet) -> None:
         """
@@ -179,8 +202,12 @@ class Router:
         If there is a device with the destination IP in this subnet then forward this packet to this device.
         Otherwise drop this packet. (don't do anything with it)
         """
-        # Write your code here
-        pass
+        if not packet.destination_ip.startswith(self.subnet):
+            return
+
+        device = self.get_device_by_ip(packet.destination_ip)
+        if device:
+            device.add_packet(packet)
 
 
 class IPv4AddressSpaceExhaustedException(Exception):
