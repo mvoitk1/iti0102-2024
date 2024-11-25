@@ -49,7 +49,6 @@ class EndDevice:
         """
         self.address = ip_address
 
-
     def add_packet(self, packet: Packet) -> None:
         """Add a packet to end device."""
         self.addresses.append(packet)
@@ -80,6 +79,8 @@ class Router:
         if not re.match(ip_regex, ip_address):
             return False
         parts = ip_address.split('.')
+        if parts[-1] == "0":
+            return False
         for part in parts:
             if not (0 <= int(part) <= 255) or (len(part) > 1 and part.startswith('0')):
                 return False
@@ -106,7 +107,6 @@ class Router:
         self.devices = []
         self.assigned_ips = set()
 
-
     def get_ip_address(self) -> str:
         """Return the current IP address of the router."""
         return self.ipaddress
@@ -132,7 +132,6 @@ class Router:
         self.assigned_ips.add(new_ip_last_octet)
         return new_ip
 
-
     def add_device(self, device: EndDevice) -> bool:
         """
         Add end device to router.
@@ -152,7 +151,6 @@ class Router:
         except IPv4AddressSpaceExhaustedException:
             return False
 
-
     def remove_device(self, device: EndDevice) -> bool:
         """
         Remove an end device from the router.
@@ -168,7 +166,6 @@ class Router:
             device.set_ip_address("")
             return True
         return False
-
 
     def get_devices(self) -> list[EndDevice]:
         """Get all devices that are connected to the router in the order they were connected."""
