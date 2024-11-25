@@ -60,7 +60,7 @@ class EndDevice:
 
     def get_all_packets(self) -> list[Packet]:
         """Get a list of all packets in the order they were added."""
-        return self.addresses[::-1]
+        return self.addresses
 
     def get_all_packets_by_id(self, given_id: int) -> list[Packet]:
         """Get a list of all packets that have the given ID."""
