@@ -134,7 +134,7 @@ class Router:
         all_possible_ips = set(range(2, 255))
         available_ips = all_possible_ips - self.allocated_ips
         if not available_ips:
-            raise IPv4AddressSpaceExhaustedException("IPv4 address space is exhausted.")
+            raise IPv4AddressSpaceExhaustedException()
         new_ip_last_octet = random.choice(list(available_ips))
         self.allocated_ips.add(new_ip_last_octet)
         return f"{self.subnet}.{new_ip_last_octet}"
