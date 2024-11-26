@@ -100,19 +100,14 @@ class Router:
         The first 3 sections ("192.168.0" in this example) form a subnet. You will need this later!
         """
         if self.__validate_ipv4(ip_address):
-            parts = ip_address.split('.')
-            last_octet = int(parts[3])
-            if last_octet == 0 or last_octet == 255:
-                self.ip_address = "192.168.0.1"
-            else:
-                self.ip_address = ip_address
+            self.ip_address = ip_address
         else:
             self.ip_address = "192.168.0.1"
         subnet = self.ip_address.split('.')
         subnet.pop()
         self.subnet = ".".join(subnet)
         self.devices = []
-        self.allocated_ips = set()
+        self.assigned_ips = set()
 
     def get_ip_address(self) -> str:
         """Return the current IP address of the router."""
@@ -132,11 +127,11 @@ class Router:
         If there are no possible IP addresses to generate, raise an IPv4AddressSpaceExhaustedException().
         """
         all_possible_ips = set(range(2, 255))
-        available_ips = all_possible_ips - self.allocated_ips
+        available_ips = all_possible_ips - self.assigned_ips
         if not available_ips:
             raise IPv4AddressSpaceExhaustedException()
         new_ip_last_octet = random.choice(list(available_ips))
-        self.allocated_ips.add(new_ip_last_octet)
+        self.assigned_ips.add(new_ip_last_octet)
         return f"{self.subnet}.{new_ip_last_octet}"
 
     def add_device(self, device: EndDevice) -> bool:
@@ -170,7 +165,7 @@ class Router:
         if device in self.devices:
             self.devices.remove(device)
             last_octet = int(device.get_ip_address().split(".")[3])
-            self.allocated_ips.discard(last_octet)
+            self.assigned_ips.discard(last_octet)
             device.set_ip_address("")
             return True
         return False
