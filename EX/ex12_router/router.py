@@ -82,7 +82,6 @@ class Router:
         for part in parts:
             if not (0 <= int(part) <= 255) or (len(part) > 1 and part.startswith('0')):
                 return False
-
         return True
 
     def __init__(self, ip_address: str):
