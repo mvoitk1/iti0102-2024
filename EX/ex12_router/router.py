@@ -75,21 +75,14 @@ class Router:
 
     def __validate_ipv4(self, ip_address: str) -> bool:
         """Validate IPv4."""
-        self.ip_address = ip_address
-        if self.ip_address is None:
+        ip_regex = r"^(\d{1,3})(\.\d{1,3}){3}$"
+        if not re.match(ip_regex, ip_address):
             return False
-        parts = ip_address.split(".")
-        if len(parts) != 4:
-            return False
+        parts = ip_address.split('.')
         for part in parts:
-            if not part.isdigit():
+            if not (0 <= int(part) <= 255) or (len(part) > 1 and part.startswith('0')):
                 return False
-            if not 0 <= int(parts[0]) <= 255:
-                return False
-            if part != 0 and int(part[0]) == 0:
-                return False
-        else:
-            return True
+        return True
 
     def __init__(self, ip_address: str):
         """
