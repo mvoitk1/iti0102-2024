@@ -181,6 +181,7 @@ class Match:
         self.team2 = team2
         self.score1 = 0
         self.score2 = 0
+        self.red_cards = []
 
     def player_scored(self, team: Team, player: Player) -> bool:
         """
@@ -213,8 +214,9 @@ class Match:
         :param player: The player to give the red card to.
         :return: True if the red card was given, else False.
         """
-        if player in self.team1.players or self.team2.players:
+        if player.red_cards == 0:
             player.red_cards += 1
+            self.red_cards.append(player)
             current_goals = player.goals
             player.goals = current_goals
             return True
