@@ -162,7 +162,7 @@ class Team:
 
         :return: Team players as a sorted list.
         """
-        return sorted(self.players,key=lambda player: (player.goals, player.red_cards))
+        return sorted(self.players,key=lambda player: (-player.goals, player.red_cards))
 
 
 class Match:
@@ -213,12 +213,12 @@ class Match:
         :param player: The player to give the red card to.
         :return: True if the red card was given, else False.
         """
-        if player not in self.team1.players or self.team2.players:
-            return False
-        player.red_cards += 1
-        current_goals = player.goals
-        player.goals = current_goals
-        return True
+        if player in self.team1.players or self.team2.players:
+            player.red_cards += 1
+            current_goals = player.goals
+            player.goals = current_goals
+            return True
+        return False
 
     def get_score(self, team: Team) -> int:
         """
@@ -320,14 +320,3 @@ if __name__ == "__main__":
     print(match.get_score(team2))  # 0
     print(match.get_winner())  # Team A
 
-    team = Team("Test Team")
-
-    # Lisa 11 mängijat ja kontrolli meeskonna täitumist
-    for i in range(1, 12):
-        player = Player(f"Player {i}", i)
-        print(team.add_player(player))  # True
-
-    # Proovi lisada 12. mängija
-    extra_player = Player("Player 12", 12)
-    print(team.add_player(extra_player))  # False
-    print(team.is_full())  # True
