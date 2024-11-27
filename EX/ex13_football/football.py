@@ -91,7 +91,7 @@ class Team:
 
         :return: The method should return True if the team is full, else False.
         """
-        return len(self.players) == 11
+        return len(self.players) >= 11
 
     def add_player(self, player: Player) -> bool:
         """
