@@ -199,9 +199,9 @@ class Match:
         if self.team2 == team:
             self.score2 += 1
         else:
-            return False
+            return True
         player.goals += 1
-        return True
+        return False
 
     def give_red_card(self, player: Player) -> bool:
         """
