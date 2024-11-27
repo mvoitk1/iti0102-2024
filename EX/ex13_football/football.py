@@ -25,7 +25,7 @@ class Player:
 
         :return: The string representation of the player.
         """
-        return f"[{self.name}] ({self.player_number})"
+        return f"{self.name} ({self.player_number})"
 
     def get_player_name(self) -> str:
         """
