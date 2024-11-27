@@ -162,7 +162,7 @@ class Team:
 
         :return: Team players as a sorted list.
         """
-        return sorted(self.players,key=lambda player: player.get_goals_scored(), reverse=True)
+        return sorted(self.players, key=lambda player: player.get_goals_scored(), reverse=True)
 
 
 class Match:
@@ -321,4 +321,3 @@ if __name__ == "__main__":
     print(match.get_score(team1))  # 1
     print(match.get_score(team2))  # 0
     print(match.get_winner())  # Team A
-
