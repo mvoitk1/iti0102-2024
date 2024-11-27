@@ -195,13 +195,15 @@ class Match:
         """
         if player not in team.get_players():
             return False
-        if self.team1 == team:
-            self.score1 += 1
-        if self.team2 == team:
-            self.score2 += 1
-        else:
-            return True
-        player.goals += 1
+        if player not in self.red_cards:
+            if self.team1 == team:
+                self.score1 += 1
+                player.goals += 1
+            if self.team2 == team:
+                self.score2 += 1
+                player.goals += 1
+            else:
+                return True
         return False
 
     def give_red_card(self, player: Player) -> bool:
