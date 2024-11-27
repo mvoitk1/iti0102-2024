@@ -215,10 +215,12 @@ class Match:
         """
         if player not in self.team1.players or self.team2.players:
             return False
-        player.red_cards += 1
-        current_goals = player.goals
-        player.goals = current_goals
-        return True
+        if player in self.team1.players or player in self.team2.players:
+            player.red_cards += 1
+            current_goals = player.goals
+            player.goals = current_goals
+            return True
+        return False
 
     def get_score(self, team: Team) -> int:
         """
