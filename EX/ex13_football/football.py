@@ -91,7 +91,7 @@ class Team:
 
         :return: The method should return True if the team is full, else False.
         """
-        return len(self.players) + 1 == 11
+        return len(self.players) == 11
 
     def add_player(self, player: Player) -> bool:
         """
@@ -199,9 +199,9 @@ class Match:
         if self.team2 == team:
             self.score2 += 1
         else:
-            return True
+            return False
         player.goals += 1
-        return False
+        return True
 
     def give_red_card(self, player: Player) -> bool:
         """
