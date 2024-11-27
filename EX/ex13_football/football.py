@@ -280,9 +280,11 @@ class Match:
 
         :return: List of players with red cards.
         """
+        result = []
         for player in self.team1.players and self.team2.players:
             if self.has_red_card(player):
-                return [player]
+                result.append(player)
+        return result
 
 
 if __name__ == "__main__":
