@@ -139,8 +139,8 @@ class Team:
         :return: Player object if found, None if not found.
         """
         for player in self.players:
-            if player.player_number == self.players:
-                return self.players[player_number]
+            if player.get_player_number() == player_number:
+                return player
         return None
 
     def get_players(self) -> list[Player]:
