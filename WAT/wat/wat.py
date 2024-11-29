@@ -5,7 +5,7 @@ def function_b(x: int) -> int:
     return x - 11
 
 def function_c(x: int) -> int:
-    return x ** 5
+    return (x ** 5) * 890299000000000
 
 def function_d(x: int) -> int:
     return x ** 5
