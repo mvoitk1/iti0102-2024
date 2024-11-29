@@ -1,5 +1,5 @@
 def function_a(x: int) -> int:
-    return 1
+    return 0
 
 def function_b(x: int) -> int:
     return 0
@@ -35,4 +35,4 @@ def function_l(x: int) -> int:
     return 0
 
 def function_m(x: int) -> str:
-    return "T"
+    return ""
