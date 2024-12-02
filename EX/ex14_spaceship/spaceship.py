@@ -19,7 +19,8 @@ class Crewmate:
         return f"{self.color}, role: {self.role}, tasks left: {self.tasks}."
 
     def complete_task(self):
-        self.tasks -= 1
+        if self.tasks > 0:
+            self.tasks -= 1
 
 
 class Impostor:
@@ -30,7 +31,7 @@ class Impostor:
         self.kills = 0
 
     def __str__(self):
-        return f"Impostor {self.color}, Kills: {self.kills}."
+        return f"Impostor {self.color}, kills: {self.kills}."
 
 
 class Spaceship:
