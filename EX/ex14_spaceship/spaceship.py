@@ -16,7 +16,7 @@ class Crewmate:
         self.protected = False
 
     def __repr__(self):
-        return f"{self.color}, role: {self.role}, tasks left: {self.tasks}"
+        return f"{self.color}, role: {self.role}, tasks left: {self.tasks}."
 
     def complete_task(self):
         self.tasks -= 1
@@ -30,7 +30,7 @@ class Impostor:
         self.kills = 0
 
     def __str__(self):
-        return f"Impostor {self.color}, Kills {self.kills}"
+        return f"Impostor {self.color}, Kills {self.kills}."
 
 
 class Spaceship:
@@ -41,13 +41,13 @@ class Spaceship:
         self.impostors = []
         self.dead_players = []
 
-    def get_crewmates_list(self):
+    def get_crewmate_list(self):
         return self.crewmates
 
-    def get_impostors_list(self):
+    def get_impostor_list(self):
         return self.impostors
 
-    def get_dead_players_list(self):
+    def get_dead_players(self):
         return self.dead_players
 
     def add_crewmate(self, crewmate: Crewmate):
