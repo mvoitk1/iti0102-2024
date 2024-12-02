@@ -15,14 +15,10 @@ class Crewmate:
         self.tasks = tasks
         self.protected = False
 
-    def __str__(self):
-        return f"{self.color} is {self.role} and has {self.tasks} tasks"
-
     def __repr__(self):
-        return self.__str__()
-    #return f"{self.color}, role: {self.role}, tasks left: {self.tasks}
+        return f"{self.color}, role: {self.role}, tasks left: {self.tasks}"
 
-    def complete_tasks(self):
+    def complete_task(self):
         self.tasks -= 1
 
 
