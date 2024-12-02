@@ -62,7 +62,7 @@ class Spaceship:
     def kill_impostor(self, sheriff: Crewmate, color: str):
         if sheriff.role == "Sheriff":
             if color in [impostor.color for impostor in self.impostors]:
-                impostor = next(impostor for impostor in self.impostors if impostor.color == color.capitalize())
+                impostor = Impostor(color)
                 self.impostors.remove(impostor)
                 self.dead_players.append(impostor)
             else:
@@ -79,7 +79,8 @@ class Spaceship:
 
     def protect_crewmate(self, guardian_angel: Crewmate, crewmate_to_protect: Crewmate):
         if guardian_angel.role == "Guardian Angel":
-            crewmate_to_protect.protected = True
+            if guardian_angel in self.dead_players:
+                crewmate_to_protect.protected = True
 
     def kill_crewmate(self, impostor: Impostor, color: str):
         if impostor in self.impostors:
