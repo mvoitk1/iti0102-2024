@@ -98,7 +98,7 @@ class Spaceship:
         return sorted(self.crewmates, key=lambda crewmate: crewmate.tasks)
 
     def sort_impostors_by_kills(self):
-        return sorted(self.impostors, key=lambda impostor: impostor.kills)
+        return sorted(self.impostors, key=lambda impostor: impostor.kills, reverse=True)
 
     def get_regular_crewmates(self):
         result = ""
@@ -117,11 +117,11 @@ class Spaceship:
 
     def get_crewmate_with_most_tasks_done(self):
         sorted_tasks = self.sort_crewmates_by_tasks()
-        return sorted_tasks[-1]
+        return sorted_tasks[0]
 
     def get_impostor_with_most_kills(self):
         sorted_kills = self.sort_impostors_by_kills()
-        return sorted_kills[-1]
+        return sorted_kills[0]
 
 
 if __name__ == "__main__":
