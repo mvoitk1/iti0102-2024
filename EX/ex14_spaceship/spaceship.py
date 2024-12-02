@@ -1,8 +1,8 @@
-"""Among us"""
+"""Among us."""
 
 
 class Crewmate:
-    """Crewmate class"""
+    """Crewmate class."""
 
     def __init__(self, color, role, tasks: int = 10):
         self.color = color.capitalize()
@@ -24,7 +24,7 @@ class Crewmate:
 
 
 class Impostor:
-    """Impostor class"""
+    """Impostor class."""
 
     def __init__(self, color: str):
         self.color = color.capitalize()
@@ -62,7 +62,7 @@ class Spaceship:
     def kill_impostor(self, sheriff: Crewmate, color: str):
         if sheriff.role == "Sheriff":
             if color in [impostor.color for impostor in self.impostors]:
-                impostor = Impostor(color)
+                impostor = next(impostor for impostor in self.impostors if impostor.color == color.capitalize())
                 self.impostors.remove(impostor)
                 self.dead_players.append(impostor)
             else:
