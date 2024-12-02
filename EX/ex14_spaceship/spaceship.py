@@ -85,7 +85,7 @@ class Spaceship:
 
     def kill_crewmate(self, impostor: Impostor, color: str):
         if impostor in self.impostors:
-            victim = next(crewmate for crewmate in self.crewmates if crewmate.color == color.capitalize())
+            victim = next((crewmate for crewmate in self.crewmates if crewmate.color == color.capitalize()), None)
             if victim.protected:
                 victim.protected = False
             else:
