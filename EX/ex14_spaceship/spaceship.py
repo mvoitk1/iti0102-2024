@@ -7,7 +7,7 @@ class Crewmate:
     def __init__(self, color, role, tasks: int = 10):
         self.color = color.capitalize()
         roles = ["Crewmate", "Sheriff", "Guardian Angel", "Altruist"]
-        role = role.capitalize()
+        role = role.title()
         if role not in roles:
             self.role = "Crewmate"
         else:
@@ -30,7 +30,7 @@ class Impostor:
         self.kills = 0
 
     def __str__(self):
-        return f"Impostor {self.color}, Kills {self.kills}."
+        return f"Impostor {self.color}, Kills: {self.kills}."
 
 
 class Spaceship:
