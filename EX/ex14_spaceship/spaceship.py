@@ -62,6 +62,8 @@ class Spaceship:
 
     def add_crewmate(self, crewmate: Crewmate):
         """Add crewmate."""
+        if crewmate.role == "Impostor":
+            return f"{crewmate.color} is an impostor."
         if crewmate.color not in self.crewmates and crewmate.color not in self.impostors:
             self.crewmates.append(crewmate)
 
