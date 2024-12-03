@@ -64,7 +64,7 @@ class Spaceship:
         """Add crewmate."""
         if isinstance(crewmate, Impostor):
             return f"{crewmate.color} is an impostor."
-        if crewmate.color not in self.crewmates and crewmate.color not in self.impostors:
+        if crewmate.color not in [crew.color for crew in self.crewmates] and crewmate.color not in [impo.color for impo in self.impostors]:
             self.crewmates.append(crewmate)
 
     def add_impostor(self, impostor: Impostor):
