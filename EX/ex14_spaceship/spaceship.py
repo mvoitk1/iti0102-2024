@@ -5,6 +5,7 @@ class Crewmate:
     """Crewmate class."""
 
     def __init__(self, color, role, tasks: int = 10):
+        """Initialize."""
         self.color = color.capitalize()
         roles = ["Crewmate", "Sheriff", "Guardian Angel", "Altruist"]
         role = role.title()
@@ -16,9 +17,11 @@ class Crewmate:
         self.protected = False
 
     def __repr__(self):
+        """Create a string representation."""
         return f"{self.color}, role: {self.role}, tasks left: {self.tasks}."
 
     def complete_task(self):
+        """Complete task."""
         if self.tasks > 0:
             self.tasks -= 1
 
@@ -27,56 +30,67 @@ class Impostor:
     """Impostor class."""
 
     def __init__(self, color: str):
+        """Initialize impostor class."""
         self.color = color.capitalize()
         self.kills = 0
 
     def __str__(self):
+        """Create string representation."""
         return f"Impostor {self.color}, kills: {self.kills}."
 
 
 class Spaceship:
-    """Spaceship class"""
+    """Spaceship class."""
 
     def __init__(self):
+        """Initialize spaceship class."""
         self.crewmates = []
         self.impostors = []
         self.dead_players = []
 
     def get_crewmate_list(self):
+        """Return crewmates."""
         return self.crewmates
 
     def get_impostor_list(self):
+        """Return impostors."""
         return self.impostors
 
     def get_dead_players(self):
+        """Return dead players."""
         return self.dead_players
 
     def add_crewmate(self, crewmate: Crewmate):
-        if not crewmate.color in self.crewmates and crewmate.color not in self.impostors:
+        """Add crewmate."""
+        if not crewmate.color in self.crewmates and not crewmate.color in self.impostors:
             self.crewmates.append(crewmate)
 
     def add_impostor(self, impostor: Impostor):
+        """Add impostor."""
         if not impostor.color in self.impostors and 0 <= len(self.impostors) <=3:
             self.impostors.append(impostor)
 
     def kill_impostor(self, sheriff: Crewmate, color: str):
+        """Kill impostor."""
         if sheriff.role != "Sheriff":
             return f"{sheriff.color} is not a sheriff."
         if sheriff in self.dead_players:
             return f"{sheriff.color} is dead."
         if sheriff not in self.crewmates:
             return f"{sheriff.color} is not a crewmate."
-        impostor = next((impostor for impostor in self.impostors if impostor.color == color), None)
-        if impostor:
-            self.impostors.remove(impostor)
-            self.dead_players.append(impostor)
-            return f"{impostor.color} is dead."
-        else:
-            self.crewmates.remove(sheriff)
-            self.dead_players.append(sheriff)
-            return f"{sheriff.color} is dead."
+        if sheriff.role == "Sheriff":
+            impostor = next((impostor for impostor in self.impostors if impostor.color == color), None)
+            if impostor:
+                self.impostors.remove(impostor)
+                self.dead_players.append(impostor)
+                return f"{impostor.color} is dead."
+            else:
+                self.crewmates.remove(sheriff)
+                self.dead_players.append(sheriff)
+                return f"{sheriff.color} is dead."
 
     def revive_crewmate(self, altruist: Crewmate, dead_crewmate: Crewmate):
+        """Revive crewmate."""
         if altruist.role != "Altruist":
             return f"{altruist.color} is not an Altruist and cannot revive others."
         if altruist not in self.crewmates:
@@ -91,6 +105,7 @@ class Spaceship:
                 self.crewmates.append(dead_crewmate)
 
     def protect_crewmate(self, guardian_angel: Crewmate, crewmate_to_protect: Crewmate):
+        """Protect crewmate."""
         for crewmate in self.crewmates:
             if not crewmate.protected:
                 if guardian_angel.role == "Guardian Angel":
@@ -99,6 +114,7 @@ class Spaceship:
                             crewmate_to_protect.protected = True
 
     def kill_crewmate(self, impostor: Impostor, color: str):
+        """Kill crewmate."""
         if impostor in self.impostors:
             victim = next((crewmate for crewmate in self.crewmates if crewmate.color == color.capitalize()), None)
             if not victim:
@@ -112,12 +128,15 @@ class Spaceship:
                 impostor.kills += 1
 
     def sort_crewmates_by_tasks(self):
+        """Sort crewmates by tasks."""
         return sorted(self.crewmates, key=lambda crewmate: crewmate.tasks)
 
     def sort_impostors_by_kills(self):
+        """Sort impostors by kills."""
         return sorted(self.impostors, key=lambda impostor: impostor.kills, reverse=True)
 
     def get_regular_crewmates(self):
+        """Return regular crewmates."""
         result = []
         for crewmate in self.crewmates:
             if crewmate.role == "Crewmate":
@@ -125,6 +144,7 @@ class Spaceship:
         return result
 
     def get_role_of_player(self, color: str):
+        """Get role of player."""
         for player in self.crewmates:
             if player.color == color.capitalize():
                 return player.role
@@ -133,10 +153,12 @@ class Spaceship:
                 return "Impostor"
 
     def get_crewmate_with_most_tasks_done(self):
+        """Get crewmates with most tasks done."""
         sorted_tasks = self.sort_crewmates_by_tasks()
         return sorted_tasks[0]
 
     def get_impostor_with_most_kills(self):
+        """Get impostors with most kills."""
         sorted_kills = self.sort_impostors_by_kills()
         return sorted_kills[0]
 
