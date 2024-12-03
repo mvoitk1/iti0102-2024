@@ -69,13 +69,10 @@ class Spaceship:
 
     def add_impostor(self, impostor: Impostor):
         """Add impostor."""
-        if not isinstance(impostor, Impostor):
-            return f"{impostor.color} is not an Impostor."
-        if impostor.color in [c.color for c in self.crewmates] or impostor.color in [i.color for i in self.impostors]:
-            return f"{impostor.color} already exists in the spaceship."
-        if len(self.impostors) >= 3:
-            return f"Cannot add more than 3 impostors."
-        self.impostors.append(impostor)
+        if isinstance(impostor, Crewmate):
+            return f"{impostor.color} is an crewmate."
+        if impostor.color not in [c.color for c in self.crewmates] and [i.color for i in self.impostors]:
+            self.impostors.append(impostor)
 
     def kill_impostor(self, sheriff: Crewmate, color: str):
         """Kill impostor."""
