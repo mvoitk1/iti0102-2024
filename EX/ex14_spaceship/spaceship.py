@@ -104,6 +104,7 @@ class Spaceship:
                 return f"{impostor.color} is not alive."
             if victim.protected:
                 victim.protected = False
+                return f"{color} was protected."
             else:
                 self.crewmates.remove(victim)
                 self.dead_players.append(victim)
