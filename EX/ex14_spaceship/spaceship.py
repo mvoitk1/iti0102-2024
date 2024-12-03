@@ -60,6 +60,10 @@ class Spaceship:
             self.impostors.append(impostor)
 
     def kill_impostor(self, sheriff: Crewmate, color: str):
+        if sheriff.role != "Sheriff":
+            return f"{sheriff.color} is not a sheriff."
+        if sheriff in self.dead_players:
+            return f"{sheriff.color} is dead."
         if sheriff.role == "Sheriff":
             if color in [impostor.color for impostor in self.impostors]:
                 impostor = Impostor(color)
