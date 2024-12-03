@@ -62,12 +62,12 @@ class Spaceship:
 
     def add_crewmate(self, crewmate: Crewmate):
         """Add crewmate."""
-        if not crewmate.color in self.crewmates and not crewmate.color in self.impostors:
+        if crewmate.color not in self.crewmates and crewmate.color not in self.impostors:
             self.crewmates.append(crewmate)
 
     def add_impostor(self, impostor: Impostor):
         """Add impostor."""
-        if not impostor.color in self.impostors and 0 <= len(self.impostors) <=3:
+        if impostor.color not in self.impostors and 0 <= len(self.impostors) <= 3:
             self.impostors.append(impostor)
 
     def kill_impostor(self, sheriff: Crewmate, color: str):
@@ -242,6 +242,3 @@ if __name__ == "__main__":
     print(spaceship.sort_crewmates_by_tasks())  # -> [Red, role: Crewmate, tasks left: 9., White, role: Crewmate, tasks left: 10.]
     print(spaceship.sort_impostors_by_kills())  # -> [Impostor Purple, kills: 2., Impostor Orange, kills: 1., Impostor Black, kills: 0.]
     print(spaceship.get_regular_crewmates())  # -> [White, role: Crewmate, tasks left: 10., Red, role: Crewmate, tasks left: 9.]
-
-
-
