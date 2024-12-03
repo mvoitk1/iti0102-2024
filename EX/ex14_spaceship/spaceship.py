@@ -92,7 +92,7 @@ class Spaceship:
     def protect_crewmate(self, guardian_angel: Crewmate, crewmate_to_protect: Crewmate):
         if guardian_angel.role == "Guardian Angel":
             if guardian_angel in self.dead_players:
-                if crewmate_to_protect.role in self.crewmates:
+                if crewmate_to_protect in self.crewmates:
                     crewmate_to_protect.protected = True
 
     def kill_crewmate(self, impostor: Impostor, color: str):
