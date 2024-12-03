@@ -67,15 +67,13 @@ class Spaceship:
         if sheriff not in self.crewmates:
             return f"{sheriff.color} is not a crewmate."
         if sheriff.role == "Sheriff":
-            if color in [impostor.color for impostor in self.impostors]:
-                impostor = Impostor(color)
+            impostor = next((impostor for impostor in self.impostors if impostor.color == color), None)
+            if impostor:
                 self.impostors.remove(impostor)
                 self.dead_players.append(impostor)
-                return f"{impostor.color} is dead."
             else:
                 self.crewmates.remove(sheriff)
                 self.dead_players.append(sheriff)
-                return f"{sheriff.color} is dead."
 
     def revive_crewmate(self, altruist: Crewmate, dead_crewmate: Crewmate):
         if altruist.role != "Altruist":
