@@ -70,6 +70,8 @@ class Spaceship:
                 self.dead_players.append(sheriff)
 
     def revive_crewmate(self, altruist: Crewmate, dead_crewmate: Crewmate):
+        if altruist.role != "Altruist":
+            raise ValueError(f"{altruist.color} is not an Altruist and cannot revive others.")
         if altruist.role == "Altruist":
             if dead_crewmate.role == "Crewmate":
                 self.crewmates.remove(altruist)
