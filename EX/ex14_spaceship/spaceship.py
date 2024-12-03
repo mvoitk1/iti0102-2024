@@ -72,6 +72,8 @@ class Spaceship:
     def revive_crewmate(self, altruist: Crewmate, dead_crewmate: Crewmate):
         if altruist.role != "Altruist":
             return f"{altruist.color} is not an Altruist and cannot revive others."
+        if altruist not in self.crewmates:
+            return f"{altruist.color} is not in the crewmates list and cannot revive others."
         if altruist.role == "Altruist":
             if dead_crewmate.role == "Crewmate":
                 self.crewmates.remove(altruist)
