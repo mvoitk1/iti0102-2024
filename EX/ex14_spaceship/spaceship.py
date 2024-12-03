@@ -74,6 +74,8 @@ class Spaceship:
             return f"{altruist.color} is not an Altruist and cannot revive others."
         if altruist not in self.crewmates:
             return f"{altruist.color} is not in the crewmates list and cannot revive others."
+        if dead_crewmate not in self.dead_players:
+            return f"{dead_crewmate} is not in the dead players list and cannot be revived."
         if altruist.role == "Altruist":
             if dead_crewmate.role == "Crewmate":
                 self.crewmates.remove(altruist)
