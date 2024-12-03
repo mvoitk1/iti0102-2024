@@ -71,9 +71,11 @@ class Spaceship:
                 impostor = Impostor(color)
                 self.impostors.remove(impostor)
                 self.dead_players.append(impostor)
+                return f"{impostor.color} is dead."
             else:
                 self.crewmates.remove(sheriff)
                 self.dead_players.append(sheriff)
+                return f"{sheriff.color} is dead."
 
     def revive_crewmate(self, altruist: Crewmate, dead_crewmate: Crewmate):
         if altruist.role != "Altruist":
