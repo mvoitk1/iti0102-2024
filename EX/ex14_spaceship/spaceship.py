@@ -128,7 +128,7 @@ class Spaceship:
                 return player.role
         for player in self.impostors:
             if player.color == color.capitalize():
-                return player.role
+                return player
 
     def get_crewmate_with_most_tasks_done(self):
         sorted_tasks = self.sort_crewmates_by_tasks()
