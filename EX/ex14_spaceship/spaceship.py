@@ -114,7 +114,7 @@ class Spaceship:
         return sorted(self.impostors, key=lambda impostor: impostor.kills, reverse=True)
 
     def get_regular_crewmates(self):
-        result = ""
+        result = []
         for crewmate in self.crewmates:
             if crewmate.role == "Crewmate":
                 result.append(crewmate)
