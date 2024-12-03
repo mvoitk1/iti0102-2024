@@ -100,6 +100,8 @@ class Spaceship:
     def kill_crewmate(self, impostor: Impostor, color: str):
         if impostor in self.impostors:
             victim = next((crewmate for crewmate in self.crewmates if crewmate.color == color.capitalize()), None)
+            if not victim:
+                return f"{impostor.color} is not alive."
             if victim.protected:
                 victim.protected = False
             else:
