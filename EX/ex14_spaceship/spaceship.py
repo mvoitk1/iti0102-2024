@@ -52,14 +52,16 @@ class Spaceship:
         return self.dead_players
 
     def add_crewmate(self, crewmate: Crewmate):
-        if crewmate not in self.impostors:
-            if not crewmate.color in self.crewmates and not crewmate in self.impostors:
-                self.crewmates.append(crewmate)
+        for player in self.impostors:
+            if not isinstance(player, Impostor):
+                if not crewmate.color in self.crewmates and not crewmate in self.impostors:
+                    self.crewmates.append(crewmate)
 
     def add_impostor(self, impostor: Impostor):
-        if impostor not in self.crewmates:
-            if not impostor.color in self.impostors and 0 <= len(self.impostors) <=3:
-                self.impostors.append(impostor)
+        for player in self.crewmates:
+            if not isinstance(player, Crewmate):
+                if not impostor.color in self.impostors and 0 <= len(self.impostors) <=3:
+                    self.impostors.append(impostor)
 
     def kill_impostor(self, sheriff: Crewmate, color: str):
         if sheriff.role == "Sheriff":
