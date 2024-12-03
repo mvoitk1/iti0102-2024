@@ -52,7 +52,7 @@ class Spaceship:
         return self.dead_players
 
     def add_crewmate(self, crewmate: Crewmate):
-        if not crewmate.color in self.crewmates and not crewmate in self.impostors:
+        if not crewmate.color in self.crewmates and not crewmate.color in self.impostors:
             self.crewmates.append(crewmate)
 
     def add_impostor(self, impostor: Impostor):
