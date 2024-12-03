@@ -53,13 +53,13 @@ class Spaceship:
 
     def add_crewmate(self, crewmate: Crewmate):
         for player in self.impostors:
-            if not isinstance(player, Impostor):
+            if isinstance(player, Crewmate):
                 if not crewmate.color in self.crewmates and not crewmate in self.impostors:
                     self.crewmates.append(crewmate)
 
     def add_impostor(self, impostor: Impostor):
         for player in self.crewmates:
-            if not isinstance(player, Crewmate):
+            if isinstance(player, Impostor):
                 if not impostor.color in self.impostors and 0 <= len(self.impostors) <=3:
                     self.impostors.append(impostor)
 
