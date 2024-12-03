@@ -64,6 +64,8 @@ class Spaceship:
             return f"{sheriff.color} is not a sheriff."
         if sheriff in self.dead_players:
             return f"{sheriff.color} is dead."
+        if sheriff not in self.crewmates:
+            return f"{sheriff.color} is not a crewmate."
         if sheriff.role == "Sheriff":
             if color in [impostor.color for impostor in self.impostors]:
                 impostor = Impostor(color)
