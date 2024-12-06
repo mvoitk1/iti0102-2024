@@ -62,6 +62,8 @@ class Spaceship:
 
     def add_crewmate(self, crewmate: Crewmate):
         """Add crewmate."""
+        if isinstance(crewmate, Impostor):
+            return f"{crewmate.color} is an impostor."
         if crewmate.color in [player.color for player in self.crewmates + self.impostors + self.dead_players]:
             return f"{crewmate.color} already exists in the game."
         self.crewmates.append(crewmate)
