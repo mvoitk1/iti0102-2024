@@ -62,16 +62,16 @@ class Spaceship:
 
     def add_crewmate(self, crewmate: Crewmate):
         """Add crewmate."""
-        if isinstance(crewmate, Impostor):
-            return f"{crewmate.color} is an impostor."
-        if crewmate.color not in self.crewmates or crewmate.color not in self.impostors or crewmate.color not in self.dead_players and crewmate.color not in self.impostors:
-            self.crewmates.append(crewmate)
+        if crewmate.color in [player.color for player in self.crewmates + self.impostors + self.dead_players]:
+            return f"{crewmate.color} already exists in the game."
+        self.crewmates.append(crewmate)
+        return f"{crewmate.color} added as a crewmate."
 
     def add_impostor(self, impostor: Impostor):
         """Add impostor."""
         if isinstance(impostor, Crewmate):
             return f"{impostor.color} is a crewmate."
-        if impostor.color not in self.impostors and impostor.color not in self.crewmates or impostor.color not in self.dead_players and 0 <= len(self.impostors) <= 3:
+        if impostor.color not in self.impostors or impostor.color not in self.crewmates or impostor.color not in self.dead_players and 0 <= len(self.impostors) <= 3:
             self.impostors.append(impostor)
 
     def kill_impostor(self, sheriff: Crewmate, color: str):
@@ -91,7 +91,7 @@ class Spaceship:
             else:
                 self.crewmates.remove(sheriff)
                 self.dead_players.append(sheriff)
-                return f"{sheriff.color} is dead."
+                return f"{sheriff.color} has died."
 
     def revive_crewmate(self, altruist: Crewmate, dead_crewmate: Crewmate):
         """Revive crewmate."""
@@ -247,3 +247,11 @@ if __name__ == "__main__":
     print(spaceship.sort_crewmates_by_tasks())  # -> [Red, role: Crewmate, tasks left: 9., White, role: Crewmate, tasks left: 10.]
     print(spaceship.sort_impostors_by_kills())  # -> [Impostor Purple, kills: 2., Impostor Orange, kills: 1., Impostor Black, kills: 0.]
     print(spaceship.get_regular_crewmates())  # -> [White, role: Crewmate, tasks left: 10., Red, role: Crewmate, tasks left: 9.]
+
+    print("Spaceship.")
+
+    spaceship = Spaceship()
+    crewmate1 = Crewmate("yElLow", "crewmate")
+    crewmate2 = Crewmate("Yellow", "Guardian Angel")
+
+    print(crewmate1 == crewmate2)  # False
