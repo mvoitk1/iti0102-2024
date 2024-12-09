@@ -15,30 +15,30 @@ class Type(enum.Enum):
     OTHER = 'OTHER'
 
 
-    def get_price(vehicle) -> int:
-        """
-        Return the price of the vehicle based on its type.
+def get_price(vehicle) -> int:
+    """
+    Return the price of the vehicle based on its type.
 
-        :param vehicle: A vehicle object (either Car or Motorcycle) with type.
+    :param vehicle: A vehicle object (either Car or Motorcycle) with type.
 
-        Motorcycle - 100
+    Motorcycle - 100
 
-        OTHER - 50
-        VAN - 100
-        CONVERTIBLE - 150
-        SPORTSCAR - 200
+    OTHER - 50
+    VAN - 100
+    CONVERTIBLE - 150
+    SPORTSCAR - 200
 
-        :return: Price of the vehicle based on its type.
-        """
-        vehicle_type = type(vehicle)
-        if vehicle_type == Type.SPORTSCAR:
-            return 200
-        elif vehicle_type == Type.CONVERTIBLE:
-            return 150
-        elif vehicle_type == Type.VAN:
-            return 100
-        elif vehicle_type == Type.OTHER:
-            return 50
+    :return: Price of the vehicle based on its type.
+    """
+    vehicle_type = vehicle
+    if vehicle_type == Type.SPORTSCAR:
+        return 200
+    elif vehicle_type == Type.CONVERTIBLE:
+        return 150
+    elif vehicle_type == Type.VAN:
+        return 100
+    elif vehicle_type == Type.OTHER:
+        return 50
 
 
 class Car:
@@ -58,7 +58,7 @@ class Car:
         self.model = model
         self.year = year
         self.type_of_car = type_of_car
-        self.price = Type.get_price(type_of_car)
+        self.price = get_price(type_of_car)
 
     def __repr__(self) -> str:
         """
@@ -74,11 +74,11 @@ class Car:
 
         return: hash(make, model, year, type_of_car)
         """
-
+        return hash((self.make, self.model, self.year, self.type_of_car))
 
     def get_price(self) -> int:
         """:return: price of the vehicle."""
-        return 0
+        return self.price
 
 
 class Motorcycle:
@@ -92,6 +92,9 @@ class Motorcycle:
         :param model: Model of the motorcycle.
         :param year: Year the motorcycle was manufactured.
         """
+        self.make = make
+        self.model = model
+        self.year = year
 
     def __repr__(self) -> str:
         """
@@ -99,7 +102,7 @@ class Motorcycle:
 
         return: 'Motorcycle(make, model, year)'
         """
-        return ""
+        return f'Motorcycle({self.make}, {self.model}, {self.year})'
 
     def __hash__(self) -> int:
         """
@@ -107,7 +110,7 @@ class Motorcycle:
 
         return: hash(make, model, year)
         """
-        return
+        return hash((self.make, self.model, self.year))
 
     def get_price(self) -> int:
         """:return: price of the vehicle."""
