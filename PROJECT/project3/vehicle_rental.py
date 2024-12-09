@@ -94,7 +94,6 @@ class Motorcycle:
         self.make = make
         self.model = model
         self.year = year
-        self.motorcycles = []
 
     def __repr__(self) -> str:
         """
@@ -181,8 +180,11 @@ class VehicleRental:
 
     def get_motorcycles(self) -> list[Motorcycle]:
         """:return: list of motorcycles in rental system."""
+        motorcycles = []
         for vehicle in self.vehicles_and_dates.keys():
             if vehicle == Motorcycle:
+                motorcycles.append(self.vehicles_and_dates[vehicle])
+            return motorcycles
 
     def get_cars(self) -> list[Car]:
         """:return: list of cars in rental system."""
