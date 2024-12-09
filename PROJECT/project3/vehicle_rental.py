@@ -30,7 +30,7 @@ class Type(enum.Enum):
 
         :return: Price of the vehicle based on its type.
         """
-        vehicle_type = vehicle.vehicle_type
+        vehicle_type = type(vehicle)
         if vehicle_type == Type.SPORTSCAR:
             return 200
         elif vehicle_type == Type.CONVERTIBLE:
