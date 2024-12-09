@@ -30,14 +30,13 @@ def get_price(vehicle) -> int:
 
     :return: Price of the vehicle based on its type.
     """
-    vehicle_type = vehicle
-    if vehicle_type == Type.SPORTSCAR:
+    if vehicle == Type.SPORTSCAR:
         return 200
-    elif vehicle_type == Type.CONVERTIBLE:
+    elif vehicle == Type.CONVERTIBLE:
         return 150
-    elif vehicle_type == Type.VAN:
+    elif vehicle == Type.VAN:
         return 100
-    elif vehicle_type == Type.OTHER:
+    elif vehicle == Type.OTHER:
         return 50
 
 
@@ -128,6 +127,8 @@ class Client:
         :param budget: The initial budget for the client.
         bookings: A list of vehicles that the client has booked.
         """
+        self.name = name
+        self.budget = budget
 
     def book_vehicle(self, vehicle: Car | Motorcycle, date: str, vehicle_rental) -> bool:
         """
@@ -138,6 +139,10 @@ class Client:
         :param vehicle_rental: The rental service from which the vehicle is being booked.
         :return: True if the booking is successful, otherwise False.
         """
+        if self.budget >= get_price(vehicle):
+            if vehicle in VehicleRental and date in VehicleRental:
+                self.budget -= get_price(vehicle)
+                return True
         return False
 
     def total_spent(self) -> int:
@@ -158,7 +163,8 @@ class VehicleRental:
 
     def __init__(self) -> None:
         """Construct new VehicleRental."""
-        return
+        self.vehicles_and_dates = {}
+        self.money = 0
 
     def get_money(self) -> int:
         """
