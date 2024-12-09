@@ -129,6 +129,8 @@ class Client:
         """
         self.name = name
         self.budget = budget
+        self.spent = 0
+        self.vehicles = []
 
     def book_vehicle(self, vehicle: Car | Motorcycle, date: str, vehicle_rental) -> bool:
         """
@@ -142,6 +144,8 @@ class Client:
         if self.budget >= get_price(vehicle):
             if vehicle in VehicleRental and date in VehicleRental:
                 self.budget -= get_price(vehicle)
+                self.spent += get_price(vehicle)
+                self.vehicles.append(vehicle)
                 return True
         return False
 
@@ -151,11 +155,11 @@ class Client:
 
         :return: The total amount of money the client has spent on successful bookings.
         """
-        return 0
+        return self.spent
 
     def get_bookings(self) -> list[Car | Motorcycle]:
         """:return: List of all the vehicles client has booked."""
-        return []
+        return self.vehicles
 
 
 class VehicleRental:
