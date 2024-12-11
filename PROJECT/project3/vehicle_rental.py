@@ -336,7 +336,9 @@ class VehicleRental:
         """
         return []
 
+"""
 if __name__ == "__main__":
     VehicleRental.add_vehicle("BMW 335i", "BMW335i")
     VehicleRental.add_vehicle(VehicleRental("BMW 325i"))
     VehicleRental.rent_vehicle(VehicleRental, "BMW 335i", ["20.01.2025", "30.01.2025"], "Madis")
+    """
