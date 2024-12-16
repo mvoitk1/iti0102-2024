@@ -207,20 +207,6 @@ class VehicleRental:
         return [vehicle for vehicle in self.vehicles_and_dates if isinstance(vehicle, Car)]
 
     def get_vehicle_bookings_dict(self) -> dict[Car:list | Motorcycle:list]:
-        """
-        Get a dictionary of vehicles and their booked dates.
-
-        This method returns a dictionary where the keys are vehicle objects (either `Car` or `Motorcycle`)
-        and the values are lists of dates when the vehicles have been booked.
-
-        Example:
-            {
-                Car(Ford, Sierra, 1993, Type.SPORTSCAR): ["23.12.2024", "21.01.2025"],
-                Motorcycle(Ducati, Panigale, 2014): ["23.12.2024", "21.01.2025"]
-            }
-
-        :return: dictionary with vehicles as keys and lists of booked dates as values.
-        """
         return self.vehicles_and_dates
 
     def get_clients(self) -> list[Client]:
