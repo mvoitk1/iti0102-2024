@@ -203,7 +203,12 @@ class VehicleRental:
         return [vehicle for vehicle in self.vehicles_and_dates if isinstance(vehicle, Motorcycle)]
 
     def get_vehicle_bookings_dict(self) -> dict[Car:list | Motorcycle:list]:
-        """:return: dict of vehicle rental bookings."""
+        """
+        Retrieve a dictionary of vehicle bookings.
+
+        :return: A dictionary where keys are vehicles (Car or Motorcycle)
+                 and values are lists of booking dates.
+        """
         return self.vehicles_and_dates
 
     def get_cars(self) -> list[Car]:
