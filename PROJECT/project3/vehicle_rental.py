@@ -211,7 +211,7 @@ class VehicleRental:
         Retrieve a dictionary of vehicle bookings.
 
         :return: A dictionary where keys are vehicles (Car or Motorcycle)
-        and values are lists of booking dates.
+        and values are lists fo booking dates.
         """
         return self.vehicles_and_dates
 
