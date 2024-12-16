@@ -157,8 +157,10 @@ class Client:
         :param vehicle_rental: The rental service from which the vehicle is being booked.
         :return: True if the booking is successful, otherwise False.
         """
-        if not vehicle:
-            raise ValueError("Vehicle cannot be None.")
+        if not vehicle or not isinstance(vehicle, (Car, Motorcycle)):
+            return False
+        if not date:
+            return False
         if self.budget >= vehicle.get_price() and vehicle_rental.is_vehicle_available(vehicle, date):
             if vehicle_rental.rent_vehicle(vehicle, date, self):
                 self.vehicles.append(vehicle)
@@ -250,10 +252,6 @@ class VehicleRental:
         :return: True if the rental was successful, otherwise False.
         """
         if not vehicle or not isinstance(vehicle, (Car, Motorcycle)):
-            return False
-        if not date:
-            return False
-        if not client:
             return False
         if vehicle and date and client:
             if self.is_vehicle_available(vehicle, date) and client.budget >= vehicle.get_price():
