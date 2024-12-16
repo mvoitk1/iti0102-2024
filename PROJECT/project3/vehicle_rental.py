@@ -53,9 +53,8 @@ class Car:
         :param type_of_car: Type of the car (an instance of Type enum).
         :raises ValueError: If type_of_car is not an instance of Type enum.
         """
-        if isinstance(type_of_car, Type):
+        if not isinstance(type_of_car, Type):
             raise ValueError('type_of_car is not an instance of Type enum.')
-
         self.make = make
         self.model = model
         self.year = year
@@ -77,6 +76,13 @@ class Car:
         return: hash(make, model, year, type_of_car)
         """
         return hash((self.make, self.model, self.year, self.type_of_car))
+
+    def __eq__(self, other):
+        """Equality operator."""
+        if not isinstance(other, Car):
+            return False
+        return (self.make, self.model, self.year, self.type_of_car) == (
+            other.make, other.model, other.year, other.type_of_car)
 
     def get_price(self) -> int:
         """:return: price of the vehicle."""
@@ -115,6 +121,12 @@ class Motorcycle:
         """
         return hash((self.make, self.model, self.year))
 
+    def __eq__(self, other):
+        """Equality operator."""
+        if not isinstance(other, Motorcycle):
+            return False
+        return (self.make, self.model, self.year) == (other.make, other.model, other.year)
+
     def get_price(self) -> int:
         """:return: price of the vehicle."""
         return self.price
@@ -145,10 +157,10 @@ class Client:
         :param vehicle_rental: The rental service from which the vehicle is being booked.
         :return: True if the booking is successful, otherwise False.
         """
-        if self.budget >= get_price(vehicle):
-            if vehicle in VehicleRental and date in VehicleRental:
-                self.budget -= get_price(vehicle)
-                self.spent += get_price(vehicle)
+        if not vehicle:
+            raise ValueError("Vehicle cannot be None.")
+        if self.budget >= vehicle.get_price() and vehicle_rental.is_vehicle_available(vehicle, date):
+            if vehicle_rental.rent_vehicle(vehicle, date, self):
                 self.vehicles.append(vehicle)
                 return True
         return False
@@ -186,35 +198,14 @@ class VehicleRental:
 
     def get_motorcycles(self) -> list[Motorcycle]:
         """:return: list of motorcycles in rental system."""
-        motorcycles = []
-        for vehicle in self.vehicles_and_dates.keys():
-            if vehicle == Motorcycle:
-                motorcycles.append(vehicle)
-        return motorcycles
+        return [vehicle for vehicle in self.vehicles_and_dates if isinstance(vehicle, Motorcycle)]
 
     def get_cars(self) -> list[Car]:
         """:return: list of cars in rental system."""
-        cars = []
-        for vehicle in self.vehicles_and_dates.keys():
-            if vehicle == Car:
-                cars.append(vehicle)
-        return cars
+        return [vehicle for vehicle in self.vehicles_and_dates if isinstance(vehicle, Car)]
 
     def get_vehicle_bookings_dict(self) -> dict[Car:list | Motorcycle:list]:
-        """
-        Get a dictionary of vehicles and their booked dates.
-
-        This method returns a dictionary where the keys are vehicle objects (either `Car` or `Motorcycle`)
-        and the values are lists of dates when the vehicles have been booked.
-
-        Example:
-            {
-                Car(Ford, Sierra, 1993, Type.SPORTSCAR): ["23.12.2024", "21.01.2025"],
-                Motorcycle(Ducati, Panigale, 2014): ["23.12.2024", "21.01.2025"]
-            }
-
-        :return: dictionary with vehicles as keys and lists of booked dates as values.
-        """
+        """:return: vehicle bookings dict."""
         return self.vehicles_and_dates
 
     def get_clients(self) -> list[Client]:
@@ -230,7 +221,7 @@ class VehicleRental:
         :param vehicle: Vehicle (Car or Motorcycle) to be added.
         :return: True if the vehicle was successfully added, False if it was already present.
         """
-        if not vehicle in self.vehicles_and_dates:
+        if vehicle not in self.vehicles_and_dates:
             self.vehicles_and_dates[vehicle] = []
             return True
         return False
@@ -243,9 +234,7 @@ class VehicleRental:
         :param date: The date to check availability on.
         :return: True if the vehicle is available, otherwise False.
         """
-        if vehicle in self.vehicles_and_dates.keys() and date not in self.vehicles_and_dates[vehicle].items:
-            return True
-        return False
+        return vehicle in self.vehicles_and_dates and date not in self.vehicles_and_dates[vehicle]
 
     def rent_vehicle(self, vehicle: Car | Motorcycle, date: str, client: Client) -> bool:
         """
@@ -260,18 +249,22 @@ class VehicleRental:
         :param client: Client who is renting the vehicle.
         :return: True if the rental was successful, otherwise False.
         """
-        if self.is_vehicle_available(vehicle, date) and client.budget >= get_price(vehicle):
-            self.vehicles_and_dates[vehicle].append(date)
-            self.money += get_price(vehicle)
-            if vehicle in self.rents:
-                self.rents[vehicle] += 1
-            if vehicle not in self.rents:
-                self.rents[vehicle] = 1
-            if client not in self.clients:
-                self.clients.append(client)
-            client.spent += get_price(vehicle)
-            client.budget -= get_price(vehicle)
-            return True
+        if not vehicle:
+            raise ValueError("Vehicle cannot be None.")
+        if not date:
+            raise ValueError("Date cannot be None or empty.")
+        if not client:
+            raise ValueError("Client cannot be None.")
+        if vehicle and date and client:
+            if self.is_vehicle_available(vehicle, date) and client.budget >= vehicle.get_price():
+                self.vehicles_and_dates[vehicle].append(date)
+                self.money += vehicle.get_price()
+                self.rents[vehicle] = self.rents.get(vehicle, 0) + 1
+                if client not in self.clients:
+                    self.clients.append(client)
+                client.spent += vehicle.get_price()
+                client.budget -= vehicle.get_price()
+                return True
         return False
 
     def get_most_rented_vehicle(self) -> list[Motorcycle | Car]:
@@ -282,8 +275,10 @@ class VehicleRental:
          rented the same number of times, all of those are returned. If no vehicle have been rented, return an empty
          list.
         """
-        return max(self.rents.values(), key=lambda x: self.rents[x])
-
+        if not self.rents:
+            return []
+        max_rent = max(self.rents.values())
+        return [vehicle for vehicle, count in self.rents.items() if count == max_rent]
 
     def find_vehicle_by_make(self, make: str) -> list[Car | Motorcycle]:
         """
@@ -292,11 +287,7 @@ class VehicleRental:
         :param make: Manufacturer to search for (case-insensitive).
         :return: A list of vehicles matching the given make.
         """
-        cars = []
-        for vehicle in self.vehicles_and_dates.keys():
-            if make.lower() in vehicle.make.lower():
-                cars.append(vehicle)
-        return cars
+        return [vehicle for vehicle in self.vehicles_and_dates if make.lower() in vehicle.make.lower()]
 
     def find_car_by_type(self, type_of_car: Type) -> list[Car]:
         """
@@ -305,7 +296,7 @@ class VehicleRental:
         :param type_of_car: The type of car to search for (an instance of Type enum).
         :return: A list of cars matching the given type.
         """
-        return []
+        return [vehicle for vehicle in self.get_cars() if vehicle.type_of_car == type_of_car]
 
     def get_best_client(self) -> Client:
         """
@@ -314,7 +305,9 @@ class VehicleRental:
         If multiple clients have rented the same number of vehicles, return the client who spent the most money.
         :return: The best client object.
         """
-        return None
+        if not self.clients:
+            return None
+        return max(self.clients, key=lambda c: (len(c.get_bookings()), c.total_spent()))
 
     def get_sorted_vehicles_list(self) -> list[Car | Motorcycle]:
         """
@@ -323,7 +316,7 @@ class VehicleRental:
         In case of a tie, vehicles are sorted by price from highest to lowest.
         :return: A list of vehicles sorted by popularity and price.
         """
-        return []
+        return sorted(self.vehicles_and_dates.keys(), key=lambda v: (-self.rents.get(v, 0), -v.get_price()))
 
     def get_vehicles_by_year_range(self, start_year: int, end_year: int) -> list[Car | Motorcycle] | ValueError:
         """
@@ -334,11 +327,10 @@ class VehicleRental:
         :return: A list of vehicles manufactured within the specified year range.
         :raises ValueError: If start_year or end_year are not integers or if start_year > end_year.
         """
-        return []
-
-"""
-if __name__ == "__main__":
-    VehicleRental.add_vehicle("BMW 335i", "BMW335i")
-    VehicleRental.add_vehicle(VehicleRental("BMW 325i"))
-    VehicleRental.rent_vehicle(VehicleRental, "BMW 335i", ["20.01.2025", "30.01.2025"], "Madis")
-    """
+        if not isinstance(start_year, int) or not isinstance(end_year, int) or start_year > end_year:
+            raise ValueError("Invalid year range.")
+        return [
+            vehicle
+            for vehicle in self.vehicles_and_dates
+            if start_year <= vehicle.year <= end_year
+        ]
