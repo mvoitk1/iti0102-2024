@@ -251,6 +251,10 @@ class VehicleRental:
         """
         if not vehicle or not isinstance(vehicle, (Car, Motorcycle)):
             raise ValueError("Vehicle must be a valid Car or Motorcycle instance.")
+        if not date:
+            raise ValueError("Date cannot be None or empty.")
+        if not client:
+            raise ValueError("Client cannot be None.")
         if vehicle and date and client:
             if self.is_vehicle_available(vehicle, date) and client.budget >= vehicle.get_price():
                 self.vehicles_and_dates[vehicle].append(date)
