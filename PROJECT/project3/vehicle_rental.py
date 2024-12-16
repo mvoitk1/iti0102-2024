@@ -202,13 +202,13 @@ class VehicleRental:
         """:return: list of motorcycles in rental system."""
         return [vehicle for vehicle in self.vehicles_and_dates if isinstance(vehicle, Motorcycle)]
 
-    def get_cars(self) -> list[Car]:
-        """:return: list of cars in rental system."""
-        return [vehicle for vehicle in self.vehicles_and_dates if isinstance(vehicle, Car)]
-
     def get_vehicle_bookings_dict(self) -> dict[Car:list | Motorcycle:list]:
         """:return: dict of vehicle rental bookings."""
         return self.vehicles_and_dates
+
+    def get_cars(self) -> list[Car]:
+        """:return: list of cars in rental system."""
+        return [vehicle for vehicle in self.vehicles_and_dates if isinstance(vehicle, Car)]
 
     def get_clients(self) -> list[Client]:
         """:return: list of all clients who have placed a booking in rental."""
