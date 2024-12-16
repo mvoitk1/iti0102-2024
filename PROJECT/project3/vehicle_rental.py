@@ -208,7 +208,10 @@ class VehicleRental:
 
     def get_vehicle_bookings_dict(self) -> dict[Car:list | Motorcycle:list]:
         """
-        :return: vehicle bookings dict.
+        Retrieve a dictionary of vehicle bookings.
+
+        :return: A dictionary where keys are vehicles (Car or Motorcycle)
+        and values are lists of booking dates.
         """
         return self.vehicles_and_dates
 
