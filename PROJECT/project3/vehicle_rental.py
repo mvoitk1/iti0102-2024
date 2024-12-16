@@ -250,11 +250,11 @@ class VehicleRental:
         :return: True if the rental was successful, otherwise False.
         """
         if not vehicle or not isinstance(vehicle, (Car, Motorcycle)):
-            raise ValueError("Vehicle must be a valid Car or Motorcycle instance.")
+            return False
         if not date:
-            raise ValueError("Date cannot be None or empty.")
+            return False
         if not client:
-            raise ValueError("Client cannot be None.")
+            return False
         if vehicle and date and client:
             if self.is_vehicle_available(vehicle, date) and client.budget >= vehicle.get_price():
                 self.vehicles_and_dates[vehicle].append(date)
