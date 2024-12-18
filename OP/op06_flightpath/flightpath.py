@@ -16,12 +16,12 @@ def update_delayed_flight(schedule: dict[str, tuple[str, str]], delayed_flight_n
     :param new_departure_time: New departure time for the delayed flight
     :return: Updated flight schedule with the delayed flight's departure time changed
     """
-    new_schedule = {}
-    for departure ,destination ,flight in schedule.items():
-        if flight == delayed_flight_number:
-            new_schedule[new_departure_time] = destination ,flight
-        else:
-            new_schedule[departure] = destination ,flight
+    new_schedule = schedule.copy()
+    for time, (destination, flight_number) in schedule.items():
+        if flight_number == delayed_flight_number:
+            del new_schedule[time]
+            new_schedule[new_departure_time] = (destination, flight_number)
+            break
     return new_schedule
 
 
@@ -36,7 +36,11 @@ def cancel_flight(schedule: dict[str, tuple[str, str]], cancelled_flight_number:
     :param cancelled_flight_number: Flight number of the cancelled flight
     :return: New flight schedule with the cancelled flight removed
     """
-    pass
+    new_schedule = schedule.copy()
+    for time, (destination, flight_number) in schedule.items():
+        if flight_number == cancelled_flight_number:
+            del new_schedule[time]
+    return new_schedule
 
 
 def busiest_time(schedule: dict[str, tuple[str, str]]) -> list[str]:
@@ -52,7 +56,15 @@ def busiest_time(schedule: dict[str, tuple[str, str]]) -> list[str]:
                      in the format "HH:mm" and values are tuples containing destination and flight number.
     :return: List of strings representing the busiest hour(s) in 24-hour format, such as ["08", "21"].
     """
-    pass
+    busiest_hours = {}
+    for departure_time in schedule.keys():
+        if departure_time[:2] not in busiest_hours:
+            busiest_hours[departure_time[:2]] = 0
+        if departure_time[:2] in busiest_hours:
+            busiest_hours[departure_time[:2]] += 1
+    busiest = max(busiest_hours.values())
+    result = [hour for hour, count in busiest_hours.items() if count == busiest]
+    return sorted(result)
 
 
 def connecting_flights(schedule: dict[str, tuple[str, str]], arrival: tuple[str, str]) -> list[tuple[str, str]]:
@@ -85,7 +97,17 @@ def connecting_flights(schedule: dict[str, tuple[str, str]], arrival: tuple[str,
              ]
              If no connecting flights are available, the function returns an empty list.
     """
-    pass
+    result = []
+    hour, loc = arrival
+    arrival_hour = int(hour[:2])
+    arrival_minute = int(hour[3:])
+    for departure_time, (destination, flight_num) in schedule.items():
+        departure_hour = int(departure_time[:2])
+        departure_minute = int(departure_time[3:])
+        time_diff_min = (departure_hour - arrival_hour) * 60 + (departure_minute - arrival_minute)
+        if 45 <= time_diff_min <= 239 and destination != loc:
+            result.append((departure_time, destination))
+    return sorted(result)
 
 
 def busiest_hour(schedule: dict[str, tuple[str, str]]) -> list[str]:
@@ -108,7 +130,16 @@ def busiest_hour(schedule: dict[str, tuple[str, str]]) -> list[str]:
              ["08:00", "15:20"]
              If the schedule is empty, returns an empty list.
     """
-    pass
+    if not schedule:
+        return []
+    hour_count = {}
+    for departure, (destination, flight) in schedule.items():
+        if departure[:2] not in hour_count:
+            hour_count[departure[:2]] = 0
+        hour_count[departure[:2]] += 1
+    max_flights = max(hour_count.values())
+    busiest1_hours = [hour for hour, count in hour_count.items() if count == max_flights]
+    return sorted(busiest1_hours)
 
 
 def most_popular_destination(schedule: dict[str, tuple[str, str]], passenger_count: dict[str, int]) -> str:
@@ -122,7 +153,12 @@ def most_popular_destination(schedule: dict[str, tuple[str, str]], passenger_cou
                             the number of passengers as values.
     :return: A string representing the most popular destination.
     """
-    pass
+    destinations_count = {}
+    for departure, (destination, flight_num) in schedule.items():
+        if destination not in destinations_count:
+            destinations_count[destination] = 0
+        destinations_count[destination] += passenger_count[flight_num]
+    return max(destinations_count, key=destinations_count.get)
 
 
 def least_popular_destination(schedule: dict[str, tuple[str, str]], passenger_count: dict[str, int]) -> str:
@@ -136,7 +172,12 @@ def least_popular_destination(schedule: dict[str, tuple[str, str]], passenger_co
                             the number of passengers as values.
     :return: A string representing the least popular destination.
     """
-    pass
+    destinations_count = {}
+    for departure, (destination, flight_num) in schedule.items():
+        if destination not in destinations_count:
+            destinations_count[destination] = 0
+        destinations_count[destination] += passenger_count[flight_num]
+    return min(destinations_count, key=destinations_count.get)
 
 
 if __name__ == '__main__':
