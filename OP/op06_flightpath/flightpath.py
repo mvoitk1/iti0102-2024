@@ -130,16 +130,21 @@ def busiest_hour(schedule: dict[str, tuple[str, str]]) -> list[str]:
              ["08:00", "15:20"]
              If the schedule is empty, returns an empty list.
     """
-    if not schedule:
+    ranking_dict = {}
+    if len(schedule) == 0:
         return []
-    hour_count = {}
-    for departure, (destination, flight) in schedule.items():
-        if departure[:2] not in hour_count:
-            hour_count[departure[:2]] = 0
-        hour_count[departure[:2]] += 1
-    max_flights = max(hour_count.values())
-    busiest1_hours = [hour for hour, count in hour_count.items() if count == max_flights]
-    return sorted(busiest1_hours)
+    for time in schedule.keys():
+        time_in_minutes = int(time[:2]) * 60 + int(time[3:])
+        count = 0
+        for other_time in schedule.keys():
+            other_time_in_minutes = int(other_time[:2]) * 60 + int(other_time[3:])
+            if 0 <= other_time_in_minutes - time_in_minutes < 60:
+                count += 1
+        ranking_dict[time_in_minutes] = count
+        max_count = max(ranking_dict.values())
+        busiest_times = [time for time, count in ranking_dict.items() if count == max_count]
+        busiest_times_str = [f"{time // 60:02}:{time % 60:02}"for time in busiest_times]
+    return sorted(busiest_times_str)
 
 
 def most_popular_destination(schedule: dict[str, tuple[str, str]], passenger_count: dict[str, int]) -> str:
