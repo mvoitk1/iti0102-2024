@@ -102,12 +102,10 @@ def average_author_book_length(library: list[Book], author: str) -> float:
     :return: The average length of the author's books.
     """
     length = 0
-    count = 0
     for book in library:
         if book.author == author:
-            count += 1
             length += book.pages
-    return length / count
+    return length / author_book_count(library, author)
 
 
 def find_best_selling_genre(library: list[Book]) -> str:
