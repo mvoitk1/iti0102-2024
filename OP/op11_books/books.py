@@ -101,11 +101,10 @@ def average_author_book_length(library: list[Book], author: str) -> float:
     :param author: The given author.
     :return: The average length of the author's books.
     """
-    length = 0
-    for book in library:
-        if book.author == author:
-            length += book.pages
-    return length / author_book_count(library, author)
+    total_books = author_book_count(library, author)
+    if total_books == 0:  # Avoid division by zero
+        return 0
+    return author_page_count(library, author) / total_books
 
 
 def find_best_selling_genre(library: list[Book]) -> str:
@@ -115,7 +114,13 @@ def find_best_selling_genre(library: list[Book]) -> str:
     :param library: The list of books.
     :return: The genre with the most total sales.
     """
-    return most_popular_book(library).genres[0]
+    genre_sales = {}
+    for book in library:
+        for genre in book.genres:
+            if genre not in genre_sales:
+                genre_sales[genre] = 0
+            genre_sales[genre] += book.sales
+    return max(genre_sales, key=genre_sales.get)
 
 
 def find_books_by_genre_and_year(library: list[Book], genre: str, year: int) -> list[Book]:
