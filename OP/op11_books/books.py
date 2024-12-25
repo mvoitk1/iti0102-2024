@@ -150,10 +150,18 @@ def most_popular_author_per_century(library: list[Book]) -> dict[int, str]:
     :return: A dictionary, where the keys are the centuries and the values are the authors with the most sales in that
     century.
     """
-    result = {}
+    centuries_sales = {}
     for book in library:
-        century = book.year // 100 + 1
-        result[century] = book.author
+        century = (book.year - 1) // 100 + 1
+        if century not in centuries_sales:
+            centuries_sales[century] = {}
+        if book.author not in centuries_sales[century]:
+            centuries_sales[century][book.author] = 0
+        centuries_sales[century][book.author] += book.sales
+    result = {}
+    for century, authors in centuries_sales.items():
+        most_popular_author = max(authors, key=authors.get)
+        result[century] = most_popular_author
     return result
 
 
