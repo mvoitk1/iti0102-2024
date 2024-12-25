@@ -90,7 +90,12 @@ def most_popular_author(library: list[Book]) -> str:
     :param library: The list of books.
     :return: The author with the most sales.
     """
-    return most_popular_book(library).author
+    author_sales = {}
+    for book in library:
+        if book.author not in author_sales:
+            author_sales[book.author] = 0
+        author_sales[book.author] += book.sales
+    return max(author_sales, key=author_sales.get)
 
 
 def average_author_book_length(library: list[Book], author: str) -> float:
