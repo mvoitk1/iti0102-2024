@@ -12,7 +12,6 @@ class Team:
         :param attack: team's attack value.
         :param defence: team's defence value.
         """
-
         self.name = name
         self.score = 0
         self.attack = attack
@@ -194,7 +193,7 @@ class Game:
         :return: winner team object.
         """
         if self.team1 == self.team2:
-            return "A team cannot play against itself."
+            raise ValueError("A team cannot play against itself.")
         team1_points = 0
         team2_points = 0
         if self.team1.get_attack() > self.team2.get_attack():
