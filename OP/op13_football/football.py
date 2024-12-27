@@ -111,10 +111,10 @@ class League:
 
         :param team_name: Name of team to remove from league.
         """
-        if team_name in self.teams:
-            self.teams.remove(team_name)
-            if team_name in self.scoreboard:
-                del self.scoreboard[team_name]
+        team_to_remove = next((team for team in self.teams if team.get_name() == team_name), None)
+        if team_to_remove:
+            self.teams.remove(team_to_remove)
+            del self.scoreboard[team_to_remove]
 
     def play_games(self) -> None:
         """
