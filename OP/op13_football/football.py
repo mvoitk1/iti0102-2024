@@ -12,8 +12,6 @@ class Team:
         :param attack: team's attack value.
         :param defence: team's defence value.
         """
-        if not name:
-            return None
         self.name = name
         self.score = 0
         self.attack = attack
@@ -55,7 +53,8 @@ class Team:
 
         :return: attack value.
         """
-        return self.attack
+        if self.attack:
+            return self.attack
 
     def get_defence(self) -> int:
         """
@@ -71,7 +70,8 @@ class Team:
 
         :return: team's name.
         """
-        return self.name
+        if self.name:
+            return self.name
 
     def __repr__(self):
         """Format the string of the team as: '[name]'."""
