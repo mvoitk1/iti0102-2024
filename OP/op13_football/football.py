@@ -12,7 +12,7 @@ class Team:
         :param attack: team's attack value.
         :param defence: team's defence value.
         """
-        if not name or not name.strip() or not attack or not defence:
+        if not name:
             return None
         self.name = name
         self.score = 0
