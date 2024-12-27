@@ -12,6 +12,8 @@ class Team:
         :param attack: team's attack value.
         :param defence: team's defence value.
         """""
+        if not name.strip():
+            raise ValueError("Team name cannot be empty.")
         self.name = name
         self.score = 0
         self.attack = attack
@@ -113,7 +115,8 @@ class League:
         """
         if team_name in self.teams:
             self.teams.remove(team_name)
-            del self.scoreboard[team_name]
+            if team_name in self.scoreboard:
+                del self.scoreboard[team_name]
 
     def play_games(self) -> None:
         """
@@ -191,6 +194,8 @@ class Game:
 
         :return: winner team object.
         """
+        if self.team1 == self.team2:
+            raise ValueError("A team cannot play against itself.")
         team1_points = 0
         team2_points = 0
         if self.team1.get_attack() > self.team2.get_attack():
