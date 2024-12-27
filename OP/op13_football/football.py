@@ -200,12 +200,12 @@ class Game:
         team2_points = 0
         if self.team1.get_attack() > self.team2.get_attack():
             team1_points += 1
-        else:
+        if self.team1.get_attack() < self.team2.get_attack():
             team2_points += 1
 
         if self.team1.get_defence() > self.team2.get_defence():
             team1_points += 1
-        else:
+        if self.team1.get_defence() < self.team2.get_defence():
             team2_points += 1
 
         if team1_points > team2_points:
