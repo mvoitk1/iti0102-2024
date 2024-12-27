@@ -13,7 +13,7 @@ class Team:
         :param defence: team's defence value.
         """
         if not name or not name.strip():
-            raise ValueError("Team name cannot be empty.")
+            return 0
         self.name = name
         self.score = 0
         self.attack = attack
