@@ -187,23 +187,7 @@ class Game:
 
     def play(self) -> object:
         """
-        The "play" function simulates a game between two teams, where each team earns points based on their attack
-        and defence scores.
-        If the scores are tied, the sum of each team's attack and defence points is considered.
-        If this still does not resolve the tie, the team whose name comes first alphabetically wins.
-
-        - The function starts by setting the points for both teams: `team1_points` and `team2_points`,
-        both initialized to zero.
-        - The first part checks which team has the higher attack score and awards a point to that team. If the attack
-        scores are equal, it moves on to compare the defence scores.
-        - Next, the teams' defence scores are compared. The team with the higher defence score is awarded a point.
-        - If both teams are tied in points (e.g., 0-0 or 1-1), the sum of each team's attack and defence scores
-        is calculated.
-        - The team with the higher total score wins.
-        - If the teams' total scores are still tied, the teams are sorted alphabetically by their names. The team that
-        comes first alphabetically wins.
-        - Once a winner is determined, the winner's score is updated (+1).
-        - The function returns the winning team's object.
+        Simulate a game and determine the winner.
 
         :return: winner team object.
         """
