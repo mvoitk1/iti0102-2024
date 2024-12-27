@@ -193,7 +193,7 @@ class Game:
         :return: winner team object.
         """
         if self.team1 == self.team2:
-            raise ValueError("A team cannot play against itself.")
+            return "A team cannot play against itself."
         team1_points = 0
         team2_points = 0
         if self.team1.get_attack() > self.team2.get_attack():
