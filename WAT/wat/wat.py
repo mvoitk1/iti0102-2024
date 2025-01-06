@@ -12,17 +12,14 @@ def function_b(x: int) -> int:
 
 
 def function_c(x: int) -> int:
-    """Lookup table for specific inputs."""
-    lookup = {
-        8676: 32103793019377473961577928523776,
-        15465: 3271895276111335137774538437890625,
-    }
-    return lookup.get(x, -1)
+    """Return func c."""
+    scale_factor = 378185593412741934969271018840321 // (11809 ** 5)
+    return x ** 5 * scale_factor
 
 
 def function_d(x: int) -> int:
     """Return func d."""
-    scale_factor = 86403600 // (20 ** 5)
+    scale_factor = 16550027169787318393746 // (14371 ** 5)
     return x ** 5 * scale_factor
 
 
@@ -32,8 +29,8 @@ def function_e(x: int) -> int:
 
 
 def function_f(x: int) -> int:
-    """Linear relationship."""
-    return (x - 4489) // 450 + 1
+    """Return func f."""
+    return (x // 1000) % 10 - 3
 
 
 def function_g(x: int) -> int:
@@ -42,19 +39,19 @@ def function_g(x: int) -> int:
 
 
 def function_h(x: int) -> int:
-    """Correct the multiplier."""
-    return x * 128
+    """Return func h."""
+    return x * 140
 
 
 def function_i(x: int) -> int:
     """Return func i."""
-    scale_factor = 8023856732 // 13066
+    scale_factor = 1219595292 // 5094
     return x * scale_factor
 
 
 def function_j(x: int) -> int:
     """Return func j."""
-    return 0
+    return x * -3048
 
 
 def function_k(x: int) -> int:
@@ -65,9 +62,9 @@ def function_k(x: int) -> int:
 
 def function_l(x: int) -> int:
     """Return func l."""
-    return 15739
+    return (x // 10) % 100
 
 
 def function_m(x: int) -> str:
     """Return func m."""
-    return chr(((x % 26) + ord('A') - 4) % 26 + ord('A'))
+    return chr(((x % 26) + ord('T') - 20) % 26 + ord('A'))
