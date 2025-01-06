@@ -213,9 +213,13 @@ class Game:
             total1 = self.team1.get_attack() + self.team1.get_defence()
             total2 = self.team2.get_attack() + self.team2.get_defence()
             if total1 == total2:
-                return min(self.team1, self.team2, key=lambda team: team.name)
-            return self.team1 if total1 > total2 else self.team2
-        return self.team1 if score1 > score2 else self.team2
+                winner = min(self.team1, self.team2, key=lambda team: team.name)
+            else:
+                winner = self.team1 if total1 > total2 else self.team2
+        else:
+            winner = self.team1 if score1 > score2 else self.team2
+        winner.set_score(winner.get_score() + 1)
+        return winner
 
     def __repr__(self):
         """Format the string of the game as: '[team1] vs. [team2]'."""
