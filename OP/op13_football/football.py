@@ -124,12 +124,13 @@ class League:
         Winner gets +1 point to league scoreboard.
         :return: None.
         """
-        for i in range(len(self.teams)):
+        for i, team1 in enumerate(self.teams):
             for j in range(i + 1, len(self.teams)):
-                game = Game(self.teams[i], self.teams[j])
+                team2 = self.teams[j]
+                game = Game(team1, team2)
                 winner = game.play()
-                if winner:
-                    self.scoreboard[winner] += 1
+                self.scoreboard[winner.name] += 1
+                winner.set_score(self.scoreboard[winner.name])
 
     def get_first_place(self) -> Team:
         """
