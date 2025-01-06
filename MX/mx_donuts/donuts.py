@@ -68,10 +68,7 @@ def list_donut_names_and_ingredients(donut_list: list[Donut]) -> list[dict]:
     :param donut_list: List of donut objects.
     :return: List of dictionaries containing donut names and ingredients.
     """
-    result = {}
-    for donut in donut_list:
-        result[donut.name] = donut.ingredients
-    return [result]
+    return [{donut.name: donut.ingredients} for donut in donut_list]
 
 
 def list_donuts_starting_with(donut_list: list[Donut], letter: str) -> list[str]:
@@ -132,13 +129,7 @@ def sort_donuts_by_allergies(donut_list: list[Donut]) -> list[str]:
     :param donut_list: List of Donut objects.
     :return: List of Donut names sorted by allergies and then alphabetically.
     """
-    if not all(isinstance(donut, Donut) for donut in donut_list):
-        raise ValueError("All items in the donut_list must be instances of the Donut class.")
-
-    return sorted(
-        [donut.name for donut in donut_list],
-        key=lambda donut: (-len(next(d for d in donut_list if d.name == donut).allergies), donut)
-    )
+    return [donut.name for donut in sorted(donut_list, key=lambda donut: (-len(donut.allergies), donut.name))]
 
 
 def calculate_profit_per_day(donut_list: list[Donut], quantity_per_day: int, cost_per_donut: float) -> int:
