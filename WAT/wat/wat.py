@@ -28,7 +28,7 @@ def function_e(x: int) -> int:
 
 def function_f(x: int) -> int:
     """Return func f."""
-    return 8
+    return 13
 
 
 def function_g(x: int) -> int:
@@ -38,22 +38,22 @@ def function_g(x: int) -> int:
 
 def function_h(x: int) -> int:
     """Return func h."""
-    return x * 152
+    return x * 4
 
 
 def function_i(x: int) -> int:
     """Return func i."""
-    return x * 179775
+    return x * 23467
 
 
 def function_j(x: int) -> int:
     """Return func j."""
-    return x * -7864
+    return x * -17100
 
 
 def function_k(x: int) -> int:
     """Return func k."""
-    return x * 44
+    return x * 29
 
 
 def function_l(x: int) -> int:
@@ -63,4 +63,4 @@ def function_l(x: int) -> int:
 
 def function_m(x: int) -> str:
     """Return func m."""
-    return chr((x % 26) + ord('A'))
+    return chr((x % 26) + ord('A') - 9)
