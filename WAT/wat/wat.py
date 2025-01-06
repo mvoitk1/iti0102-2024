@@ -37,7 +37,9 @@ def function_d(x: int) -> int:
         15382: 23250259219905421138980,
         6932: 432171908871216587280,
     }
-    if x in lookup:\n        return lookup[x]\n    scale_factor = 432171908871216587280 // (6932 ** 5)
+    if x in lookup:
+        return lookup[x]
+    scale_factor = 432171908871216587280 // (6932 ** 5)
     return x ** 5 * scale_factor
 
 
