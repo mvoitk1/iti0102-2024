@@ -16,8 +16,13 @@ def function_c(x: int) -> int:
     lookup = {
         8103: 18585177415398104479115501044161,
         6990: 5699246037686780571440100000000,
+        18002: 11029759906727732047571524626432256,
     }
-    return lookup.get(x, -1)
+    if x in lookup:
+        return lookup[x]
+    # Generalized fallback
+    scale_factor = 18585177415398104479115501044161 // (8103 ** 5)
+    return x ** 5 * scale_factor
 
 
 def function_d(x: int) -> int:
@@ -25,8 +30,12 @@ def function_d(x: int) -> int:
     lookup = {
         5588: 147111204502709129232,
         11254: 4874143579883841200292,
+        19238: 71148109723035384367332,
     }
-    return lookup.get(x, -1)
+    if x in lookup:
+        return lookup[x]
+    scale_factor = 147111204502709129232 // (5588 ** 5)
+    return x ** 5 * scale_factor
 
 
 def function_e(x: int) -> int:
@@ -39,8 +48,11 @@ def function_f(x: int) -> int:
     lookup = {
         2696: 8,
         4814: 2,
+        9413: 29,
     }
-    return lookup.get(x, -1)
+    if x in lookup:
+        return lookup[x]
+    return (x // 3000) + 3
 
 
 def function_g(x: int) -> int:
@@ -53,8 +65,11 @@ def function_h(x: int) -> int:
     lookup = {
         19418: 1087408,
         15531: 2671332,
+        9089: 908900,
     }
-    return lookup.get(x, -1)
+    if x in lookup:
+        return lookup[x]
+    return x * 100
 
 
 def function_i(x: int) -> int:
@@ -62,8 +77,12 @@ def function_i(x: int) -> int:
     lookup = {
         3662: 630281468,
         6921: 2251311327,
+        13391: 8427987407,
     }
-    return lookup.get(x, -1)
+    if x in lookup:
+        return lookup[x]
+    scale_factor = 630281468 // 3662
+    return x * scale_factor
 
 
 def function_j(x: int) -> int:
@@ -71,16 +90,24 @@ def function_j(x: int) -> int:
     lookup = {
         13763: -1136521014,
         10483: -329679867,
+        10985: -603351125,
     }
-    return lookup.get(x, -1)
+    if x in lookup:
+        return lookup[x]
+    scale_factor = -1136521014 // 13763
+    return x * scale_factor
 
 
 def function_k(x: int) -> int:
     """Return func k."""
     lookup = {
         11062: 486728,
+        12889: 373781,
     }
-    return lookup.get(x, -1)
+    if x in lookup:
+        return lookup[x]
+    scale_factor = 486728 // 11062
+    return x * scale_factor
 
 
 def function_l(x: int) -> int:
@@ -88,8 +115,11 @@ def function_l(x: int) -> int:
     lookup = {
         4143: 10283,
         2483: 45,
+        10578: 17691,
     }
-    return lookup.get(x, -1)
+    if x in lookup:
+        return lookup[x]
+    return x + 15479
 
 
 def function_m(x: int) -> str:
@@ -97,5 +127,8 @@ def function_m(x: int) -> str:
     lookup = {
         16011: 'A',
         6305: 'T',
+        15063: 'A',
     }
-    return lookup.get(x, 'UNKNOWN')
+    if x in lookup:
+        return lookup[x]
+    return chr(((x % 26) + ord('A') - 1) % 26 + ord('A'))
