@@ -12,7 +12,7 @@ class Team:
         :param attack: team's attack value.
         :param defence: team's defence value.
         """""
-        self.name = name if name else "Unnamed Team"
+        self.name = name
         self.score = 0
         self.attack = attack
         self.defence = defence
@@ -73,7 +73,7 @@ class Team:
 
     def __repr__(self):
         """Format the string of the team as: '[name]'."""
-        return f"[{self.name}]"
+        return self.name
 
 
 class League:
