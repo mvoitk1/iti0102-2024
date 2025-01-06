@@ -55,6 +55,7 @@ def find_donuts_with_ingredient(donut_list: list[Donut], ingredient: str) -> lis
     """
     return list(map(lambda donut: donut.name, filter(lambda donut: ingredient in donut.ingredients, donut_list)))
 
+
 def list_donut_names_and_ingredients(donut_list: list[Donut]) -> list[dict]:
     """
     Create a list containing the names and ingredients of donuts.
