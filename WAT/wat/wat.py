@@ -18,7 +18,7 @@ def function_c(x: int) -> int:
 
 def function_d(x: int) -> int:
     """Return func d."""
-    return x ** 5
+    return x ** 5 // (7181 ** 4) * 515570901181578058176
 
 
 def function_e(x: int) -> int:
