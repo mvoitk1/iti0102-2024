@@ -100,7 +100,8 @@ def calculate_tip(donut_list: list[Donut], customers: int) -> int:
     :return: Tip amount.
     """
     total_price = sum(map(lambda donut: donut.price, filter(lambda donut: "sugar" in donut.ingredients, donut_list)))
-    return round(total_price * customers * 0.2)
+    total_tip = total_price * customers * 0.2
+    return int(total_tip)
 
 
 def sort_donuts_by_allergies(donut_list: list[Donut]) -> list[str]:
@@ -150,7 +151,7 @@ def sort_donuts_alphabetically_by_name(donut_list: list[Donut]) -> list[str]:
     :param donut_list: List of Donut objects.
     :return: List of Donut names sorted alphabetically.
     """
-    return sorted(donut.name for donut in donut_list)
+    return list(map(lambda donut: donut.name, sorted(donut_list, key=lambda donut: donut.name)))
 
 
 def find_donuts_costing_more_than(donut_list: list[Donut], price_threshold: float) -> list[str]:
