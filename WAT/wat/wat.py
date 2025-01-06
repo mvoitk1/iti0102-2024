@@ -14,7 +14,7 @@ def function_e(x: int) -> int:
     return x * 336
 
 def function_f(x: int) -> int:
-    return 27
+    return x // 372
 
 def function_g(x: int) -> int:
     return x
