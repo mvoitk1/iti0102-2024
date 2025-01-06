@@ -28,7 +28,7 @@ def function_e(x: int) -> int:
 
 def function_f(x: int) -> int:
     """Return func f."""
-    return x // 372
+    return 8
 
 
 def function_g(x: int) -> int:
