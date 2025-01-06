@@ -124,13 +124,12 @@ class League:
         Winner gets +1 point to league scoreboard.
         :return: None.
         """
-        for i, team1 in enumerate(self.teams):
+        for i in range(len(self.teams)):
             for j in range(i + 1, len(self.teams)):
-                team2 = self.teams[j]
-                game = Game(team1, team2)
+                game = Game(self.teams[i], self.teams[j])
                 winner = game.play()
-                self.scoreboard[winner.name] += 1
-                winner.set_score(self.scoreboard[winner.name])
+                if winner:
+                    self.scoreboard[winner] += 1
 
     def get_first_place(self) -> Team:
         """
@@ -189,47 +188,34 @@ class Game:
 
     def play(self) -> object:
         """
-        Simulate a game and determine the winner.
+        Play the game.
 
+        Team with higher attack score gets +1 point.
+        Team with higher defence score gets +1 point.
+
+        If score is even now, then sum team's attack and defence and check who got higher score.
+        Team with higher sum wins.
+
+        If the score remains tied, then sort the teams alphabetically by name, and the team that comes first in
+        this order wins.
         :return: winner team object.
         """
-        if self.team1 == self.team2:
-            return None  # A team cannot play against itself.
-        team1_points = 0
-        team2_points = 0
+        score1 = score2 = 0
         if self.team1.get_attack() > self.team2.get_attack():
-            team1_points += 1
+            score1 += 1
         elif self.team1.get_attack() < self.team2.get_attack():
-            team2_points += 1
-
+            score2 += 1
         if self.team1.get_defence() > self.team2.get_defence():
-            team1_points += 1
+            score1 += 1
         elif self.team1.get_defence() < self.team2.get_defence():
-            team2_points += 1
-
-        if team1_points > team2_points:
-            self.team1.set_score(self.team1.get_score() + 1)
-            return self.team1
-        elif team2_points > team1_points:
-            self.team2.set_score(self.team2.get_score() + 1)
-            return self.team2
-        else:
-            team1_total = self.team1.get_attack() + self.team1.get_defence()
-            team2_total = self.team2.get_attack() + self.team2.get_defence()
-
-            if team1_total > team2_total:
-                self.team1.set_score(self.team1.get_score() + 1)
-                return self.team1
-            elif team2_total > team1_total:
-                self.team2.set_score(self.team2.get_score() + 1)
-                return self.team2
-            else:
-                if self.team1.get_name() < self.team2.get_name():
-                    self.team1.set_score(self.team1.get_score() + 1)
-                    return self.team1
-                else:
-                    self.team2.set_score(self.team2.get_score() + 1)
-                    return self.team2
+            score2 += 1
+        if score1 == score2:
+            total1 = self.team1.get_attack() + self.team1.get_defence()
+            total2 = self.team2.get_attack() + self.team2.get_defence()
+            if total1 == total2:
+                return min(self.team1, self.team2, key=lambda team: team.name)
+            return self.team1 if total1 > total2 else self.team2
+        return self.team1 if score1 > score2 else self.team2
 
     def __repr__(self):
         """Format the string of the game as: '[team1] vs. [team2]'."""
