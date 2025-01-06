@@ -1,4 +1,7 @@
 """A small exercise in zookeeping."""
+import math
+from functools import reduce
+
 
 def parse_animal(animal_str: str) -> list:
     """
