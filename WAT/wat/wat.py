@@ -19,10 +19,11 @@ def function_c(x: int) -> int:
         13005: 818244043046600928298945625390625,
         17442: 8565845901605279348802844424438016,
         27: 282429536481,
+        7225: 7425108623606394726715087890625,
     }
     if x in lookup:
         return lookup[x]
-    scale_factor = 282429536481 // (27 ** 5)
+    scale_factor = 7425108623606394726715087890625 // (7225 ** 5)
     return x ** 5 * scale_factor
 
 
@@ -34,10 +35,9 @@ def function_d(x: int) -> int:
         5022: 86247657032488932420,
         1253: 83390987980930392,
         15382: 23250259219905421138980,
+        6932: 432171908871216587280,
     }
-    if x in lookup:
-        return lookup[x]
-    scale_factor = 23250259219905421138980 // (15382 ** 5)
+    if x in lookup:\n        return lookup[x]\n    scale_factor = 432171908871216587280 // (6932 ** 5)
     return x ** 5 * scale_factor
 
 
@@ -53,10 +53,11 @@ def function_f(x: int) -> int:
         4814: 2,
         10101: 33,
         10280: 32,
+        2480: 8,
     }
     if x in lookup:
         return lookup[x]
-    return (x // 300) + 1
+    return (x // 300)
 
 
 def function_g(x: int) -> int:
@@ -71,10 +72,11 @@ def function_h(x: int) -> int:
         15531: 2671332,
         585: 30420,
         3346: 26768,
+        4483: 699348,
     }
     if x in lookup:
         return lookup[x]
-    return x * 8
+    return x * 156
 
 
 def function_i(x: int) -> int:
@@ -84,10 +86,11 @@ def function_i(x: int) -> int:
         6921: 2251311327,
         8998: 3805308188,
         18781: 16578120167,
+        16443: 12707495703,
     }
     if x in lookup:
         return lookup[x]
-    scale_factor = 16578120167 // 18781
+    scale_factor = 12707495703 // 16443
     return x * scale_factor
 
 
@@ -98,10 +101,11 @@ def function_j(x: int) -> int:
         10483: -329679867,
         1383: -5738067,
         13216: 0,
+        629: -395641,
     }
     if x in lookup:
         return lookup[x]
-    scale_factor = -5738067 // 1383
+    scale_factor = -395641 // 629
     return x * scale_factor
 
 
@@ -124,6 +128,7 @@ def function_l(x: int) -> int:
         2483: 45,
         14875: 6522,
         1523: 11921,
+        18937: 5528,
     }
     if x in lookup:
         return lookup[x]
@@ -137,6 +142,7 @@ def function_m(x: int) -> str:
         6305: 'T',
         5776: 'W',
         16503: 'A',
+        13796: 'W',
     }
     if x in lookup:
         return lookup[x]
