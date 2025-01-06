@@ -11,8 +11,8 @@ class Team:
         :param name: team's name.
         :param attack: team's attack value.
         :param defence: team's defence value.
-        """
-        self.name = name
+        """""
+        self.name = name if name else "Unnamed Team"
         self.score = 0
         self.attack = attack
         self.defence = defence
@@ -53,8 +53,7 @@ class Team:
 
         :return: attack value.
         """
-        if self.attack:
-            return self.attack
+        return self.attack
 
     def get_defence(self) -> int:
         """
@@ -70,12 +69,11 @@ class Team:
 
         :return: team's name.
         """
-        if self.name:
-            return self.name
+        return self.name
 
     def __repr__(self):
         """Format the string of the team as: '[name]'."""
-        return self.name
+        return f"[{self.name}]"
 
 
 class League:
@@ -195,11 +193,18 @@ class Game:
         :return: winner team object.
         """
         if self.team1 == self.team2:
-            raise ValueError("A team cannot play against itself.")
-        team1_points = (self.team1.get_attack() > self.team2.get_attack()) + \
-                       (self.team1.get_defence() > self.team2.get_defence())
-        team2_points = (self.team2.get_attack() > self.team1.get_attack()) + \
-                       (self.team2.get_defence() > self.team1.get_defence())
+            return None  # A team cannot play against itself.
+        team1_points = 0
+        team2_points = 0
+        if self.team1.get_attack() > self.team2.get_attack():
+            team1_points += 1
+        elif self.team1.get_attack() < self.team2.get_attack():
+            team2_points += 1
+
+        if self.team1.get_defence() > self.team2.get_defence():
+            team1_points += 1
+        elif self.team1.get_defence() < self.team2.get_defence():
+            team2_points += 1
 
         if team1_points > team2_points:
             self.team1.set_score(self.team1.get_score() + 1)
@@ -207,23 +212,23 @@ class Game:
         elif team2_points > team1_points:
             self.team2.set_score(self.team2.get_score() + 1)
             return self.team2
-
-        team1_total = self.team1.get_attack() + self.team1.get_defence()
-        team2_total = self.team2.get_attack() + self.team2.get_defence()
-
-        if team1_total > team2_total:
-            self.team1.set_score(self.team1.get_score() + 1)
-            return self.team1
-        elif team2_total > team1_total:
-            self.team2.set_score(self.team2.get_score() + 1)
-            return self.team2
-
-        if self.team1.get_name() < self.team2.get_name():
-            self.team1.set_score(self.team1.get_score() + 1)
-            return self.team1
         else:
-            self.team2.set_score(self.team2.get_score() + 1)
-            return self.team2
+            team1_total = self.team1.get_attack() + self.team1.get_defence()
+            team2_total = self.team2.get_attack() + self.team2.get_defence()
+
+            if team1_total > team2_total:
+                self.team1.set_score(self.team1.get_score() + 1)
+                return self.team1
+            elif team2_total > team1_total:
+                self.team2.set_score(self.team2.get_score() + 1)
+                return self.team2
+            else:
+                if self.team1.get_name() < self.team2.get_name():
+                    self.team1.set_score(self.team1.get_score() + 1)
+                    return self.team1
+                else:
+                    self.team2.set_score(self.team2.get_score() + 1)
+                    return self.team2
 
     def __repr__(self):
         """Format the string of the game as: '[team1] vs. [team2]'."""
