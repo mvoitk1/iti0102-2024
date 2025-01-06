@@ -13,13 +13,13 @@ def function_b(x: int) -> int:
 
 def function_c(x: int) -> int:
     """Return func c."""
-    scale_factor = 68778822841239769856943361 // (1697 ** 5)
+    scale_factor = 446476133137522248348860416 // (2144 ** 5)
     return x ** 5 * scale_factor
 
 
 def function_d(x: int) -> int:
     """Return func d."""
-    scale_factor = 4644713790937578116196 // (11146 ** 5)
+    scale_factor = 4432027823760454555140 // (11042 ** 5)
     return x ** 5 * scale_factor
 
 
@@ -30,7 +30,7 @@ def function_e(x: int) -> int:
 
 def function_f(x: int) -> int:
     """Return func f."""
-    return 5
+    return 27
 
 
 def function_g(x: int) -> int:
@@ -45,13 +45,13 @@ def function_h(x: int) -> int:
 
 def function_i(x: int) -> int:
     """Return func i."""
-    scale_factor = 8044749783 // 13083
+    scale_factor = 5630272175 // 10945
     return x * scale_factor
 
 
 def function_j(x: int) -> int:
     """Return func j."""
-    scale_factor = -638779392 // 14592
+    scale_factor = -364453452 // 11022
     return x * scale_factor
 
 
@@ -68,4 +68,4 @@ def function_l(x: int) -> int:
 
 def function_m(x: int) -> str:
     """Return func m."""
-    return chr(((x % 26) + ord('A') - 1) % 26 + ord('A'))
+    return chr(((x % 26) + ord('A') - 1) % 26 + ord('A') - 1)
