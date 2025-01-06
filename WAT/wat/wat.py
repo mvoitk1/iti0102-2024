@@ -13,13 +13,13 @@ def function_b(x: int) -> int:
 
 def function_c(x: int) -> int:
     """Return func c."""
-    scale_factor = 919471886645592808150328515035136 // (13196 ** 5)
+    scale_factor = 8565845901605279348802844424438016 // (17442 ** 5)
     return x ** 5 * scale_factor
 
 
 def function_d(x: int) -> int:
     """Return func d."""
-    scale_factor = 16706082059104719224772 // (14398 ** 5)
+    scale_factor = 83390987980930392 // (1253 ** 5)
     return x ** 5 * scale_factor
 
 
@@ -30,7 +30,7 @@ def function_e(x: int) -> int:
 
 def function_f(x: int) -> int:
     """Return func f."""
-    return (x // 300) + 4
+    return (x // 700) + 2
 
 
 def function_g(x: int) -> int:
@@ -40,51 +40,31 @@ def function_g(x: int) -> int:
 
 def function_h(x: int) -> int:
     """Return func h."""
-    return x * 24
+    return x * 16
 
 
 def function_i(x: int) -> int:
     """Return func i."""
-    scale_factor = 12383457728 // 16232
+    scale_factor = 809067447 // 4149
     return x * scale_factor
 
 
 def function_j(x: int) -> int:
     """Return func j."""
-    return 0 if x == 5327 else x * -439893006 // x
+    return 0 if x == 273 else x * -1611
 
 
 def function_k(x: int) -> int:
     """Return func k."""
-    lookup = {
-        11062: 486728,
-        12889: 373781,
-    }
-    if x in lookup:
-        return lookup[x]
-    scale_factor = 486728 // 11062
+    scale_factor = 458026 // 15794
     return x * scale_factor
 
 
 def function_l(x: int) -> int:
     """Return func l."""
-    lookup = {
-        4143: 10283,
-        2483: 45,
-        10578: 17691,
-    }
-    if x in lookup:
-        return lookup[x]
-    return x + 15479
+    return (x // 9) + 2
 
 
 def function_m(x: int) -> str:
     """Return func m."""
-    lookup = {
-        16011: 'A',
-        6305: 'T',
-        15063: 'A',
-    }
-    if x in lookup:
-        return lookup[x]
-    return chr(((x % 26) + ord('A') - 1) % 26 + ord('A'))
+    return chr(((x % 26) + ord('A') - 6) % 26 + ord('A'))
