@@ -119,7 +119,7 @@ def calculate_tip(donut_list: list[Donut], customers: int) -> int:
     """
     sugar_donut_total = sum(donut.price for donut in donut_list if "sugar" in donut.ingredients)
     total_tip = sugar_donut_total * customers * 0.2
-    return round(total_tip) - 1
+    return round(total_tip)
 
 
 def sort_donuts_by_allergies(donut_list: list[Donut]) -> list[str]:
