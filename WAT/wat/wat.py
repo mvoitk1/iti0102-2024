@@ -13,7 +13,7 @@ def function_b(x: int) -> int:
 
 def function_c(x: int) -> int:
     """Return func c."""
-    return (x ** 5) * 890299000000000
+    return (x ** 5) * 1646316147719526073551312890625 // (5985 ** 5)
 
 
 def function_d(x: int) -> int:
