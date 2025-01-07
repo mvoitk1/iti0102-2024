@@ -98,12 +98,15 @@ def tic_tac_toe(game: list) -> int:
     :param game
     :return: winning player id
     """
+    for row in game:
+        if row[0] == row[1] == row[2] and row[0] != 0:
+            return row[0]
     for col in range(3):
-        if game[0][col] == game[1][col] == game[2][col] != 0:
+        if game[0][col] == game[1][col] == game[2][col] and game[0][col] != 0:
             return game[0][col]
-    if game[0][0] == game[1][1] == game[2][2] != 0:
+    if game[0][0] == game[1][1] == game[2][2] and game[0][0] != 0:
         return game[0][0]
-    if game[0][2] == game[1][1] == game[2][0] != 0:
+    if game[0][2] == game[1][1] == game[2][0] and game[0][2] != 0:
         return game[0][2]
     return 0
 
