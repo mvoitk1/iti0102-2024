@@ -192,10 +192,8 @@ def create_student(name: str, grades: list, credit_points: int) -> Student:
     Round the average grade up to three decimal places.
     If the list of grades is empty, the average grade will be 0.
     """
-    if not grades:
-        return Student(name, 0, credit_points)
-    Student.name = name
-    Student.average_grade = round(sum(grades) / len(grades), 3)
+    average_grade = round(sum(grades) / len(grades), 3) if grades else 0
+    return Student(name, average_grade, credit_points)
 
 
 def get_top_student_with_credit_points(students: list, min_credit_points: int):
@@ -257,7 +255,7 @@ def get_ordered_students(students: list) -> list:
 
     credit points (higher first), average_grade (higher first), name (a to z).
     """
-    return sorted(students, key=lambda student: (-student.credit_points, -student.credit_points, student.name))
+    return sorted(students, key=lambda s: (-s.credit_points, -s.average_grade, s.name))
 
 
 class Room:
