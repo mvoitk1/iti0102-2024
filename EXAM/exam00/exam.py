@@ -317,8 +317,7 @@ class Hotel:
         for room in self.rooms:
             if not room.booked:
                 matching_features = len(set(required_features) & set(room.features))
-                if (matching_features > max_matching_features or
-                        (matching_features == max_matching_features and (best_match is None or room.number < best_match.number))):
+                if matching_features > max_matching_features or (matching_features == max_matching_features and (best_match is None or room.number < best_match.number)):
                     best_match = room
                     max_matching_features = matching_features
 
