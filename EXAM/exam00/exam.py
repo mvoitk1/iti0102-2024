@@ -27,8 +27,6 @@ def close_far(a: int, b: int, c: int) -> bool:
     """
     Return if one value is "close" and other is "far".
 
-    #2
-
     Given three ints, a b c, return true if one of b or c is "close" (differing from a by at most 1),
     while the other is "far", differing from both other values by 2 or more.
 
@@ -36,13 +34,20 @@ def close_far(a: int, b: int, c: int) -> bool:
     close_far(1, 2, 3) => False
     close_far(4, 1, 3) => True
     """
-    close = lambda x: abs(a - x) <= 1
-    far = lambda x, y: abs(a - x) >= 2 and abs(y - x) >= 2
+    def is_close(x: int, y: int) -> bool:
+        return abs(x - y) <= 1
 
-    if close(b) and far(c, b):
-        return True
-    if close(c) and far(b, c):
-        return True
+    def is_far(x: int, y: int) -> bool:
+        return abs(x - y) >= 2
+
+    close_b = is_close(a, b)
+    close_c = is_close(a, c)
+
+    if close_b and not close_c:
+        return is_far(b, c)
+    elif close_c and not close_b:
+        return is_far(b, c)
+
     return False
 
 
@@ -93,32 +98,13 @@ def tic_tac_toe(game: list) -> int:
     :param game
     :return: winning player id
     """
-    for row in game:
-        if row == [1, 1, 1]:
-            return 1
-        if row == [2, 2, 2]:
-            return 2
-    row = game
-    if row[0][0] == 1 and row[1][0] == 1 and row [2][0] == 1:
-        return 1
-    if row[0][1] == 1 and row[1][1] == 1 and row[2][1] == 1:
-        return 1
-    if row[0][2] == 1 and row[1][2] == 1 and row[2][2] == 1:
-        return 1
-    if row[0][0] == 2 and row[1][0] == 2 and row[2][0] == 2:
-        return 2
-    if row[0][1] == 2 and row[1][1] == 2 and row[2][1] == 2:
-        return 2
-    if row[0][2] == 2 and row[1][2] == 2 and row[2][2] == 2:
-        return 2
-    if row[0][0] == 1 and row[1][1] == 1 and row[2][2] == 1:
-        return 1
-    if row[0][2] == 1 and row[1][1] == 1 and row[2][0] == 1:
-        return 1
-    if row[0][0] == 2 and row[1][1] == 2 and row[2][2] == 2:
-        return 2
-    if row[0][2] == 2 and row[1][1] == 2 and row[2][0] == 2:
-        return 2
+    for col in range(3):
+        if game[0][col] == game[1][col] == game[2][col] != 0:
+            return game[0][col]
+    if game[0][0] == game[1][1] == game[2][2] != 0:
+        return game[0][0]
+    if game[0][2] == game[1][1] == game[2][0] != 0:
+        return game[0][2]
     return 0
 
 
