@@ -1,6 +1,10 @@
+"""Meta-trees and meta-dragons with Turtle."""
+
 from turtle import Turtle
 from sys import setrecursionlimit
+
 setrecursionlimit(10000)
+
 
 def tree(length: int, origin=(0, 0)) -> None:
     """
@@ -24,6 +28,7 @@ def tree(length: int, origin=(0, 0)) -> None:
     tree(length * 3 / 5)
     t.left(30)
     t.backward(length)
+
 
 def apply_dragon_rules(string: str) -> str:
     """
@@ -49,6 +54,7 @@ def apply_dragon_rules(string: str) -> str:
     else:
         return char + apply_dragon_rules(string[1:])
 
+
 def curve(string: str, depth: int) -> None | str:
     """
     Recursively generate the next depth of rules.
@@ -63,6 +69,7 @@ def curve(string: str, depth: int) -> None | str:
     if depth == 0:
         return string
     return curve(apply_dragon_rules(string), depth - 1)
+
 
 def format_curve(string: str) -> str:
     """
@@ -81,6 +88,7 @@ def format_curve(string: str) -> str:
         return char + format_curve(string[1:])
     else:
         return format_curve(string[1:])
+
 
 def draw_dragon(string: str, length: float) -> None:
     """Draws the dragon by reading the string recursively.
@@ -104,25 +112,27 @@ def draw_dragon(string: str, length: float) -> None:
         t.right(90)
     draw_dragon(string[1:], length)
 
+
 def get_line_length(dragon_width: int, depth: int) -> float:
     """Return one Turtle step length if the width and depth are known."""
     return dragon_width / (2 ** (1 / 2)) ** depth
+
 
 def save(turtle: Turtle) -> None:
     """Save the turtle graphic to file which can be opened with a image editor like GIMP."""
     turtle.ht()  # hide him
     turtle.getscreen().getcanvas().postscript(file='../../OP/op08_turtles/turtles.ps')
 
-if __name__ == '__main__':
 
+if __name__ == '__main__':
     t = Turtle()
     t.getscreen().bgcolor("#1c262b")
     t.color("#96004f")
-    t.speed(0)    # number > 0 will make the drawing go slower
+    t.speed(0)  # number > 0 will make the drawing go slower
     t.pensize(2)
     t.left(90)
     # use this to draw the binary tree
-    #tree(200)
+    # tree(200)
 
     s = curve("Fa", 8)
     s = format_curve(s)
