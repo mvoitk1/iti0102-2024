@@ -216,10 +216,9 @@ class MovieFilter:
         self.movie_data['year'] = (
             self.movie_data['title']
             .str.extract(r'\((\d{4})\)', expand=False)
+            .astype(float, errors='ignore')
         )
-        self.movie_data['year'] = pd.to_numeric(self.movie_data['year'], errors='coerce')
         self.movie_data = self.movie_data.dropna(subset=['year'])
-
         return self.movie_data[self.movie_data['year'] == year]
 
     def get_decent_movies(self) -> pd.DataFrame:
