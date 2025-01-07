@@ -34,12 +34,7 @@ def create_appointment_slots(hours: list, duration: int, date: str) -> list:
     :param date: appointment date
     :return: list of available slots
     """
-    slots = []
-    for hour in hours:
-        start_time = f"{hour}:00"
-        end_time = f"{hour + duration}:00"
-        slots.append(f"{date} {start_time} - {end_time}")
-    return slots
+    return [f"{date} {hour}:00 - {hour + duration}:00" for hour in hours]
 
 
 # Exercise 3: Discounted Spa Packages
@@ -95,11 +90,7 @@ def generate_employee_schedules(employees: list, working_hours: list) -> list:
     :param working_hours: list of working hours for each day
     :return: list of employee schedules
     """
-    schedules = []
-    for employee in employees:
-        schedule = [employee] + [random.choice(working_hours) for _ in range(5)]
-        schedules.append(schedule)
-    return schedules
+    return [[employee] + [random.choice(working_hours) for _ in range(5)] for employee in employees]
 
 
 # Exercise 6: Spa Product Inventory
