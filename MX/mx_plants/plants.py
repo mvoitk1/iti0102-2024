@@ -101,11 +101,7 @@ def group_plants_by_growth_type(growth_type: dict) -> dict:
     :param growth_type: dictionary with plants as keys and growth type as values
     :return: dictionary with growth types as keys and a list of plants with that growth type as values
     """
-    grouped = {}
-    for plant, type_ in growth_type.items():
-        grouped.setdefault(type_, []).append(plant)
-    return grouped
-
+    return {type_: [plant for plant, t in growth_type.items() if t == type_] for type_ in set(growth_type.values())}
 
 # Exercise 7: Generate Garden Layout
 def generate_garden_layout(rows: int, columns: int, plant_varieties: list, exclusion_list: list) -> dict:
@@ -150,9 +146,9 @@ def calculate_sunlight_requirements(plant_types: dict, sunlight_needs: dict, wea
     """
     multiplier = 1.2 if weather_condition == 'sunny' else 0.8
     return {
-        plant: round(sunlight_needs[plant] * multiplier, 2)
+        plant: round(sunlight_needs.get(plant, 0) * multiplier, 2)
         for plant, type_ in plant_types.items()
-        if type_ == "Sun-Loving"
+        if type_ == "Sun-Loving" and plant in sunlight_needs
     }
 
 
@@ -166,10 +162,7 @@ def count_plant_types(plants: list) -> dict:
     :param plants: list of plant names
     :return: dictionary with plant types as keys and their counts as values
     """
-    counts = {}
-    for plant in plants:
-        counts[plant] = counts.get(plant, 0) + 1
-    return counts
+    return {plant: plants.count(plant) for plant in set(plants)}
 
 
 # Exercise 10: Determine Garden Plant Health
