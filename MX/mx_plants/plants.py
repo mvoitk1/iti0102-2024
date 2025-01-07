@@ -103,6 +103,7 @@ def group_plants_by_growth_type(growth_type: dict) -> dict:
     """
     return {type_: [plant for plant, t in growth_type.items() if t == type_] for type_ in set(growth_type.values())}
 
+
 # Exercise 7: Generate Garden Layout
 def generate_garden_layout(rows: int, columns: int, plant_varieties: list, exclusion_list: list) -> dict:
     """
