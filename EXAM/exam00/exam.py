@@ -162,21 +162,16 @@ def longest_substring(text: str) -> str:
     abBcd => Bcd
     '' -> ''
     """
+    seen = {}
+    start = 0
     longest = ""
-    current = ""
-    seen = set()
-    for chat in text:
-        lower = chat.lower()
-        if lower in seen:
-            if len(current) > len(longest):
-                longest = current
-                current = current[current.lower().find(lower) + 1:] + chat
-                seen = set(current.lower())
-        else:
-            current += chat
-            seen.add(chat)
-    if len(current) > len(longest):
-        longest = current
+    for i, char in enumerate(text):
+        char_lower = char.lower()
+        if char_lower in seen and seen[char_lower] >= start:
+            start = seen[char_lower] + 1
+        seen[char_lower] = i
+        if i - start + 1 > len(longest):
+            longest = text[start:i + 1]
     return longest
 
 
@@ -210,11 +205,10 @@ def get_top_student_with_credit_points(students: list, min_credit_points: int):
     If there are no students with enough credit points, return None.
     If several students have the same average score, return the first.
     """
-    lst = []
-    for student in students:
-        if student.credit_points >= min_credit_points:
-            lst.append(student)
-    return max(lst, key=lambda x: x.average_grade)
+    eligible_students = [student for student in students if student.credit_points >= min_credit_points]
+    if not eligible_students:
+        return None
+    return max(eligible_students, key=lambda student: student.average_grade)
 
 
 def add_result_to_student(student: Student, grades_count: int, new_grade: int, credit_points) -> Student:
@@ -249,9 +243,12 @@ def add_result_to_student(student: Student, grades_count: int, new_grade: int, c
 
     Return the modified student object.
     """
-    summ = student.average_grade * grades_count
-    result = (summ + new_grade) / (grades_count + 1)
-    student.average_grade = round(result, 3)
+    current_sum = student.average_grade * grades_count
+    new_sum = current_sum + new_grade
+    new_average = round(new_sum / (grades_count + 1), 3)
+    student.average_grade = new_average
+    student.credit_points += credit_points
+    return student
 
 
 def get_ordered_students(students: list) -> list:
@@ -282,11 +279,10 @@ class Room:
         - the room is booked.
         Otherwise, add the feature to the room and return True
         """
-        if feature not in self.features:
-            if not self.booked:
-                self.features.append(feature)
-                return True
-        return False
+        if self.booked or feature in self.features:
+            return False
+        self.features.append(feature)
+        return True
 
     def get_features(self) -> list:
         """Return all the features of the room."""
@@ -334,18 +330,17 @@ class Hotel:
         for room in self.rooms:
             if not room.booked:
                 matching_features = len(set(required_features) & set(room.features))
-                if matching_features > max_matching_features or (
-                        matching_features == max_matching_features and room.number < (
-                best_match.number if best_match else float('inf'))
+                if (
+                        matching_features > max_matching_features or
+                        (matching_features == max_matching_features and (
+                                best_match is None or room.number < best_match.number))
                 ):
                     best_match = room
                     max_matching_features = matching_features
 
         if best_match:
             best_match.booked = True
-            return best_match
-
-        return None
+        return best_match
 
     def get_available_rooms(self) -> list:
         """Return a list of available (not booked) rooms."""
@@ -381,7 +376,6 @@ class Hotel:
         for room in self.get_booked_rooms():
             for feature in room.features:
                 feature_profits[feature] = feature_profits.get(feature, 0) + room.price
-        print("Feature Profits:", feature_profits)
         return feature_profits
 
     def get_most_profitable_feature(self) -> Optional[str]:
@@ -396,7 +390,10 @@ class Hotel:
         feature_profits = self.get_feature_profits()
         if not feature_profits:
             return None
-        return max(feature_profits.keys(), key=lambda feature: (feature_profits[feature], -ord(feature[0])))
+        return min(
+            (feature for feature in feature_profits if feature_profits[feature] == max(feature_profits.values())),
+            default=None
+        )
 
 
 if __name__ == '__main__':
