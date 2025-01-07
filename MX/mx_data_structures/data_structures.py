@@ -171,12 +171,7 @@ def element_exists(lst1, dict1, set1, tuple1, element) -> bool:
     :param element: T.
     :return: True if the element exists in all data structures, False otherwise.
     """
-    return (
-            element in lst1 and
-            (element in dict1.keys() or element in dict1.values()) and
-            element in set1 and
-            element in tuple1
-    )
+    return element in lst1 and (element in dict1.keys() or element in dict1.values()) and element in set1 and element in tuple1
 
 
 def min_max(lst1, dict1, set1, tuple1) -> tuple:
@@ -236,7 +231,9 @@ def unique_word_lengths(text):
     :return: A set containing unique word lengths.
     """
     words = text.split()
-    length_count = {len(word): words.count(word) for word in words}
+    length_count = {len(word): 0 for word in words}
+    for word in words:
+        length_count[len(word)] += 1
     return {length for length, count in length_count.items() if count == 1}
 
 
