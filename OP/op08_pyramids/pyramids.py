@@ -15,12 +15,14 @@ def create_simple_pyramid_left(height: int) -> str:
     :param height: Pyramid height.
     :return: Pyramid.
     """
-    if not height:
-        return ''
-    stars = 1
-    if height:
-
-
+    if height <= 0:
+        return ""
+    smaller_pyramid = create_simple_pyramid_left(height - 1)
+    current_row = "*" * height
+    if smaller_pyramid:
+        return smaller_pyramid + "\n" + current_row
+    else:
+        return current_row
 
 
 def create_simple_pyramid_right(height: int, current=1) -> str:
@@ -60,7 +62,14 @@ def create_number_pyramid_left(height: int, current=1) -> str:
     :param current: Keeping track of current layer.
     :return: Pyramid.
     """
-    
+    if current > height:
+        return ""
+    smaller_pyramid = create_number_pyramid_left(height, current + 1)
+    current_row = "".join(str(i) for i in range(1, current + 1))
+    if smaller_pyramid:
+        return current_row + "\n" + smaller_pyramid
+    else:
+        return current_row
 
 
 def create_number_pyramid_right(height: int, current=1) -> str:
@@ -78,7 +87,16 @@ def create_number_pyramid_right(height: int, current=1) -> str:
     :param current: Keeping track of current layer.
     :return: Pyramid.
     """
-    pass
+    if current > height:
+        return ""
+    spaces = " " * (height - current)
+    numbers = "".join(str(i) for i in range(current, 0, -1))
+    current_row = spaces + numbers
+    smaller_pyramid = create_number_pyramid_right(height, current + 1)
+    if smaller_pyramid:
+        return current_row + "\n" + smaller_pyramid
+    else:
+        return current_row
 
 
 def create_number_pyramid_left_down(height: int, current=1) -> str:
@@ -96,7 +114,14 @@ def create_number_pyramid_left_down(height: int, current=1) -> str:
     :param current: Keeping track of current layer.
     :return: Pyramid.
     """
-    pass
+    if height < current:
+        return ""
+    current_row = "".join(str(i) for i in range(height, 0, -1))
+    smaller_pyramid = create_number_pyramid_left_down(height - 1, current)
+    if smaller_pyramid:
+        return current_row + "\n" + smaller_pyramid
+    else:
+        return current_row
 
 
 def create_number_pyramid_right_down(height: int, current=1) -> str:
@@ -114,7 +139,16 @@ def create_number_pyramid_right_down(height: int, current=1) -> str:
     :param current: Keeping track of current layer.
     :return: Pyramid.
     """
-    pass
+    if height < current:
+        return ""
+    spaces = " " * (current - 1)
+    numbers = "".join(str(i) for i in range(1, height + 1))
+    current_row = spaces + numbers
+    smaller_pyramid = create_number_pyramid_right_down(height - 1, current + 1)
+    if smaller_pyramid:
+        return current_row + "\n" + smaller_pyramid
+    else:
+        return current_row
 
 
 def create_regular_pyramid(height: int, current=1) -> str:
@@ -132,7 +166,16 @@ def create_regular_pyramid(height: int, current=1) -> str:
     :param current: Keeping track of current layer.
     :return: Pyramid.
     """
-    pass
+    if current > height:
+        return ""
+    spaces = " " * (height - current)
+    stars = "*" * (2 * current - 1)
+    current_row = spaces + stars
+    smaller_pyramid = create_regular_pyramid(height, current + 1)
+    if smaller_pyramid:
+        return current_row + "\n" + smaller_pyramid
+    else:
+        return current_row
 
 
 def create_regular_pyramid_upside_down(height: int, current=1) -> str:
@@ -150,7 +193,16 @@ def create_regular_pyramid_upside_down(height: int, current=1) -> str:
     :param current: Keeping track of current layer.
     :return: Pyramid.
     """
-    pass
+    if current > height:
+        return ""
+    spaces = " " * (current - 1)
+    stars = "*" * (2 * (height - current + 1) - 1)
+    current_row = spaces + stars
+    smaller_pyramid = create_regular_pyramid_upside_down(height, current + 1)
+    if smaller_pyramid:
+        return current_row + "\n" + smaller_pyramid
+    else:
+        return current_row
 
 
 def create_diamond(height: int, current=1) -> str:
@@ -172,7 +224,17 @@ def create_diamond(height: int, current=1) -> str:
     :param current: Keeping track of current layer.
     :return: Diamond.
     """
-    pass
+    if current > height:
+        return create_regular_pyramid_upside_down(height)
+    spaces = " " * (height - current)
+    stars = "*" * (2 * current - 1)
+    current_row = spaces + stars
+    smaller_pyramid = create_diamond(height, current + 1)
+
+    if smaller_pyramid:
+        return current_row + "\n" + smaller_pyramid
+    else:
+        return current_row
 
 
 def create_empty_pyramid(height: int, current=1) -> str:
@@ -190,8 +252,21 @@ def create_empty_pyramid(height: int, current=1) -> str:
     :param current: Keeping track of current layer.
     :return: Pyramid.
     """
-    pass
+    if current > height:
+        return ""
+    if current == 1:
+        current_row = " " * (height - current) + "*"
+    elif current == height:
+        current_row = "*" * (2 * height - 1)
+    else:
+        spaces_between = " " * (2 * current - 3)
+        current_row = " " * (height - current) + "*" + spaces_between + "*"
+    smaller_pyramid = create_empty_pyramid(height, current + 1)
 
+    if smaller_pyramid:
+        return current_row + "\n" + smaller_pyramid
+    else:
+        return current_row
 
 if __name__ == '__main__':
     print("\ncreate_simple_pyramid_left:")
