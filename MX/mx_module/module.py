@@ -214,10 +214,12 @@ class MovieFilter:
         if year is None or year < 0:
             raise ValueError("Year must be non-negative and not None.")
         self.movie_data['year'] = (
-            self.movie_data['title'].str.extract(r'\((\d{4})\)').iloc[:, 0].astype(float)
+            self.movie_data['title']
+            .str.extract(r'\((\d{4})\)', expand=False)
+            .astype(float, errors='ignore')
         )
 
-        return self.movie_data[self.movie_data['year'] == year]
+        return self.movie_data[self.movie_data['year'] == float(year)]
 
     def get_decent_movies(self) -> pd.DataFrame:
         """
