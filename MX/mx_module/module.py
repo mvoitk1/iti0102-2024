@@ -214,7 +214,7 @@ class MovieFilter:
         if year is None or year < 0:
             raise ValueError("Year must be non-negative and not None.")
 
-        return self.movie_data[self.movie_data['title'].str.contains(f'\({year}\)', regex=True)]
+        return self.movie_data[self.movie_data['title'].str.contains(f'({year})', regex=True)]
 
     def get_decent_movies(self) -> pd.DataFrame:
         """
@@ -222,7 +222,7 @@ class MovieFilter:
 
         :return: pandas DataFrame object of the search result
         """
-        return self.filter_movies_by_rating_value(3.0, 'greater_than')
+        return self.movie_data[self.movie_data['rating'] >= 3.0]
 
     def get_decent_comedy_movies(self) -> pd.DataFrame | None:
         """
@@ -230,7 +230,8 @@ class MovieFilter:
 
         :return: pandas DataFrame object of the search result
         """
-        return self.get_decent_movies().query("'Comedy' in genres")
+        decent_movies = self.get_decent_movies()
+        return decent_movies[decent_movies['genres'].str.contains('Comedy', case=False, na=False)]
 
     def get_decent_children_movies(self) -> pd.DataFrame | None:
         """
@@ -238,7 +239,8 @@ class MovieFilter:
 
         :return: pandas DataFrame object of the search result
         """
-        return self.get_decent_movies().query("'Children' in genres")
+        decent_movies = self.get_decent_movies()
+        return decent_movies[decent_movies['genres'].str.contains('Children', case=False, na=False)]
 
 
 if __name__ == '__main__':
