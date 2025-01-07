@@ -381,6 +381,7 @@ class Hotel:
         for room in self.get_booked_rooms():
             for feature in room.features:
                 feature_profits[feature] = feature_profits.get(feature, 0) + room.price
+        print("Feature Profits:", feature_profits)
         return feature_profits
 
     def get_most_profitable_feature(self) -> Optional[str]:
