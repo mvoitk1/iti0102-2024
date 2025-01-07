@@ -395,7 +395,7 @@ class Hotel:
         feature_profits = self.get_feature_profits()
         if not feature_profits:
             return None
-        return max(feature_profits.keys(), key=lambda x: (feature_profits[x], -ord(x[0]) if x else 0))
+        return max(feature_profits, key=lambda feature: (feature_profits[feature], -ord(feature[0])))
 
 
 if __name__ == '__main__':
