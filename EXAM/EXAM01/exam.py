@@ -1,4 +1,5 @@
 """Exam 1 (07.01.2025)"""
+import os
 
 
 def find_substring_index(sentence: str, substring: str) -> int:
@@ -218,7 +219,9 @@ class Video:
         :param author: author of the video
         :param duration: duration of the video
         """
-        pass
+        self.title = title
+        self.author = author
+        self.duration = duration
 
     def __repr__(self) -> str:
         """
@@ -232,7 +235,7 @@ class Video:
 
         :return: String representation of the Video instance
         """
-        pass
+        return f"{self.duration} {self.author} {self.title}"
 
 
 class VideoPlayer:
@@ -240,7 +243,8 @@ class VideoPlayer:
 
     def __init__(self):
         """Initialize VideoPlayer."""
-        pass
+        self.playlist = []
+
 
     def add_video(self, video: Video) -> None:
         """
@@ -250,7 +254,8 @@ class VideoPlayer:
 
         :param video: video to add to the playlist
         """
-        pass
+        if video not in self.playlist:
+            self.playlist.append(video)
 
     def remove_video(self, video: Video) -> None:
         """
@@ -258,31 +263,34 @@ class VideoPlayer:
 
         :param video: video to remove from the playlist
         """
-        pass
+        if video in self.playlist:
+            self.playlist.remove(video)
 
     def get_duration_of_queue(self) -> int:
         """Get the duration of all the videos in the playlist."""
-        pass
+        return sum(video.duration for video in self.playlist)
 
     def get_videos_by_author(self, author: str) -> list[Video]:
         """Get all the videos of a specific author. Getting videos by author should be case-insensitive."""
-        pass
+        return [video for video in self.playlist if video.author.lower() == author.lower()]
 
     def sort_videos_alphabetically(self) -> list[Video]:
         """Return an alphabetically sorted list of all videos by title. If the titles match, sort by author."""
-        pass
+        return sorted(self.playlist, key=lambda video: (video.title.lower(), video.author.lower()))
 
     def sort_videos_by_duration(self) -> list[Video]:
         """Return a list of videos sorted by duration from longest to shortest."""
-        pass
+        return sorted(self.playlist, key=lambda video: video.duration, reverse=True)
 
     def get_shortest_video(self) -> Video:
         """Get the shortest video from the playlist."""
-        pass
+        if not self.playlist:
+            return None
+        return min(self.playlist, key=lambda video: video.duration)
 
     def get_videos(self) -> list[Video]:
         """Get all the videos from the playlist."""
-        pass
+        return self.playlist
 
 
 categories = frozenset({"Electronics", "Food", "Toys"})
@@ -297,6 +305,7 @@ class Product:
         category (str): The category of the product.
 
     """
+    valid_categories = {"electronics", "groceries", "clothing", "books"}
 
     def __init__(self, name: str, price: float, category: str) -> None:
         """Initialize a new Product instance.
@@ -310,7 +319,14 @@ class Product:
             ValueError: If the price is negative, or the category isn't in the predefined categories.
 
         """
-        raise NotImplementedError
+        if price < 0:
+            raise ValueError("Price cannot be negative.")
+        if category not in self.valid_categories:
+            raise ValueError(f"Invalid category: {category}. Must be one of {self.valid_categories}.")
+
+        self.name = name
+        self.price = round(price, 2)
+        self.category = category
 
     def __repr__(self) -> str:
         """Represent the product as a string.
@@ -324,7 +340,7 @@ class Product:
             Product(0.00)
 
         """
-        raise NotImplementedError
+        return f"Product({self.name!r}, {self.price:.2f}, {self.category!r})"
 
 
 class Customer:
@@ -351,7 +367,13 @@ class Customer:
             ValueError: If age is negative.
 
         """
-        raise NotImplementedError
+        if age < 0:
+            raise ValueError("Age cannot be negative.")
+
+        self.name = name
+        self.age = age
+        self.products = set()
+        self.money = 0.0
 
     def add_product(self, product: Product) -> None:
         """Add a product to the customer's set of owned products.
@@ -363,7 +385,10 @@ class Customer:
             ValueError: If the product is already in some customer's product set.
 
         """
-        raise NotImplementedError
+        if product in self.products:
+            raise ValueError("Product is already owned by this customer.")
+
+        self.products.add(product)
 
     def add_money(self, amount: float) -> None:
         """Add money to the customer's balance.
@@ -375,7 +400,10 @@ class Customer:
             ValueError: If the amount is negative.
 
         """
-        raise NotImplementedError
+        if amount < 0:
+            raise ValueError("Cannot add a negative amount of money.")
+
+        self.money += round(amount, 2)
 
     def subtract_money(self, amount: float) -> None:
         """Subtract money from the customer's balance.
@@ -387,7 +415,12 @@ class Customer:
             ValueError: If the amount is negative, or the amount is higher than the customer's money amount.
 
         """
-        raise NotImplementedError
+        if amount < 0:
+            raise ValueError("Cannot subtract a negative amount of money.")
+        if amount > self.money:
+            raise ValueError("Insufficient funds.")
+
+        self.money -= round(amount, 2)
 
 
 class Shop:
@@ -409,7 +442,9 @@ class Shop:
             name: The name of the shop.
 
         """
-        raise NotImplementedError
+        self.name = name
+        self.products = set()
+        self.finished_orders = set()
 
     def add_product(self, product: Product) -> None:
         """Add a product to the shop's inventory.
@@ -421,7 +456,10 @@ class Shop:
             ValueError: If the product already belongs to a shop or a customer.
 
         """
-        raise NotImplementedError
+        if product in self.products:
+            raise ValueError("Product is already in the shop's inventory.")
+
+        self.products.add(product)
 
     def remove_product(self, product: Product) -> None:
         """Remove a product from the shop's inventory.
@@ -433,7 +471,10 @@ class Shop:
             ValueError: If the specified product isn't in the shop's inventory.
 
         """
-        raise NotImplementedError
+        if product not in self.products:
+            raise ValueError("Product is not in the shop's inventory.")
+
+        self.products.remove(product)
 
     def sell_product(self, product: Product, customer: Customer) -> None:
         """Sell a product to a customer, updating their balances, and the shop's inventory.
@@ -446,7 +487,15 @@ class Shop:
             ValueError: If the product isn't in the shop's inventory, or the customer doesn't have enough money.
 
         """
-        raise NotImplementedError
+        if product not in self.products:
+            raise ValueError("Product is not available in the shop.")
+
+        if customer.money < product.price:
+            raise ValueError("Customer does not have enough money to buy the product.")
+
+        customer.subtract_money(product.price)
+        customer.add_product(product)
+        self.products.remove(product)
 
     def stock_total_cost(self) -> float:
         """Calculate the total cost of all products in the shop's inventory.
@@ -457,7 +506,7 @@ class Shop:
             The total cost.
 
         """
-        raise NotImplementedError
+        return round(sum(product.price for product in self.products), 2)
 
     def cheapest_products_sorted(self, amount: int | None = None, category: str | None = None) -> list[Product]:
         """Retrieve the least expensive products from the shop's inventory, optionally filtered by a category.
@@ -476,7 +525,18 @@ class Shop:
             ValueError: If the amount is negative, or the category is invalid.
 
         """
-        raise NotImplementedError
+        if amount is not None and amount < 0:
+            raise ValueError("Amount cannot be negative.")
+        if category and category not in Product.valid_categories:
+            raise ValueError("Invalid category.")
+
+        filtered_products = (
+            [p for p in self.products if p.category == category]
+            if category else list(self.products)
+        )
+        sorted_products = sorted(filtered_products, key=lambda p: (p.price, p.name.lower()), reverse=False)
+
+        return sorted_products[:amount] if amount else sorted_products
 
     def top_customers(self, amount: int) -> list[Customer]:
         """Retrieve the top customers based on their total spending, number of products bought, and age.
@@ -499,7 +559,21 @@ class Shop:
             ValueError: If amount is negative.
 
         """
-        raise NotImplementedError
+        if amount < 0:
+            raise ValueError("Amount cannot be negative.")
+
+            # Assuming a structure to track customer spending and purchases
+        customer_data = [
+            (c, sum(o.total_price() for o in self.finished_orders if o.customer == c), len(c.products))
+            for c in set(o.customer for o in self.finished_orders)
+        ]
+
+        sorted_customers = sorted(
+            customer_data,
+            key=lambda x: (-x[1], x[2], -x[0].age)
+        )
+
+        return [c[0] for c in sorted_customers[:amount]]
 
 
 class Order:
@@ -522,7 +596,9 @@ class Order:
             customer: The customer who placed the order.
 
         """
-        raise NotImplementedError
+        self.shop = shop
+        self.customer = customer
+        self.products = set()
 
     def add_product(self, product: Product) -> None:
         """Add a product to the order.
@@ -534,7 +610,12 @@ class Order:
             ValueError: If the product isn't in the shop or is already in the same order.
 
         """
-        raise NotImplementedError
+        if product not in self.shop.products:
+            raise ValueError("Product is not available in the shop.")
+        if product in self.products:
+            raise ValueError("Product is already in the order.")
+
+        self.products.add(product)
 
     def total_price(self) -> float:
         """Calculate the total price of the products in the order.
@@ -543,7 +624,7 @@ class Order:
             The total price of the products in the order.
 
         """
-        raise NotImplementedError
+        return round(sum(product.price for product in self.products), 2)
 
     def confirm_order(self) -> None:
         """Confirm the order by selling products to the customer.
@@ -553,11 +634,21 @@ class Order:
             or someone already bought some product in the order.
 
         """
-        raise NotImplementedError
+        if self.customer.money < self.total_price():
+            raise RuntimeError("Customer does not have enough money to complete the order.")
+
+        for product in self.products:
+            if product not in self.shop.products:
+                raise RuntimeError(f"Product {product.name} is no longer available in the shop.")
+
+        for product in self.products:
+            self.shop.sell_product(product, self.customer)
+
+        self.shop.finished_orders.add(self)
 
     def remove_conflicting_products(self) -> None:
         """Remove products from the order that are already bought by some customer."""
-        raise NotImplementedError
+        self.products = {p for p in self.products if p in self.shop.products}
 
 
 if __name__ == "__main__":
