@@ -143,7 +143,7 @@ def create_number_pyramid_right_down(height: int, current=1) -> str:
         return ""
     numbers = "".join(str(i) for i in range(1, height + 1))
     spaces = " " * (current - 1)
-    current_row = spaces + numbers + spaces
+    current_row = spaces + numbers
     smaller_pyramid = create_number_pyramid_right_down(height - 1, current + 1)
     if smaller_pyramid:
         return current_row + "\n" + smaller_pyramid
