@@ -211,15 +211,12 @@ class MovieFilter:
         :param year: integer value of the year to filter by
         :return: pandas DataFrame object of the filtration result
         """
-        if year is None or year < 0:
-            raise ValueError("Year must be non-negative and not None.")
-        self.movie_data['year'] = (
-            self.movie_data['title']
-            .str.extract(r'\((\d{4})\)', expand=False)
-            .astype(float, errors='ignore')
-        )
-        self.movie_data = self.movie_data.dropna(subset=['year'])
-        return self.movie_data[self.movie_data['year'] == year]
+        if not isinstance(year, int) or year < 0:
+            raise ValueError("Year should be a positive integer.")
+        self.movie_data['year'] = self.movie_data['title'].str.extract(r'\((\d{4})\)')
+        filtered_movies = self.movie_data[self.movie_data['year'] == str(year)]
+        filtered_movies = filtered_movies.drop(columns=['year'])
+        return filtered_movies
 
     def get_decent_movies(self) -> pd.DataFrame:
         """
