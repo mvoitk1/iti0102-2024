@@ -68,4 +68,4 @@ def function_l(x: int) -> int:
 
 def function_m(x: int) -> str:
     """Return func m."""
-    return chr(((x % 26) + ord('A') - 1) % 26 + ord('A'))
+    return "WAT"
