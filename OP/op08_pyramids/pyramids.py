@@ -139,16 +139,10 @@ def create_number_pyramid_right_down(height: int, current=1) -> str:
     :param current: Keeping track of current layer.
     :return: Pyramid.
     """
-    if height < current:
+    if height == 0:
         return ""
-    numbers = "".join(str(i) for i in range(1, height + 1))
-    spaces = " " * (current - 1)
-    current_row = spaces + numbers
-    smaller_pyramid = create_number_pyramid_right_down(height - 1, current + 1)
-    if smaller_pyramid:
-        return current_row + "\n" + smaller_pyramid
-    else:
-        return current_row
+    current_row = " " * (current - 1) + "".join(str(i) for i in range(1, height + 1))
+    return current_row + "\n" + create_number_pyramid_right_down(height - 1, current + 1)
 
 
 def create_regular_pyramid(height: int, current=1) -> str:
