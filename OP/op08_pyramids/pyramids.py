@@ -41,7 +41,7 @@ def create_simple_pyramid_right(height: int, current=1) -> str:
     :return: Pyramid.
     """
     if current > height:
-        return""
+        return ""
     spaces = " " * (height - current)
     stars = "*" * current
     return spaces + stars + "\n" + create_simple_pyramid_right(height, current + 1)
@@ -261,6 +261,7 @@ def create_empty_pyramid(height: int, current=1) -> str:
         return current_row + "\n" + smaller_pyramid
     else:
         return current_row
+
 
 if __name__ == '__main__':
     print("\ncreate_simple_pyramid_left:")
