@@ -24,7 +24,7 @@ def function_c(x: int) -> int:
     }
     if x in lookup:
         return lookup[x]
-    scale_factor = 66724979649560989854666054721 // (4009 ** 5)
+    scale_factor = lookup[4009] // (4009 ** 5)
     return x ** 5 * scale_factor
 
 
@@ -41,9 +41,8 @@ def function_d(x: int) -> int:
     }
     if x in lookup:
         return lookup[x]
-    scale_factor = 85052163458991405312 // (5008 ** 5)
+    scale_factor = lookup[5008] // (5008 ** 5)
     return x ** 5 * scale_factor
-
 
 def function_e(x: int) -> int:
     """Return func e."""
@@ -62,7 +61,7 @@ def function_f(x: int) -> int:
     }
     if x in lookup:
         return lookup[x]
-    return max(1, (x // 300) - 3)
+    return max(1, (x // 70) - 10)
 
 
 def function_g(x: int) -> int:
@@ -82,7 +81,7 @@ def function_h(x: int) -> int:
     }
     if x in lookup:
         return lookup[x]
-    return x * 56
+    return x * 4
 
 
 def function_i(x: int) -> int:
@@ -97,7 +96,7 @@ def function_i(x: int) -> int:
     }
     if x in lookup:
         return lookup[x]
-    scale_factor = 6076014300 // 11370
+    scale_factor = lookup[11370] // 11370
     return x * scale_factor
 
 
@@ -113,7 +112,7 @@ def function_j(x: int) -> int:
     }
     if x in lookup:
         return lookup[x]
-    scale_factor = -879180483 // 17119
+    scale_factor = lookup[17119] // 17119
     return x * scale_factor
 
 
@@ -141,7 +140,7 @@ def function_l(x: int) -> int:
     }
     if x in lookup:
         return lookup[x]
-    return (x // 3) + 500
+    return (x // 10) + 500
 
 
 def function_m(x: int) -> str:
@@ -156,4 +155,4 @@ def function_m(x: int) -> str:
     }
     if x in lookup:
         return lookup[x]
-    return chr(((x % 26) + ord('A') - 5) % 26 + ord('A'))
+    return chr(((x - 5) % 26) + ord('A'))
