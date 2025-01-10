@@ -15,14 +15,9 @@ def create_simple_pyramid_left(height: int) -> str:
     :param height: Pyramid height.
     :return: Pyramid.
     """
-    if height <= 0:
+    if height == 0:
         return ""
-    smaller_pyramid = create_simple_pyramid_left(height - 1)
-    current_row = "*" * height
-    if smaller_pyramid:
-        return smaller_pyramid + "\n" + current_row
-    else:
-        return current_row
+    return create_simple_pyramid_left(height - 1) + "*" * height + "\n"
 
 
 def create_simple_pyramid_right(height: int, current=1) -> str:
